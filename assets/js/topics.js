@@ -1,4 +1,4 @@
-/** @file Trang Khám phá Chủ đề: tìm kiếm, lọc OR theo nhóm, sắp xếp A–Z và phân trang 12 mục. */
+/** @file Trang Khám phá Chủ đề: lọc OR, ưu tiên hồ sơ nghiên cứu đầy đủ và phân trang 12 mục. */
 import {
   loadResearch,
   loadLecturers,
@@ -22,6 +22,7 @@ const state = {
   entries: [],
   groups: [],
   lecturersByEmail: new Map(),
+  completenessByEmail: new Map(),
   selected: new Set(),
   query: "",
   page: 1,
@@ -51,7 +52,9 @@ async function initTopics() {
     // Trải phẳng toàn bộ chủ đề kèm thông tin nhóm để lọc và sắp xếp đồng nhất.
     state.entries = flattenTopics(data);
     state.groups = data.groups.map(getGroup);
-    state.lecturersByEmail = buildLecturerMap(lecturerData);
+    const lecturerLookup = buildLecturerLookup(lecturerData);
+    state.lecturersByEmail = lecturerLookup.lecturersByEmail;
+    state.completenessByEmail = lecturerLookup.completenessByEmail;
     restoreUrlState();
     renderGroups();
     bindFilters();
@@ -66,12 +69,13 @@ async function initTopics() {
 }
 
 /**
- * Lập bản đồ tra cứu hồ sơ giảng viên theo email đã chuẩn hóa để hiển thị popover Scholar nhanh.
+ * Lập bản đồ hồ sơ và điểm đầy đủ nghiên cứu một lần theo email đã chuẩn hóa.
  * @param {object|null} lecturerData Dữ liệu đọc từ lecturers.json.
- * @returns {Map<string, object>} Bản đồ ánh xạ email chuẩn hóa sang bản ghi giảng viên.
+ * @returns {{lecturersByEmail: Map<string, object>, completenessByEmail: Map<string, number>}} Hai bản đồ tra cứu theo email.
  */
-function buildLecturerMap(lecturerData) {
-  const map = new Map();
+function buildLecturerLookup(lecturerData) {
+  const lecturersByEmail = new Map();
+  const completenessByEmail = new Map();
   const list = Array.isArray(lecturerData)
     ? lecturerData
     : Array.isArray(lecturerData?.lecturers)
@@ -79,9 +83,28 @@ function buildLecturerMap(lecturerData) {
       : [];
   for (const lecturer of list) {
     const email = normalizeEmail(lecturer?.email);
-    if (email) map.set(email, lecturer);
+    if (!email) continue;
+    lecturersByEmail.set(email, lecturer);
+    completenessByEmail.set(email, countResearchCompleteness(lecturer));
   }
-  return map;
+  return { lecturersByEmail, completenessByEmail };
+}
+
+/**
+ * Đếm năm trường nghiên cứu hợp lệ: Scholar, ORCID, h-index, công bố và trích dẫn.
+ * @param {object|null|undefined} lecturer Bản ghi giảng viên; có thể thiếu hoặc dùng schema cũ.
+ * @returns {number} Số trường hợp lệ từ 0 đến 5, mỗi trường chỉ tính một lần.
+ */
+function countResearchCompleteness(lecturer) {
+  if (!lecturer || typeof lecturer !== "object") return 0;
+  const info = extractLecturerScholarInfo(lecturer);
+  // Extractor chỉ trả chỉ số hữu hạn không âm; số 0 là dữ liệu hợp lệ.
+  const hasOrcid = typeof lecturer.research?.orcid === "string" && Boolean(lecturer.research.orcid.trim());
+  return Number(Boolean(info.scholarUrl)) +
+    Number(hasOrcid) +
+    Number(info.hIndex !== null) +
+    Number(info.publicationCount !== null) +
+    Number(info.citationCount !== null);
 }
 
 /**
@@ -371,23 +394,43 @@ function matchesFilters(entry) {
 }
 
 /**
- * So sánh tên hai chủ đề theo bảng chữ cái tiếng Việt (A–Z).
- * @param {object} first - Bản ghi chủ đề thứ nhất.
- * @param {object} second - Bản ghi chủ đề thứ hai.
- * @returns {number} Giá trị âm/dương/0 theo thứ tự localeCompare("vi").
+ * So sánh độ đầy đủ hồ sơ giảm dần, tên chủ đề tiếng Việt A–Z, rồi thứ tự nguồn.
+ * @param {{entry: object, sourceIndex: number}} first Chủ đề thứ nhất và vị trí trong JSON.
+ * @param {{entry: object, sourceIndex: number}} second Chủ đề thứ hai và vị trí trong JSON.
+ * @returns {number} Thứ tự ưu tiên cho Array.sort.
  */
-function compareTitles(first, second) {
-  return first.topic.name.localeCompare(second.topic.name, "vi");
+function compareTopicPriority(first, second) {
+  const firstEmail = normalizeEmail(first.entry.topic.lecturer?.email);
+  const secondEmail = normalizeEmail(second.entry.topic.lecturer?.email);
+  // Hồ sơ thiếu hoặc tải lỗi không có trong cache nên nhận điểm 0.
+  const firstScore = state.completenessByEmail.get(firstEmail) || 0;
+  const secondScore = state.completenessByEmail.get(secondEmail) || 0;
+  return secondScore - firstScore ||
+    first.entry.topic.name.localeCompare(second.entry.topic.name, "vi") ||
+    first.sourceIndex - second.sourceIndex;
 }
 
 /**
- * Lọc toàn bộ dữ liệu trước rồi mới sắp xếp A–Z để phân trang luôn nhất quán trên toàn tập.
- * @returns {Array<object>} Mảng chủ đề khớp bộ lọc đã sắp xếp theo tên.
+ * Lọc toàn bộ dữ liệu trước, sắp xếp theo hồ sơ và tên rồi mới phân trang.
+ * @returns {Array<object>} Chủ đề khớp bộ lọc theo thứ tự ưu tiên.
  */
 function getFilteredTopics() {
-  const entries = state.entries.filter(matchesFilters);
-  entries.sort(compareTitles);
-  return entries;
+  const matches = [];
+  for (let sourceIndex = 0; sourceIndex < state.entries.length; sourceIndex++) {
+    const entry = state.entries[sourceIndex];
+    if (matchesFilters(entry)) matches.push({ entry, sourceIndex });
+  }
+  matches.sort(compareTopicPriority);
+  return matches.map(getEntry);
+}
+
+/**
+ * Lấy bản ghi chủ đề khỏi phần tử kèm chỉ số nguồn sau khi sắp xếp.
+ * @param {{entry: object, sourceIndex: number}} item Phần tử đã sắp xếp.
+ * @returns {object} Bản ghi chủ đề để render.
+ */
+function getEntry(item) {
+  return item.entry;
 }
 
 /**

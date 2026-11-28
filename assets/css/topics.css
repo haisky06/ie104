@@ -119,6 +119,13 @@
   margin: 0;
 }
 
+#page-topics .topics-results__sort-note {
+  margin: 0 0 12px;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 #page-topics #results-status {
   font-size: 14px;
   color: var(--color-muted);
