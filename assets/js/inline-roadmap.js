@@ -42,6 +42,12 @@ export function createInlineRoadmapDrawer(entry, options) {
   const bar = element("div", "topic-inline-roadmap__bar");
   const titleWrap = element("div", "topic-inline-roadmap__heading");
   titleWrap.append(element("span", "topic-inline-roadmap__title", "Lộ trình"));
+  const hint = element(
+    "p",
+    "topic-inline-roadmap__hint",
+    "Chọn một ô kiến thức trên sơ đồ để xem mô tả chi tiết.",
+  );
+  titleWrap.append(hint);
 
   const controls = element("div", "topic-inline-roadmap__controls");
   const btnZoomOut = createControlButton("−", "Thu nhỏ sơ đồ");
@@ -132,6 +138,7 @@ export function createInlineRoadmapDrawer(entry, options) {
    */
   function mount() {
     if (!localState.rootNode.children.length) {
+      hint.hidden = true;
       viewport.replaceChildren(
         element("p", "inline-roadmap__empty", "Chủ đề này chưa có dữ liệu lộ trình kiến thức nền."),
       );
