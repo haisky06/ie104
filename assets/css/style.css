@@ -48,17 +48,18 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-bg: #121820;
-    --color-surface: #18212c;
-    --color-text: #ecf2f8;
-    --color-muted: #acb8c8;
-    --color-border: #2c3849;
-    --color-primary: #8cc7ff;
-    --color-on-primary: #10263a;
-    --color-link: #8cc7ff;
-    --color-focus: #a9d6ff;
-    --color-surface-muted: #212c3b;
-    --color-accent-soft: #21364e;
+    --color-bg: #101622;
+    --color-surface: #0e1524;
+    --color-text: #f4f7fb;
+    --color-muted: #9cb0c8;
+    --color-border: #253248;
+    --color-primary: #3b82f6;
+    --color-on-primary: #0b1019;
+    --color-link: #78adff;
+    --color-focus: #8dbbff;
+    --color-surface-muted: #1c2738;
+    --color-accent-soft: #13233d;
+    --color-header: #0b1019;
     --color-domain-1-bg: #20354a;
     --color-domain-1-accent: #acd4f7;
     --color-domain-2-bg: #203a36;
@@ -80,17 +81,18 @@
 /* Giao diện tối chủ động qua thuộc tính data-theme trên phần tử gốc. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #121820;
-  --color-surface: #18212c;
-  --color-text: #ecf2f8;
-  --color-muted: #acb8c8;
-  --color-border: #2c3849;
-  --color-primary: #8cc7ff;
-  --color-on-primary: #10263a;
-  --color-link: #8cc7ff;
-  --color-focus: #a9d6ff;
-  --color-surface-muted: #212c3b;
-  --color-accent-soft: #21364e;
+  --color-bg: #101622;
+  --color-surface: #0e1524;
+  --color-text: #f4f7fb;
+  --color-muted: #9cb0c8;
+  --color-border: #253248;
+  --color-primary: #3b82f6;
+  --color-on-primary: #0b1019;
+  --color-link: #78adff;
+  --color-focus: #8dbbff;
+  --color-surface-muted: #1c2738;
+  --color-accent-soft: #13233d;
+  --color-header: #0b1019;
   --color-domain-1-bg: #20354a;
   --color-domain-1-accent: #acd4f7;
   --color-domain-2-bg: #203a36;
@@ -250,7 +252,7 @@ dialog {
 }
 
 .site-header {
-  background: var(--color-surface);
+  background: var(--color-header, var(--color-surface));
   border-bottom: 1px solid var(--color-border);
 }
 
