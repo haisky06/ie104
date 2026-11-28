@@ -21,15 +21,15 @@
                                                                                     "name":  "Khai thác lỗ hổng phần mềm",
                                                                                     "outcome":  "Giải thích cơ chế phát sinh và phương pháp nhận diện các lỗi bảo mật trong mã nguồn phần mềm.",
                                                                                     "subjects":  [
-                                                                                                     "Lập trình an toàn và khai thác lỗ hổng phần mềm"
+                                                                                                     "NT521 - Lập trình an toàn và khai thác lỗ hổng phần mềm"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Lập trình hệ thống",
                                                                                                          "outcome":  "Mô tả cách thức ứng dụng tương tác với tiến trình, bộ nhớ và các lời gọi hệ thống của hệ điều hành.",
                                                                                                          "subjects":  [
-                                                                                                                          "Lập trình hệ thống",
-                                                                                                                          "Hệ điều hành"
+                                                                                                                          "NT209 - Lập trình hệ thống",
+                                                                                                                          "IT007 - Hệ điều hành"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -38,7 +38,7 @@
                                                                                     "name":  "Kiểm thử và kiểm chứng phần mềm",
                                                                                     "outcome":  "Phân biệt các phương pháp kiểm thử chức năng, phi chức năng, phân tích mã tĩnh và phân tích mã động.",
                                                                                     "subjects":  [
-                                                                                                     "Kiểm chứng phần mềm"
+                                                                                                     "SE113 - Kiểm chứng phần mềm"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -51,7 +51,7 @@
                                                                                     "name":  "Cấu trúc dữ liệu luồng điều khiển",
                                                                                     "outcome":  "Giải thích cách biểu diễn luồng thực thi lệnh và đồ thị phụ thuộc dữ liệu của chương trình qua CFG và PDG.",
                                                                                     "subjects":  [
-                                                                                                     "Cấu trúc dữ liệu và giải thuật"
+                                                                                                     "IT003 - Cấu trúc dữ liệu và giải thuật"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -77,15 +77,15 @@
                                                                                                          "name":  "Học sâu",
                                                                                                          "outcome":  "Giải thích nguyên lý kiến trúc mạng nơ-ron sâu trong việc biểu diễn đặc trưng ngôn ngữ và tri thức.",
                                                                                                          "subjects":  [
-                                                                                                                          "Deep Learning trong khoa học dữ liệu"
+                                                                                                                          "DS201 - Deep Learning trong khoa học dữ liệu"
                                                                                                                       ],
                                                                                                          "children":  [
                                                                                                                           {
                                                                                                                               "name":  "Học máy",
                                                                                                                               "outcome":  "Giải thích mô hình học từ dữ liệu, tối ưu hóa hàm mất mát và đánh giá kết quả huấn luyện ở mức cơ bản.",
                                                                                                                               "subjects":  [
-                                                                                                                                               "Máy học",
-                                                                                                                                               "Phương pháp học máy trong an toàn thông tin"
+                                                                                                                                               "CS114 - Máy học",
+                                                                                                                                               "NT522 - Phương pháp học máy trong an toàn thông tin"
                                                                                                                                            ]
                                                                                                                           }
                                                                                                                       ]
@@ -102,8 +102,8 @@
                                                                                     "name":  "An toàn mạng và hệ thống",
                                                                                     "outcome":  "Mô tả các nguy cơ tấn công mạng phổ biến và nguyên lý thiết lập cơ chế phòng thủ nhiều lớp.",
                                                                                     "subjects":  [
-                                                                                                     "An toàn mạng",
-                                                                                                     "Quản trị mạng và hệ thống"
+                                                                                                     "NT140 - An toàn mạng",
+                                                                                                     "NT132 - Quản trị mạng và hệ thống"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -125,14 +125,14 @@
                                                                                     "name":  "Bảo mật ứng dụng và dữ liệu",
                                                                                     "outcome":  "Giải thích nguyên tắc kiểm soát dữ liệu đầu vào và kiểm tra quyền thực thi lệnh trong ứng dụng.",
                                                                                     "subjects":  [
-                                                                                                     "Bảo mật web và ứng dụng"
+                                                                                                     "NT213 - Bảo mật web và ứng dụng"
                                                                                                  ]
                                                                                 },
                                                                                 {
                                                                                     "name":  "Trí tuệ nhân tạo",
                                                                                     "outcome":  "Hiểu nguyên tắc biểu diễn tri thức và các kỹ thuật suy diễn trong hệ thống thông minh.",
                                                                                     "subjects":  [
-                                                                                                     "Trí tuệ nhân tạo"
+                                                                                                     "CS106 - Trí tuệ nhân tạo"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -145,7 +145,7 @@
                                                                                     "name":  "Quản lý rủi ro an toàn thông tin",
                                                                                     "outcome":  "Nhận biết các mối đe dọa tiềm ẩn, ước tính mức độ rủi ro và xác định biện pháp kiểm soát phù hợp.",
                                                                                     "subjects":  [
-                                                                                                     "Quản lý rủi ro và an toàn thông tin trong doanh nghiệp"
+                                                                                                     "NT207 - Quản lý rủi ro và an toàn thông tin trong doanh nghiệp"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -167,14 +167,14 @@
                                                                                     "name":  "Hợp đồng thông minh và Blockchain",
                                                                                     "outcome":  "Giải thích cách hợp đồng thông minh lưu trữ logic nghiệp vụ và tự động thực thi các giao dịch chuyển nhượng tài sản số.",
                                                                                     "subjects":  [
-                                                                                                     "Blockchain: nền tảng, ứng dụng và bảo mật"
+                                                                                                     "NT547 - Blockchain: nền tảng, ứng dụng và bảo mật"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Nhập môn mạng máy tính",
                                                                                                          "outcome":  "Mô tả nguyên lý mạng ngang hàng P2P và các giao thức truyền thông không phụ thuộc máy chủ trung tâm.",
                                                                                                          "subjects":  [
-                                                                                                                          "Nhập môn mạng máy tính"
+                                                                                                                          "IT005 - Nhập môn mạng máy tính"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -189,14 +189,14 @@
                                                                                     "name":  "Học máy cho an toàn thông tin",
                                                                                     "outcome":  "Giải thích phương pháp phân cụm và phân loại dữ liệu để nhận diện hành vi bất thường trong tập dữ liệu giao dịch.",
                                                                                     "subjects":  [
-                                                                                                     "Phương pháp học máy trong an toàn thông tin"
+                                                                                                     "NT522 - Phương pháp học máy trong an toàn thông tin"
                                                                                                  ]
                                                                                 },
                                                                                 {
                                                                                     "name":  "Cấu trúc dữ liệu đồ thị",
                                                                                     "outcome":  "Mô tả cách biểu diễn ví người dùng và quan hệ giao dịch dưới dạng đỉnh và cạnh trong lý thuyết đồ thị.",
                                                                                     "subjects":  [
-                                                                                                     "Cấu trúc dữ liệu và giải thuật"
+                                                                                                     "IT003 - Cấu trúc dữ liệu và giải thuật"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -218,15 +218,15 @@
                                                                                     "name":  "Hệ thống phát hiện và ngăn ngừa xâm nhập",
                                                                                     "outcome":  "Giải thích nguyên lý hoạt động của cảm biến mạng, phát hiện dựa trên dấu hiệu và dựa trên hành vi bất thường.",
                                                                                     "subjects":  [
-                                                                                                     "Hệ thống tìm kiếm, phát hiện và ngăn ngừa xâm nhập"
+                                                                                                     "NT204 - Hệ thống tìm kiếm, phát hiện và ngăn ngừa xâm nhập"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Lưu lượng mạng máy tính",
                                                                                                          "outcome":  "Mô tả cấu trúc gói tin, giao thức truyền thông TCP/IP và phương pháp thu thập dữ liệu luồng mạng.",
                                                                                                          "subjects":  [
-                                                                                                                          "Nhập môn mạng máy tính",
-                                                                                                                          "An toàn mạng"
+                                                                                                                          "IT005 - Nhập môn mạng máy tính",
+                                                                                                                          "NT140 - An toàn mạng"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -235,7 +235,7 @@
                                                                                     "name":  "Phương pháp học máy trong an toàn thông tin",
                                                                                     "outcome":  "Giải thích quy trình huấn luyện mô hình phân loại luồng dữ liệu mạng để phát hiện tấn công.",
                                                                                     "subjects":  [
-                                                                                                     "Phương pháp học máy trong an toàn thông tin"
+                                                                                                     "NT522 - Phương pháp học máy trong an toàn thông tin"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -248,7 +248,7 @@
                                                                                     "name":  "Ảo hóa và hệ điều hành",
                                                                                     "outcome":  "Giải thích cơ chế tạo môi trường cách ly an toàn để phân tích hoạt động đáng ngờ mà không ảnh hưởng tới mạng nội bộ.",
                                                                                     "subjects":  [
-                                                                                                     "Hệ điều hành"
+                                                                                                     "IT007 - Hệ điều hành"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -270,15 +270,15 @@
                                                                                     "name":  "Kỹ thuật phân tích mã độc",
                                                                                     "outcome":  "Giải thích phương pháp giám sát hành vi thực thi thời gian chạy và trích xuất dấu hiệu xâm nhập của mã độc.",
                                                                                     "subjects":  [
-                                                                                                     "Kỹ thuật phân tích mã độc",
-                                                                                                     "Cơ chế hoạt động của mã độc"
+                                                                                                     "NT137 - Kỹ thuật phân tích mã độc",
+                                                                                                     "NT230 - Cơ chế hoạt động của mã độc"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Kiến trúc máy tính và tập lệnh",
                                                                                                          "outcome":  "Hiểu cấu trúc thanh ghi, con trỏ ngăn xếp và tập lệnh thực thi cơ bản của bộ xử lý.",
                                                                                                          "subjects":  [
-                                                                                                                          "Kiến trúc máy tính"
+                                                                                                                          "IT006 - Kiến trúc máy tính"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -293,8 +293,8 @@
                                                                                     "name":  "Tương tác hệ điều hành và lập trình hệ thống",
                                                                                     "outcome":  "Giải thích cách mã độc tương tác với kernel, các lời gọi hệ thống và cơ chế quản lý tiến trình.",
                                                                                     "subjects":  [
-                                                                                                     "Lập trình hệ thống",
-                                                                                                     "Hệ điều hành"
+                                                                                                     "NT209 - Lập trình hệ thống",
+                                                                                                     "IT007 - Hệ điều hành"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -316,7 +316,7 @@
                                                                                     "name":  "Bảo mật Blockchain và Smart Contract",
                                                                                     "outcome":  "Nhận biết các lỗi lập trình điển hình trên máy ảo Ethereum như tái thâm nhập, tràn số nguyên và lỗi kiểm soát quyền gọi hàm.",
                                                                                     "subjects":  [
-                                                                                                     "Blockchain: nền tảng, ứng dụng và bảo mật"
+                                                                                                     "NT547 - Blockchain: nền tảng, ứng dụng và bảo mật"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -329,7 +329,7 @@
                                                                                     "name":  "Toán rời rạc và logic",
                                                                                     "outcome":  "Mô tả cách chuyển đổi điều kiện rẽ nhánh thành các mệnh đề logic cần thỏa mãn để tìm đường rẽ tới lỗi.",
                                                                                     "subjects":  [
-                                                                                                     "Cấu trúc rời rạc"
+                                                                                                     "MA004 - Cấu trúc rời rạc"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -351,14 +351,14 @@
                                                                                     "name":  "Cơ chế đồng thuận và bảo mật Blockchain",
                                                                                     "outcome":  "Giải thích cách thức các nút mạng độc lập đạt được sự nhất quán về thứ tự giao dịch mà không có máy chủ chỉ đạo.",
                                                                                     "subjects":  [
-                                                                                                     "Blockchain: nền tảng, ứng dụng và bảo mật"
+                                                                                                     "NT547 - Blockchain: nền tảng, ứng dụng và bảo mật"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Mạng máy tính và hệ thống phân tán",
                                                                                                          "outcome":  "Hiểu các thách thức về độ trễ truyền thông, khả năng chịu lỗi và tính nhất quán dữ liệu giữa nhiều máy chủ.",
                                                                                                          "subjects":  [
-                                                                                                                          "Nhập môn mạng máy tính"
+                                                                                                                          "IT005 - Nhập môn mạng máy tính"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -373,7 +373,7 @@
                                                                                     "name":  "Máy học",
                                                                                     "outcome":  "Nắm vững các khái niệm cơ bản về tác tử, trạng thái, hành động và hàm phần thưởng trong quá trình học thử - sai.",
                                                                                     "subjects":  [
-                                                                                                     "Máy học"
+                                                                                                     "CS114 - Máy học"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -395,14 +395,14 @@
                                                                                     "name":  "Mật mã học",
                                                                                     "outcome":  "Giải thích nguyên lý tạo cặp khóa bất đối xứng, cách ký số và kiểm tra tính hợp lệ của chữ ký điện tử.",
                                                                                     "subjects":  [
-                                                                                                     "Mật mã học"
+                                                                                                     "NT219 - Mật mã học"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Toán cấu trúc rời rạc",
                                                                                                          "outcome":  "Hiểu khái niệm phép chia đồng dư, độ phức tạp của bài toán phân tích số nguyên tố và hàm băm mật mã.",
                                                                                                          "subjects":  [
-                                                                                                                          "Cấu trúc rời rạc"
+                                                                                                                          "MA004 - Cấu trúc rời rạc"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -417,7 +417,7 @@
                                                                                     "name":  "Định danh và chứng thực an toàn",
                                                                                     "outcome":  "Nắm vững nguyên tắc xác thực danh tính, phân quyền và bảo vệ quyền riêng tư người dùng.",
                                                                                     "subjects":  [
-                                                                                                     "An ninh nhân sự, định danh và chứng thực"
+                                                                                                     "NT211 - An ninh nhân sự, định danh và chứng thực"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -439,7 +439,7 @@
                                                                                     "name":  "Công nghệ Blockchain",
                                                                                     "outcome":  "Mô tả cách thức các nút xác thực kiểm tra trạng thái khối và bằng chứng Merkle từ một mạng blockchain khác.",
                                                                                     "subjects":  [
-                                                                                                     "Blockchain: nền tảng, ứng dụng và bảo mật"
+                                                                                                     "NT547 - Blockchain: nền tảng, ứng dụng và bảo mật"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -452,15 +452,15 @@
                                                                                     "name":  "Mật mã học",
                                                                                     "outcome":  "Hiểu các sơ đồ cam kết mật mã, đa thức đại số và giao thức tương tác chứng minh không tiết lộ thông tin.",
                                                                                     "subjects":  [
-                                                                                                     "Mật mã học"
+                                                                                                     "NT219 - Mật mã học"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Đại số tuyến tính và cấu trúc rời rạc",
                                                                                                          "outcome":  "Hiểu các phép toán trên trường hữu hạn và đường cong elliptic ứng dụng trong mật mã học hiện đại.",
                                                                                                          "subjects":  [
-                                                                                                                          "Đại số tuyến tính",
-                                                                                                                          "Cấu trúc rời rạc"
+                                                                                                                          "MA003 - Đại số tuyến tính",
+                                                                                                                          "MA004 - Cấu trúc rời rạc"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -484,8 +484,8 @@
                                                                                     "name":  "An toàn mạng và hệ thống",
                                                                                     "outcome":  "Mô tả khái quát cách thiết bị trao đổi dữ liệu qua các tầng giao thức mạng và các hiểm họa mạng.",
                                                                                     "subjects":  [
-                                                                                                     "Nhập môn mạng máy tính",
-                                                                                                     "Hệ thống tìm kiếm, phát hiện và ngăn ngừa xâm nhập"
+                                                                                                     "IT005 - Nhập môn mạng máy tính",
+                                                                                                     "NT204 - Hệ thống tìm kiếm, phát hiện và ngăn ngừa xâm nhập"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -498,15 +498,15 @@
                                                                                     "name":  "ML",
                                                                                     "outcome":  "Giải thích mô hình học từ dữ liệu và cách đánh giá kết quả phân loại ở mức cơ bản.",
                                                                                     "subjects":  [
-                                                                                                     "Máy học",
-                                                                                                     "Deep Learning trong khoa học dữ liệu"
+                                                                                                     "CS114 - Máy học",
+                                                                                                     "DS201 - Deep Learning trong khoa học dữ liệu"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Xác suất và thống kê",
                                                                                                          "outcome":  "Giải thích xác suất, phân bố và các đại lượng thống kê cơ bản khi phân tích dữ liệu quan sát.",
                                                                                                          "subjects":  [
-                                                                                                                          "Xác suất thống kê"
+                                                                                                                          "MA005 - Xác suất thống kê"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -526,7 +526,7 @@
                                                                "name":  "Mã độc",
                                                                "outcome":  "Giải thích mã độc là gì và mục tiêu của bài toán phân loại mã độc theo dòng hành vi phá hoại.",
                                                                "subjects":  [
-                                                                                "Cơ chế hoạt động của mã độc"
+                                                                                "NT230 - Cơ chế hoạt động của mã độc"
                                                                             ]
                                                            },
                                                            {
@@ -537,8 +537,8 @@
                                                                                     "name":  "ML",
                                                                                     "outcome":  "Giải thích mô hình học từ dữ liệu và cách đánh giá kết quả phân loại độ chính xác của mô hình.",
                                                                                     "subjects":  [
-                                                                                                     "Máy học",
-                                                                                                     "Deep Learning trong khoa học dữ liệu"
+                                                                                                     "CS114 - Máy học",
+                                                                                                     "DS201 - Deep Learning trong khoa học dữ liệu"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -556,7 +556,7 @@
                                                                "name":  "Phát hiện gian lận",
                                                                "outcome":  "Giải thích mục tiêu và thách thức của việc nhận biết dấu hiệu gian lận tinh vi trong dữ liệu giao dịch người dùng.",
                                                                "subjects":  [
-                                                                                "Khoa học dữ liệu cho an toàn thông tin"
+                                                                                "DS321 - Khoa học dữ liệu cho an toàn thông tin"
                                                                             ]
                                                            },
                                                            {
@@ -567,7 +567,7 @@
                                                                                     "name":  "Học máy",
                                                                                     "outcome":  "Giải thích phương pháp huấn luyện mô hình dự đoán từ dữ liệu kết hợp âm thanh, hình ảnh và văn bản.",
                                                                                     "subjects":  [
-                                                                                                     "Máy học"
+                                                                                                     "CS114 - Máy học"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -589,14 +589,14 @@
                                                                                     "name":  "Mô hình học sâu",
                                                                                     "outcome":  "Giải thích cách mô hình học sâu lan truyền tiến và tính toán đạo hàm lan truyền ngược để phân loại dữ liệu.",
                                                                                     "subjects":  [
-                                                                                                     "Deep Learning trong khoa học dữ liệu"
+                                                                                                     "DS201 - Deep Learning trong khoa học dữ liệu"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Học máy",
                                                                                                          "outcome":  "Giải thích khái niệm không gian đặc trưng và ranh giới quyết định giữa các lớp đối tượng.",
                                                                                                          "subjects":  [
-                                                                                                                          "Máy học"
+                                                                                                                          "CS114 - Máy học"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -611,7 +611,7 @@
                                                                                     "name":  "Phương pháp học máy trong an toàn thông tin",
                                                                                     "outcome":  "Hiểu cách đo lường độ sụt giảm độ chính xác và phương pháp bảo vệ mô hình trước các dữ liệu có tính chất đối kháng.",
                                                                                     "subjects":  [
-                                                                                                     "Phương pháp học máy trong an toàn thông tin"
+                                                                                                     "NT522 - Phương pháp học máy trong an toàn thông tin"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -637,21 +637,21 @@
                                                                "name":  "Học chuyển giao",
                                                                "outcome":  "Biết cách tận dụng lại mô hình AI đã huấn luyện sẵn để giải bài toán mới mà không cần huấn luyện lại từ đầu.",
                                                                "subjects":  [
-                                                                                "Thiết kế hệ thống học máy"
+                                                                                "DS322 - Thiết kế hệ thống học máy"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Học sâu",
                                                                                     "outcome":  "Hiểu cách mạng nơ-ron nhiều tầng tự động tìm ra các đặc trưng quan trọng từ dữ liệu phức tạp.",
                                                                                     "subjects":  [
-                                                                                                     "Deep Learning trong khoa học dữ liệu"
+                                                                                                     "DS201 - Deep Learning trong khoa học dữ liệu"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Học máy",
                                                                                                          "outcome":  "Hiểu cách máy tính học từ dữ liệu (có nhãn hoặc không nhãn) để tự đưa ra dự đoán.",
                                                                                                          "subjects":  [
-                                                                                                                          "Học máy thống kê"
+                                                                                                                          "DS102 - Học máy thống kê"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -662,21 +662,21 @@
                                                                "name":  "Đánh giá mô hình học máy",
                                                                "outcome":  "Biết cách kiểm tra xem mô hình AI có chạy tốt trên dữ liệu thực tế hay chỉ học vẹt dữ liệu cũ.",
                                                                "subjects":  [
-                                                                                "Phân tích dữ liệu"
+                                                                                "DS111 - Phân tích dữ liệu"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Xác suất thống kê",
                                                                                     "outcome":  "Biết tính toán và đọc hiểu các chỉ số thống kê cơ bản để rút ra nhận định chính xác từ dữ liệu.",
                                                                                     "subjects":  [
-                                                                                                     "Xác suất thống kê"
+                                                                                                     "MA005 - Xác suất thống kê"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Đại số tuyến tính",
                                                                                                          "outcome":  "Nắm được các phép tính ma trận và vector cơ bản dùng để biến đổi dữ liệu trong mô hình AI.",
                                                                                                          "subjects":  [
-                                                                                                                          "Đại số tuyến tính"
+                                                                                                                          "MA003 - Đại số tuyến tính"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -696,21 +696,21 @@
                                                                "name":  "Dữ liệu lớn",
                                                                "outcome":  "Hiểu cách lưu trữ và xử lý lượng dữ liệu khổng lồ bằng cách chia nhỏ công việc cho nhiều máy tính cùng chạy.",
                                                                "subjects":  [
-                                                                                "Công nghệ dữ liệu lớn"
+                                                                                "IE212 - Công nghệ dữ liệu lớn"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Điện toán đám mây",
                                                                                     "outcome":  "Biết cách thuê máy chủ ảo và dịch vụ đám mây để lưu trữ và chạy các chương trình xử lý dữ liệu lớn.",
                                                                                     "subjects":  [
-                                                                                                     "Dữ liệu lớn trên nền điện toán đám mây"
+                                                                                                     "MSIS406 - Dữ liệu lớn trên nền điện toán đám mây"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Cấu trúc dữ liệu và giải thuật",
                                                                                                          "outcome":  "Biết cách tổ chức dữ liệu hợp lý và chọn giải thuật phù hợp để chương trình chạy nhanh, tốn ít RAM.",
                                                                                                          "subjects":  [
-                                                                                                                          "Cấu trúc dữ liệu và giải thuật"
+                                                                                                                          "IT003 - Cấu trúc dữ liệu và giải thuật"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -721,14 +721,14 @@
                                                                "name":  "Khai phá dữ liệu",
                                                                "outcome":  "Biết cách tìm ra các quy luật, nhóm khách hàng hoặc hành vi bất thường ẩn giấu trong kho dữ liệu lớn.",
                                                                "subjects":  [
-                                                                                "Phân tích dữ liệu lớn"
+                                                                                "DS200 - Phân tích dữ liệu lớn"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Tiền xử lý dữ liệu",
                                                                                     "outcome":  "Biết cách lọc dữ liệu rác, điền thông tin bị thiếu và đưa dữ liệu về định dạng chuẩn để sẵn sàng phân tích.",
                                                                                     "subjects":  [
-                                                                                                     "Thu thập và tiền xử lý dữ liệu"
+                                                                                                     "DS103 - Thu thập và tiền xử lý dữ liệu"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -746,21 +746,21 @@
                                                                "name":  "Tối ưu hóa câu truy vấn",
                                                                "outcome":  "Biết cách viết và tinh chỉnh câu lệnh SQL để cơ sở dữ liệu trả kết quả nhanh nhất, tốn ít tài nguyên nhất.",
                                                                "subjects":  [
-                                                                                "Nguyên lý các hệ cơ sở dữ liệu"
+                                                                                "CS5423 - Nguyên lý các hệ cơ sở dữ liệu"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Quản trị cơ sở dữ liệu",
                                                                                     "outcome":  "Hiểu cách phân quyền người dùng, sao lưu an toàn và giữ dữ liệu luôn nhất quán khi nhiều người cùng truy cập.",
                                                                                     "subjects":  [
-                                                                                                     "Thiết kế, quản lý và quản trị hệ cơ sở dữ liệu"
+                                                                                                     "MSIS4013 - Thiết kế, quản lý và quản trị hệ cơ sở dữ liệu"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Cơ sở dữ liệu",
                                                                                                          "outcome":  "Biết cách thiết kế bảng dữ liệu và dùng câu lệnh SQL để lưu trữ, tìm kiếm thông tin hàng ngày.",
                                                                                                          "subjects":  [
-                                                                                                                          "Cơ sở dữ liệu"
+                                                                                                                          "IT004 - Cơ sở dữ liệu"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -771,14 +771,14 @@
                                                                "name":  "Cơ sở dữ liệu phân tán",
                                                                "outcome":  "Hiểu cách chia nhỏ và lưu dữ liệu trên nhiều máy chủ khác nhau để hệ thống không bị sập khi quá tải.",
                                                                "subjects":  [
-                                                                                "Cơ sở dữ liệu phân tán"
+                                                                                "IS211 - Cơ sở dữ liệu phân tán"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Kho dữ liệu",
                                                                                     "outcome":  "Biết cách gom dữ liệu từ nhiều nguồn về một nơi để làm báo cáo tổng hợp và hỗ trợ ra quyết định kinh doanh.",
                                                                                     "subjects":  [
-                                                                                                     "Phân tích kho dữ liệu"
+                                                                                                     "DS315 - Phân tích kho dữ liệu"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -796,21 +796,21 @@
                                                                "name":  "Phân tích chuỗi thời gian",
                                                                "outcome":  "Hiểu cách phân tích dữ liệu theo dòng thời gian để nhận diện xu hướng và dự đoán giá trị trong tương lai (như giá cả, lưu lượng).",
                                                                "subjects":  [
-                                                                                "Phân tích dữ liệu chuỗi thời gian và ứng dụng"
+                                                                                "DS305 - Phân tích dữ liệu chuỗi thời gian và ứng dụng"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Mô hình thống kê",
                                                                                     "outcome":  "Nắm được cách dùng các công thức thống kê chuỗi thời gian phổ biến (như ARIMA) để làm dự báo.",
                                                                                     "subjects":  [
-                                                                                                     "Phân tích thống kê đa biến"
+                                                                                                     "DS302 - Phân tích thống kê đa biến"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Phân tích dữ liệu",
                                                                                                          "outcome":  "Biết cách làm sạch, lọc bỏ xu thế tăng giảm và kiểm tra tính ổn định của chuỗi số liệu theo thời gian.",
                                                                                                          "subjects":  [
-                                                                                                                          "Xử lý dữ liệu thống kê"
+                                                                                                                          "IE201 - Xử lý dữ liệu thống kê"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -821,14 +821,14 @@
                                                                "name":  "Suy diễn thống kê",
                                                                "outcome":  "Biết cách đánh giá mức độ tin cậy và biên độ sai số của các kết quả dự báo trong tương lai.",
                                                                "subjects":  [
-                                                                                "Thống kê Bayes"
+                                                                                "DS303 - Thống kê Bayes"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Xác suất thống kê",
                                                                                     "outcome":  "Hiểu ý nghĩa của xác suất, độ lệch chuẩn và phân phối dữ liệu khi phân tích các hiện tượng ngẫu nhiên.",
                                                                                     "subjects":  [
-                                                                                                     "Xác suất thống kê"
+                                                                                                     "MA005 - Xác suất thống kê"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -846,14 +846,14 @@
                                                                "name":  "Phân tích mạng xã hội",
                                                                "outcome":  "Biết cách đo lường độ gắn kết của người dùng, số lượng người theo dõi và cách thông tin lan truyền xung quanh KOL trên mạng xã hội.",
                                                                "subjects":  [
-                                                                                "Phân tích và mô hình mạng xã hội"
+                                                                                "IE233 - Phân tích và mô hình mạng xã hội"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Cấu trúc dữ liệu và giải thuật",
                                                                                     "outcome":  "Hiểu cách biểu diễn mối quan hệ giữa các tài khoản dưới dạng đồ thị (nút và đường nối) và cách duyệt qua mạng lưới đó.",
                                                                                     "subjects":  [
-                                                                                                     "Cấu trúc dữ liệu và giải thuật"
+                                                                                                     "IT003 - Cấu trúc dữ liệu và giải thuật"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -862,14 +862,14 @@
                                                                "name":  "Khai thác dữ liệu truyền thông xã hội",
                                                                "outcome":  "Biết cách lấy dữ liệu bài đăng, nhận biết bình luận khen chê và đo mức độ quan tâm của khán giả đối với bài viết.",
                                                                "subjects":  [
-                                                                                "Phân tích dữ liệu truyền thông xã hội"
+                                                                                "DS307 - Phân tích dữ liệu truyền thông xã hội"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Tiền xử lý dữ liệu",
                                                                                     "outcome":  "Biết cách dọn dẹp tiếng lóng, viết tắt, biểu tượng cảm xúc và tách từ tiếng Việt để máy tính đọc hiểu văn bản.",
                                                                                     "subjects":  [
-                                                                                                     "Thu thập và tiền xử lý dữ liệu"
+                                                                                                     "DS103 - Thu thập và tiền xử lý dữ liệu"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -887,14 +887,14 @@
                                                                "name":  "Phân tích dữ liệu kinh doanh",
                                                                "outcome":  "Biết cách lọc ra những tính năng hoặc điểm người tiêu dùng khen/chê nhiều nhất về một sản phẩm trên mạng xã hội.",
                                                                "subjects":  [
-                                                                                "Phân tích dữ liệu kinh doanh"
+                                                                                "IS403 - Phân tích dữ liệu kinh doanh"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Khai phá dữ liệu",
                                                                                     "outcome":  "Biết cách tìm kiếm các cụm từ hoặc chủ đề lặp đi lặp lại trong hàng ngàn bài đánh giá của người mua hàng.",
                                                                                     "subjects":  [
-                                                                                                     "Khai phá dữ liệu trong doanh nghiệp"
+                                                                                                     "DS317 - Khai phá dữ liệu trong doanh nghiệp"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -903,14 +903,14 @@
                                                                "name":  "Trực quan hóa dữ liệu",
                                                                "outcome":  "Biết cách vẽ biểu đồ trực quan, dễ nhìn để nhà quản lý nắm bắt ngay cảm nghĩ của khách hàng về sản phẩm.",
                                                                "subjects":  [
-                                                                                "Phân tích và trực quan dữ liệu"
+                                                                                "IE313 - Phân tích và trực quan dữ liệu"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Thống kê mô tả",
                                                                                     "outcome":  "Biết cách tính toán các con số trung bình, tỷ lệ phần trăm và độ biến động của các đánh giá sao của người dùng.",
                                                                                     "subjects":  [
-                                                                                                     "Xử lý dữ liệu thống kê"
+                                                                                                     "IE201 - Xử lý dữ liệu thống kê"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -928,21 +928,21 @@
                                                                "name":  "Thương mại điện tử",
                                                                "outcome":  "Hiểu cách xây dựng mô hình dự đoán số lượng đơn đặt hàng, doanh thu và nguy cơ khách hủy dịch vụ trên sàn TMĐT.",
                                                                "subjects":  [
-                                                                                "Công nghệ thông tin trong thương mại điện tử"
+                                                                                "MSIS4133 - Công nghệ thông tin trong thương mại điện tử"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Học máy",
                                                                                     "outcome":  "Biết cách dùng học máy để phân nhóm khách hàng theo thói quen mua sắm nhằm gợi ý sản phẩm phù hợp.",
                                                                                     "subjects":  [
-                                                                                                     "Học máy thống kê"
+                                                                                                     "DS102 - Học máy thống kê"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Xác suất thống kê",
                                                                                                          "outcome":  "Nắm vững các phép tính xác suất cơ bản để ước tính cơ hội mua hàng của người tiêu dùng.",
                                                                                                          "subjects":  [
-                                                                                                                          "Xác suất thống kê"
+                                                                                                                          "MA005 - Xác suất thống kê"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -953,14 +953,14 @@
                                                                "name":  "Kho dữ liệu",
                                                                "outcome":  "Biết cách thiết kế kho dữ liệu lưu trữ lịch sử hàng triệu lượt mua hàng, giỏ hàng để phục vụ phân tích.",
                                                                "subjects":  [
-                                                                                "Phân tích kho dữ liệu"
+                                                                                "DS315 - Phân tích kho dữ liệu"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Cơ sở dữ liệu",
                                                                                     "outcome":  "Hiểu cách lưu thông tin sản phẩm, đơn hàng và khách hàng vào các bảng cơ sở dữ liệu có quan hệ với nhau.",
                                                                                     "subjects":  [
-                                                                                                     "Cơ sở dữ liệu"
+                                                                                                     "IT004 - Cơ sở dữ liệu"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -978,21 +978,21 @@
                                                                "name":  "Học máy y sinh",
                                                                "outcome":  "Hiểu cách ứng dụng AI để cảnh báo nguy cơ tái nhập viện của bệnh nhân hoặc hỗ trợ bác sĩ nhận diện bệnh sớm.",
                                                                "subjects":  [
-                                                                                "Thiết kế ứng dụng với dữ liệu chuyên sâu"
+                                                                                "DS325 - Thiết kế ứng dụng với dữ liệu chuyên sâu"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Học máy",
                                                                                     "outcome":  "Biết cách huấn luyện các thuật toán phân loại bệnh dựa trên hồ sơ xét nghiệm và tiền sử bệnh án.",
                                                                                     "subjects":  [
-                                                                                                     "Thiết kế hệ thống học máy"
+                                                                                                     "DS322 - Thiết kế hệ thống học máy"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Tiền xử lý dữ liệu",
                                                                                                          "outcome":  "Biết cách che giấu thông tin cá nhân của bệnh nhân để bảo mật danh tính và xử lý các chỉ số xét nghiệm bị thiếu.",
                                                                                                          "subjects":  [
-                                                                                                                          "Thu thập và tiền xử lý dữ liệu"
+                                                                                                                          "DS103 - Thu thập và tiền xử lý dữ liệu"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -1003,14 +1003,14 @@
                                                                "name":  "Đánh giá mô hình học máy",
                                                                "outcome":  "Biết cách đo độ chính xác của dự đoán y khoa, tránh tình trạng bỏ sót ca bệnh nguy hiểm.",
                                                                "subjects":  [
-                                                                                "Phân tích dữ liệu"
+                                                                                "DS111 - Phân tích dữ liệu"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Xác suất thống kê",
                                                                                     "outcome":  "Hiểu cách tính toán rủi ro bệnh tật dựa trên xác suất điều kiện và các chỉ số sức khỏe của người bệnh.",
                                                                                     "subjects":  [
-                                                                                                     "Xác suất thống kê"
+                                                                                                     "MA005 - Xác suất thống kê"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -1028,14 +1028,14 @@
                                                                "name":  "Học sâu",
                                                                "outcome":  "Hiểu cách mô hình Transformer nhớ được các thông tin quan trọng từ quá khứ xa xôi để dự báo dữ liệu tương lai chuẩn xác hơn.",
                                                                "subjects":  [
-                                                                                "Deep Learning trong khoa học dữ liệu"
+                                                                                "DS201 - Deep Learning trong khoa học dữ liệu"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Học máy",
                                                                                     "outcome":  "Nắm được cách mạng nơ-ron tự điều chỉnh các trọng số bên trong để giảm dần sai số sau mỗi lần học.",
                                                                                     "subjects":  [
-                                                                                                     "Học máy thống kê"
+                                                                                                     "DS102 - Học máy thống kê"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -1044,21 +1044,21 @@
                                                                "name":  "Phân tích chuỗi thời gian",
                                                                "outcome":  "Biết cách bóc tách chuỗi dữ liệu thành 3 phần: xu hướng dài hạn, chu kỳ lặp lại theo mùa và những biến động ngẫu nhiên bất ngờ.",
                                                                "subjects":  [
-                                                                                "Phân tích dữ liệu chuỗi thời gian và ứng dụng"
+                                                                                "DS305 - Phân tích dữ liệu chuỗi thời gian và ứng dụng"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Phân tích dữ liệu",
                                                                                     "outcome":  "Biết cách làm phẳng và lọc bớt các đột biến thất thường để đường dữ liệu trở nên mượt mà, dễ phân tích hơn.",
                                                                                     "subjects":  [
-                                                                                                     "Xử lý dữ liệu thống kê"
+                                                                                                     "IE201 - Xử lý dữ liệu thống kê"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Đại số tuyến tính",
                                                                                                          "outcome":  "Nắm vững các phép nhân ma trận cơ bản giúp biến đổi và nén các tín hiệu dữ liệu số.",
                                                                                                          "subjects":  [
-                                                                                                                          "Đại số tuyến tính"
+                                                                                                                          "MA003 - Đại số tuyến tính"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -1078,21 +1078,21 @@
                                                                "name":  "Tối ưu hóa câu truy vấn",
                                                                "outcome":  "Hiểu cách ứng dụng mạng nơ-ron để đoán trước câu truy vấn SQL nào chạy nhanh nhất mà không cần chạy thử thực tế.",
                                                                "subjects":  [
-                                                                                "Nguyên lý các hệ cơ sở dữ liệu"
+                                                                                "CS5423 - Nguyên lý các hệ cơ sở dữ liệu"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Quản trị cơ sở dữ liệu",
                                                                                     "outcome":  "Hiểu cách tạo chỉ mục (index) và cách hệ thống tự chọn con đường ngắn nhất để lấy dữ liệu từ đĩa cứng.",
                                                                                     "subjects":  [
-                                                                                                     "Thiết kế, quản lý và quản trị hệ cơ sở dữ liệu"
+                                                                                                     "MSIS4013 - Thiết kế, quản lý và quản trị hệ cơ sở dữ liệu"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Cơ sở dữ liệu",
                                                                                                          "outcome":  "Biết cách ghép nối nhiều bảng dữ liệu và dùng câu lệnh SELECT để trích xuất đúng thông tin cần tìm.",
                                                                                                          "subjects":  [
-                                                                                                                          "Cơ sở dữ liệu"
+                                                                                                                          "IT004 - Cơ sở dữ liệu"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -1103,14 +1103,14 @@
                                                                "name":  "Học sâu",
                                                                "outcome":  "Biết cách biến một câu lệnh truy vấn phức tạp thành dạng vector số để mô hình học sâu có thể đọc hiểu.",
                                                                "subjects":  [
-                                                                                "Deep Learning trong khoa học dữ liệu"
+                                                                                "DS201 - Deep Learning trong khoa học dữ liệu"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Học máy",
                                                                                     "outcome":  "Nắm được cách máy tính học từ các lần chạy truy vấn trước để ngày càng dự đoán thời gian chạy chính xác hơn.",
                                                                                     "subjects":  [
-                                                                                                     "Học máy thống kê"
+                                                                                                     "DS102 - Học máy thống kê"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -1128,14 +1128,14 @@
                                                                "name":  "Phân tích tài chính dữ liệu lớn",
                                                                "outcome":  "Biết cách dự đoán số lượng người dùng mới và doanh thu sàn bán lẻ trực tuyến trong các tháng tiếp theo.",
                                                                "subjects":  [
-                                                                                "Phân tích dữ liệu lớn trong tài chính"
+                                                                                "DS306 - Phân tích dữ liệu lớn trong tài chính"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Thương mại điện tử",
                                                                                     "outcome":  "Hiểu các chỉ số kinh doanh then chốt như giá trị đơn hàng trung bình, chi phí tìm một khách hàng mới và tỷ lệ chốt đơn.",
                                                                                     "subjects":  [
-                                                                                                     "Công nghệ thông tin trong thương mại điện tử"
+                                                                                                     "MSIS4133 - Công nghệ thông tin trong thương mại điện tử"
                                                                                                  ]
                                                                                 }
                                                                             ]
@@ -1144,21 +1144,21 @@
                                                                "name":  "Học sâu",
                                                                "outcome":  "Hiểu cách mạng nơ-ron có bộ nhớ (như LSTM) ghi nhớ nhịp tăng trưởng doanh thu theo mùa mua sắm cuối năm.",
                                                                "subjects":  [
-                                                                                "Deep Learning trong khoa học dữ liệu"
+                                                                                "DS201 - Deep Learning trong khoa học dữ liệu"
                                                                             ],
                                                                "children":  [
                                                                                 {
                                                                                     "name":  "Phân tích chuỗi thời gian",
                                                                                     "outcome":  "Biết cách so sánh nhiều đường dự báo khác nhau để chọn ra mô hình có độ lệch thấp nhất so với số liệu thực tế.",
                                                                                     "subjects":  [
-                                                                                                     "Phân tích dữ liệu chuỗi thời gian và ứng dụng"
+                                                                                                     "DS305 - Phân tích dữ liệu chuỗi thời gian và ứng dụng"
                                                                                                  ],
                                                                                     "children":  [
                                                                                                      {
                                                                                                          "name":  "Xác suất thống kê",
                                                                                                          "outcome":  "Hiểu cách kiểm tra xem các yếu tố kinh tế (như khuyến mãi, mùa vụ) có thực sự tác động đến doanh thu hay không.",
                                                                                                          "subjects":  [
-                                                                                                                          "Xác suất thống kê"
+                                                                                                                          "MA005 - Xác suất thống kê"
                                                                                                                       ]
                                                                                                      }
                                                                                                  ]
@@ -1204,7 +1204,7 @@
                                                                "outcome":  "Giải thích được nguyên lý các bài toán NLP cơ bản và quy trình xử lý dữ liệu dạng văn bản cho máy tính.",
                                                                "subjects":  [
                                                                                 "CS221 - Xử lý ngôn ngữ tự nhiên",
-                                                                                "Cs324 - Máy học trong xử lý ngôn ngữ tự nhiên"
+                                                                                "CS324 - Máy học trong xử lý ngôn ngữ tự nhiên"
                                                                             ],
                                                                "children":  [
                                                                                 {
@@ -1218,7 +1218,7 @@
                                                                                                          "name":  "Học máy",
                                                                                                          "outcome":  "Giải thích được nguyên lý các giải thuật học có giám sát và kỹ thuật trích xuất đặc trưng văn bản cơ bản (TF-IDF, Bag-of-Words, Word2Vec).",
                                                                                                          "subjects":  [
-                                                                                                                          "CS114 - Học máy"
+                                                                                                                          "CS114 - Máy học"
                                                                                                                       ],
                                                                                                          "children":  [
                                                                                                                           {
