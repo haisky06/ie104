@@ -257,7 +257,6 @@ function createGroupButton(id, name) {
   const button = element("button", "topics-groups__button", name);
   button.type = "button";
   button.dataset.group = id;
-  if (id) button.dataset.domainTone = resolveGroupTone(id);
   return button;
 }
 
