@@ -1020,11 +1020,19 @@ function buildScholarPopoverElement(displayName, info, showCloseButton) {
   }
 
   // Chân popover: link Google Scholar an toàn và ngày cập nhật.
-  if (info.scholarUrl || info.asOf) {
+  if (info.scholarUrl || info.orcidUrl || info.sourceUrl || info.asOf) {
     const footer = element("div", "scholar-popover__footer");
     if (info.scholarUrl) {
       const scholarLink = externalLink("Google Scholar ↗", info.scholarUrl);
       if (scholarLink) footer.append(scholarLink);
+    }
+    if (info.orcidUrl) {
+      const orcidLink = externalLink("ORCID ↗", info.orcidUrl);
+      if (orcidLink) footer.append(orcidLink);
+    }
+    if (info.sourceUrl && info.sourceUrl !== info.scholarUrl) {
+      const sourceLink = externalLink("Nguồn chỉ số ↗", info.sourceUrl);
+      if (sourceLink) footer.append(sourceLink);
     }
     if (info.asOf) {
       footer.append(element("span", "", "Cập nhật: " + info.asOf));

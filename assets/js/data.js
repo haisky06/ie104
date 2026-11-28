@@ -339,10 +339,10 @@ export function summarizeTopicScope(topic) {
 }
 
 /**
- * Trích xuất thông tin chỉ số Google Scholar và Lab từ hồ sơ giảng viên (ưu tiên schema Job 4 mới, dự phòng trường cũ).
- * Bảo toàn số 0 thật và không tự biến giá trị null/thiếu thành 0.
+ * Trích xuất nghiên cứu và lab, ưu tiên trọn bộ chỉ số mới cùng nguồn và ngày thống kê.
+ * Chỉ đọc bộ chỉ số cũ khi hồ sơ chưa có bộ mới; giữ số 0 có thật.
  * @param {object|null|undefined} lecturer Bản ghi giảng viên từ lecturers.json.
- * @returns {{hasData: boolean, hIndex: number|null, publicationCount: number|null, citationCount: number|null, i10Index: number|null, scholarUrl: string|null, asOf: string|null, labs: Array<{name: string, url: string|null}>}} Dữ liệu Scholar đã chuẩn hóa.
+ * @returns {{hasData: boolean, hIndex: number|null, publicationCount: number|null, citationCount: number|null, i10Index: number|null, scholarUrl: string|null, orcidUrl: string|null, sourceUrl: string|null, asOf: string|null, labs: Array<{name: string, url: string|null}>}} Dữ liệu nghiên cứu đã chuẩn hóa.
  */
 export function extractLecturerScholarInfo(lecturer) {
   const empty = {
@@ -352,6 +352,8 @@ export function extractLecturerScholarInfo(lecturer) {
     citationCount: null,
     i10Index: null,
     scholarUrl: null,
+    orcidUrl: null,
+    sourceUrl: null,
     asOf: null,
     labs: [],
   };
@@ -361,20 +363,20 @@ export function extractLecturerScholarInfo(lecturer) {
   const legacyMetric = Array.isArray(lecturer.metrics) ? lecturer.metrics[0] : null;
   const newMetric = lecturer.research?.metrics || null;
 
-  const hIndex = isValidNum(newMetric?.hIndex)
-    ? newMetric.hIndex
+  const hIndex = newMetric
+    ? isValidNum(newMetric.hIndex) ? newMetric.hIndex : null
     : isValidNum(legacyMetric?.hIndex)
       ? legacyMetric.hIndex
       : null;
   const publicationCount = isValidNum(newMetric?.publicationCount)
     ? newMetric.publicationCount
     : null;
-  const citationCount = isValidNum(newMetric?.citationCount)
-    ? newMetric.citationCount
+  const citationCount = newMetric
+    ? isValidNum(newMetric.citationCount) ? newMetric.citationCount : null
     : isValidNum(legacyMetric?.citations)
       ? legacyMetric.citations
       : null;
-  const i10Index = isValidNum(legacyMetric?.i10Index) ? legacyMetric.i10Index : null;
+  const i10Index = !newMetric && isValidNum(legacyMetric?.i10Index) ? legacyMetric.i10Index : null;
 
   const legacyScholar = Array.isArray(lecturer.researchProfiles)
     ? lecturer.researchProfiles.find((p) => /scholar/i.test(p?.label || ""))?.url
@@ -382,7 +384,12 @@ export function extractLecturerScholarInfo(lecturer) {
   const scholarUrl = safeWebUrl(
     lecturer.research?.scholarUrl || newMetric?.sourceUrl || legacyMetric?.sourceUrl || legacyScholar || "",
   );
-  const asOf = newMetric?.asOf || legacyMetric?.asOf || null;
+  const sourceUrl = safeWebUrl(newMetric ? newMetric.sourceUrl || "" : legacyMetric?.sourceUrl || "");
+  const asOf = newMetric ? newMetric.asOf || null : legacyMetric?.asOf || null;
+  const orcid = typeof lecturer.research?.orcid === "string" ? lecturer.research.orcid.trim() : "";
+  const orcidUrl = /^\d{4}-\d{4}-\d{4}-[\dX]{4}$/.test(orcid)
+    ? safeWebUrl("https://orcid.org/" + orcid)
+    : null;
 
   const labs = Array.isArray(lecturer.labs)
     ? lecturer.labs
@@ -396,9 +403,10 @@ export function extractLecturerScholarInfo(lecturer) {
     citationCount !== null ||
     i10Index !== null ||
     Boolean(scholarUrl) ||
+    Boolean(orcidUrl) ||
     labs.length > 0;
 
-  return { hasData, hIndex, publicationCount, citationCount, i10Index, scholarUrl, asOf, labs };
+  return { hasData, hIndex, publicationCount, citationCount, i10Index, scholarUrl, orcidUrl, sourceUrl, asOf, labs };
 }
 
 /** Tạo hàng chủ đề dùng chung cho khám phá và hồ sơ giảng viên.

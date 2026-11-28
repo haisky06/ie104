@@ -18,6 +18,7 @@ import {
   createGroupTags,
   getScrollBehavior,
   countTopicNodes,
+  extractLecturerScholarInfo,
 } from "./data.js";
 
 /** Số lượng chủ đề tối đa trên một trang trong hồ sơ giảng viên. */
@@ -158,8 +159,10 @@ function renderProfile(lecturer, related, groups) {
   const quickFacts = createQuickFacts(related);
   if (quickFacts) card.append(quickFacts);
 
-  const links = createResearchLinks(lecturer.researchProfiles || []);
-  const metrics = renderMetrics(lecturer.metrics || []);
+  const research = extractLecturerScholarInfo(lecturer);
+  const links = createResearchLinks(lecturer, research);
+  const metrics = renderMetrics(research);
+  const labs = createLabs(research.labs);
   topicCurrentPage = 1;
   const topicsSection = createRelatedTopics(related);
 
@@ -168,13 +171,15 @@ function renderProfile(lecturer, related, groups) {
     card.append(createBiography(lecturer));
     if (links) card.append(links);
     if (metrics) card.append(metrics);
+    if (labs) card.append(labs);
     card.append(topicsSection);
   } else {
     // Hồ sơ chưa có dữ liệu giới thiệu chi tiết: ưu tiên Chủ đề nghiên cứu ngay sau header, đặt ghi chú ở cuối.
     card.append(topicsSection);
     if (links) card.append(links);
     if (metrics) card.append(metrics);
-    card.append(createMinimalProfileNote());
+    if (labs) card.append(labs);
+    if (!links && !metrics && !labs) card.append(createMinimalProfileNote());
   }
 
   document.getElementById("profile-content").replaceChildren(card);
@@ -326,17 +331,39 @@ function createMinimalProfileNote() {
 
 /**
  * Tạo khối danh sách liên kết hồ sơ nghiên cứu ngoài (Google Scholar, ORCID...).
- * @param {object[]} profiles - Danh sách liên kết hồ sơ ngoài.
+ * @param {object} lecturer Hồ sơ có thể chứa liên kết cũ.
+ * @param {object} research Dữ liệu nghiên cứu đã chuẩn hóa.
  * @returns {HTMLElement|null} Khối liên kết hoặc null nếu không có liên kết hợp lệ.
  */
-function createResearchLinks(profiles) {
+function createResearchLinks(lecturer, research) {
   const block = section("Hồ sơ nghiên cứu");
   const links = element("div", "profile-links");
+  const profiles = [
+    { label: "Google Scholar", url: research.scholarUrl },
+    { label: "ORCID", url: research.orcidUrl },
+    ...(lecturer.researchProfiles || []),
+  ];
+  const seen = new Set();
   for (const profile of profiles) {
     const link = externalLink(profile.label, profile.url);
-    if (link) links.append(link);
+    if (link && !seen.has(link.href)) {
+      seen.add(link.href);
+      links.append(link);
+    }
   }
   if (!links.children.length) return null;
+  block.append(links);
+  return block;
+}
+
+/** Dựng danh sách lab khi hồ sơ có thông tin. @param {Array<{name:string,url:string|null}>} labs Lab đã chuẩn hóa. @returns {HTMLElement|null} Mục lab hoặc null. */
+function createLabs(labs) {
+  if (!labs.length) return null;
+  const block = section("Phòng nghiên cứu");
+  const links = element("div", "profile-links");
+  for (const lab of labs) {
+    links.append(externalLink(lab.name, lab.url) || element("span", "badge badge--subject", lab.name));
+  }
   block.append(links);
   return block;
 }
@@ -478,38 +505,26 @@ function createMetricCard(label, value) {
 }
 
 /**
- * Render khối số liệu chỉ số nghiên cứu; giữ nguyên giá trị 0 có thật và không bịa khi thiếu.
- * @param {object[]} records - Danh sách bản ghi chỉ số từ JSON.
+ * Render chỉ số từ cùng nguồn và thời điểm trong dữ liệu nghiên cứu chuẩn hóa.
+ * @param {object} research - Chỉ số, nguồn và ngày đã chuẩn hóa.
  * @returns {HTMLElement|null} Khối hiển thị chỉ số hoặc null nếu không có bản ghi hợp lệ.
  */
-function renderMetrics(records) {
+function renderMetrics(research) {
   const block = section("Chỉ số nghiên cứu");
-  let count = 0;
-
-  for (const record of records) {
-    const source = externalLink(record.sourceName || "Nguồn chỉ số", record.sourceUrl);
-    if (!source || !record.asOf) continue;
-
-    const grid = element("dl", "metrics-grid");
-    for (const [key, label] of [
-      ["citations", "Trích dẫn"],
-      ["hIndex", "h-index"],
-      ["i10Index", "i10-index"],
-    ]) {
-      if (typeof record[key] === "number" && Number.isFinite(record[key]) && record[key] >= 0) {
-        grid.append(createMetricCard(label, record[key]));
-      }
-    }
-
-    if (!grid.children.length) continue;
-
-    const note = element("p", "profile-source-note");
-    note.append(source, " · Ngày thống kê: ", createDateNode(record.asOf));
-    if (record.scope === "all-time") note.append(" · Toàn bộ thời gian");
-
-    block.append(grid, note);
-    count++;
+  const source = externalLink("Nguồn chỉ số", research.sourceUrl);
+  if (!source || !research.asOf) return null;
+  const grid = element("dl", "metrics-grid");
+  for (const [value, label] of [
+    [research.citationCount, "Trích dẫn"],
+    [research.hIndex, "h-index"],
+    [research.publicationCount, "Công bố"],
+    [research.i10Index, "i10-index"],
+  ]) {
+    if (value !== null) grid.append(createMetricCard(label, value));
   }
-
-  return count ? block : null;
+  if (!grid.children.length) return null;
+  const note = element("p", "profile-source-note");
+  note.append(source, " · Ngày thống kê: ", createDateNode(research.asOf));
+  block.append(grid, note);
+  return block;
 }

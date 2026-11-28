@@ -968,6 +968,12 @@ Các sửa hậu tích hợp thuộc nhóm trưởng điều phối agent; khôn
 
 **Sửa quy trình theo góp ý nhóm trưởng:** đã đối chiếu job-history/job-1.md và job-2.md. Bản tổng quan chuyển khỏi repo thành job-history/job-3.md; tạo task chi tiết cạnh code; sửa các link README/JOB-2/lịch sử để không trỏ tới file local không có trên GitHub. Nội dung công việc ôn vấn đáp giữ nguyên; chưa push/merge.
 
+## Đồng bộ dữ liệu giảng viên Job 4 — 28/11/2026
+
+Nhóm trưởng cập nhật `data/lecturers.json` với thông tin `research` và `labs` của 16 giảng viên. Bản tích hợp Job 4 đọc cùng dữ liệu này tại pop-up trang Khám phá và trang hồ sơ. Hàm chuẩn hóa dùng bộ chỉ số mới cùng nguồn/ngày; hồ sơ theo schema cũ vẫn được hỗ trợ khi chưa có `research.metrics`. Liên kết Scholar/ORCID trùng trong trường cũ được hiển thị một lần. Lab có link hiển thị liên kết, lab không có link hiển thị tên.
+
+Kết quả kiểm tra local: JSON có 16 hồ sơ; cú pháp các module JavaScript đạt; `git diff --check` đạt. Edge mở được cả 16 hồ sơ, đối chiếu số công bố/trích dẫn và lab từ JSON; thử pop-up của Nguyễn Tấn Cầm, Phan Thế Duy và Nguyễn Gia Tuấn Anh; không có lỗi `pageerror`. Với Nguyễn Tấn Cầm, dữ liệu mới hiển thị 351 trích dẫn, 66 công bố thay cho chỉ số cũ 325 trích dẫn. Chưa xác minh độc lập các chỉ số trên trang nguồn, chưa thử trên thiết bị thật. Các commit của đợt này nằm trên nhánh local `integration/job-4-hai`; chưa đưa lên GitHub.
+
 ## Công bố Job 3 theo yêu cầu nhóm trưởng
 
 Nhóm trưởng cho phép đưa bản hiện hành lên integration/job-3 và cập nhật main. Kiểm tra remote trước xuất bản: main 265b389, integration/job-2 741e5af; SHA PR #6/#7/#8 vẫn khớp nguồn đã ghi. Không merge chồng lại hoặc tự đóng PR cũ. Bản công bố gồm code đã tích hợp, sửa logo dark, lịch sử và task Job 3; không có job-history hoặc bản tổng quan local trong repo. README/CONTRIBUTING/AGENTS ưu tiên Job 3; hướng dẫn Job 2 giữ lịch sử.
