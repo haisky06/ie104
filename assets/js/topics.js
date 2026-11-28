@@ -1,48 +1,86 @@
 /** @file Trang Khám phá Chủ đề: tìm kiếm, lọc OR theo nhóm, sắp xếp A–Z và phân trang 12 mục. */
 import {
   loadResearch,
+  loadLecturers,
   flattenTopics,
   searchText,
   normalizeEmail,
   element,
+  externalLink,
+  extractLecturerScholarInfo,
+  resolveGroupTone,
+  topicUrl,
   createTopicRow,
   createPaginationNav,
 } from "./data.js";
+import { createInlineRoadmapDrawer } from "./inline-roadmap.js";
 
 const pageSize = 12;
 const MAX_COLLAPSED_GROUPS = 6;
 const state = {
   entries: [],
   groups: [],
+  lecturersByEmail: new Map(),
   selected: new Set(),
   query: "",
   page: 1,
   groupsExpanded: false,
+};
+const scholarPopoverState = {
+  el: null,
+  trigger: null,
+  pinned: false,
+  hideTimer: 0,
 };
 const status = document.getElementById("results-status");
 
 document.addEventListener("DOMContentLoaded", initTopics);
 
 /**
- * Khởi tạo trang khám phá sau khi DOM sẵn sàng: nạp JSON, khôi phục ?group=&q=&page= từ URL,
- * dựng bộ lọc và hiển thị danh sách (C8/UX-06: đồng bộ URL với trạng thái lọc/phân trang).
+ * Khởi tạo trang khám phá sau khi DOM sẵn sàng: nạp JSON chủ đề và giảng viên,
+ * khôi phục ?group=&q=&page= từ URL, dựng bộ lọc, gắn popover Scholar và hiển thị danh sách.
  * @returns {Promise<void>} Không trả về giá trị; cập nhật DOM theo trạng thái tải dữ liệu.
  */
 async function initTopics() {
   try {
-    const data = await loadResearch();
+    const [data, lecturerData] = await Promise.all([
+      loadResearch(),
+      loadLecturers().catch(() => null),
+    ]);
     // Trải phẳng toàn bộ chủ đề kèm thông tin nhóm để lọc và sắp xếp đồng nhất.
     state.entries = flattenTopics(data);
     state.groups = data.groups.map(getGroup);
+    state.lecturersByEmail = buildLecturerMap(lecturerData);
     restoreUrlState();
     renderGroups();
-    renderStats();
     bindFilters();
+    bindScholarPopover();
     renderTopics();
   } catch {
-    status.textContent = "Không thể tải dữ liệu chủ đề. Hãy tải lại trang để thử lại.";
-    document.getElementById("data-stats").textContent = "Chưa tải được thống kê.";
+    if (status) {
+      status.hidden = false;
+      status.textContent = "Không thể tải dữ liệu chủ đề. Hãy tải lại trang để thử lại.";
+    }
   }
+}
+
+/**
+ * Lập bản đồ tra cứu hồ sơ giảng viên theo email đã chuẩn hóa để hiển thị popover Scholar nhanh.
+ * @param {object|null} lecturerData Dữ liệu đọc từ lecturers.json.
+ * @returns {Map<string, object>} Bản đồ ánh xạ email chuẩn hóa sang bản ghi giảng viên.
+ */
+function buildLecturerMap(lecturerData) {
+  const map = new Map();
+  const list = Array.isArray(lecturerData)
+    ? lecturerData
+    : Array.isArray(lecturerData?.lecturers)
+      ? lecturerData.lecturers
+      : [];
+  for (const lecturer of list) {
+    const email = normalizeEmail(lecturer?.email);
+    if (email) map.set(email, lecturer);
+  }
+  return map;
 }
 
 /**
@@ -63,13 +101,15 @@ function getGroup(entry) {
 function restoreUrlState() {
   const params = new URLSearchParams(location.search);
 
-  // Nhóm: tham số dạng danh sách phân tách dấu phẩy (tuỳ chọn nhiều nhóm), chỉ nhận mã hợp lệ.
+  // Nhóm: chỉ nhận duy nhất một mã nhóm hợp lệ (lọc đơn).
   const groupParam = params.get("group");
   if (groupParam) {
     for (const id of groupParam.split(",")) {
       const groupId = id.trim();
       if (groupId && state.groups.some((group) => group.id === groupId)) {
+        state.selected.clear();
         state.selected.add(groupId);
+        break;
       }
     }
   }
@@ -264,22 +304,19 @@ function toggleGroupsExpanded() {
 }
 
 /**
- * Bật/tắt lựa chọn nhóm theo quy tắc OR và đưa phân trang về trang đầu.
+ * Chọn duy nhất một nhóm nghiên cứu (single-select) hoặc bỏ chọn để về "Tất cả".
  * @param {HTMLButtonElement} button - Nút nhóm vừa được bấm.
  * @returns {void}
  */
 function toggleGroup(button) {
   const id = button.dataset.group;
-  // Bấm "Tất cả" sẽ bỏ hết nhóm đang chọn; đồng bộ URL do syncUrl() ở cuối renderTopics().
-  if (!id) {
+  // Chỉ cho phép chọn một nhóm tại một thời điểm; bấm lại nhóm đang chọn hoặc "Tất cả" sẽ về mặc định.
+  if (!id || state.selected.has(id)) {
     state.selected.clear();
-  } else if (state.selected.has(id)) {
-    state.selected.delete(id);
   } else {
+    state.selected.clear();
     state.selected.add(id);
   }
-  // C8 (UX-06): URL (group/q/page) được syncUrl() ở cuối renderTopics() làm sạch tự động —
-  // không cần xóa riêng lẻ, tránh hai cơ chế query rời rạc.
   state.page = 1;
   // Khi đang thu gọn nhiều nhóm, dựng lại danh sách nút để ẩn/hiện đúng các nhóm ngoài top 6.
   if (state.groups.length > MAX_COLLAPSED_GROUPS && !state.groupsExpanded) {
@@ -362,21 +399,96 @@ function getFilteredTopics() {
  * @returns {void}
  */
 function renderTopics() {
+  closeScholarPopover();
   const entries = getFilteredTopics();
   const pageCount = Math.ceil(entries.length / pageSize);
   // Giới hạn state.page trong khoảng hợp lệ sau khi tập kết quả thay đổi.
   state.page = Math.max(1, Math.min(state.page, pageCount || 1));
   const start = (state.page - 1) * pageSize;
   const fragment = document.createDocumentFragment();
-  for (const entry of entries.slice(start, start + pageSize))
-    fragment.append(createTopicRow(entry));
+  const visibleEntries = entries.slice(start, start + pageSize);
+  for (let i = 0; i < visibleEntries.length; i++) {
+    fragment.append(createExpandableTopicItem(visibleEntries[i], start + i + 1));
+  }
   document.getElementById("topics-list").replaceChildren(fragment);
-  status.textContent = buildStatus(entries.length, start);
+  if (status) {
+    status.textContent = "";
+    status.hidden = true;
+  }
   renderEmptyState(entries.length);
   renderFilterState();
   createPaginationNav(document.getElementById("topic-pagination"), state.page, pageCount, "topics-pagination__button");
   // C8 (UX-06): đồng bộ ?group=&q=&page= với trạng thái vừa render (một cơ chế duy nhất).
   syncUrl();
+}
+
+/**
+ * Bọc thẻ chủ đề trong một khối 2 lớp (.topic-item): lớp trên là thẻ chủ đề,
+ * lớp dưới liền kề là khung sơ đồ lộ trình xổ xuống khi người dùng nhấn vào thẻ.
+ * @param {{group: object, topic: object}} entry Bản ghi chủ đề kèm nhóm nguồn.
+ * @param {number} index Số thứ tự hiển thị (1-based).
+ * @returns {HTMLDivElement} Khối chủ đề có khả năng xổ lộ trình trực tiếp.
+ */
+function createExpandableTopicItem(entry, index) {
+  const tone = resolveGroupTone(entry.group.id);
+  const item = element("div", "topic-item");
+  item.dataset.domainTone = tone;
+
+  const row = createTopicRow(entry, 2, true, {
+    index,
+    enableScholarHelp: true,
+    enableInlineRoadmap: true,
+  });
+  row.classList.add("topic-row--expandable");
+
+  let drawerCtrl = null;
+  let expanded = false;
+  const toggleBtn = row.querySelector(".topic-row__roadmap-toggle");
+  const toggleLabel = toggleBtn?.querySelector(".topic-row__roadmap-label");
+
+  /**
+   * Bật hoặc tắt lớp sơ đồ lộ trình xổ xuống liền kề bên dưới thẻ chủ đề.
+   * @param {boolean} [nextState=!expanded] Trạng thái mở/đóng mong muốn.
+   * @returns {void}
+   */
+  function setExpanded(nextState = !expanded) {
+    if (nextState === expanded) return;
+    expanded = nextState;
+
+    if (expanded && !drawerCtrl) {
+      drawerCtrl = createInlineRoadmapDrawer(entry, {
+        tone,
+        detailHref: topicUrl(entry.group, entry.topic),
+        onClose: () => setExpanded(false),
+      });
+      item.append(drawerCtrl.element);
+    }
+
+    // Kích hoạt lớp chuyển động ở frame tiếp theo khi drawer vừa được gắn lần đầu.
+    requestAnimationFrame(() => {
+      item.classList.toggle("topic-item--expanded", expanded);
+      if (expanded && drawerCtrl) {
+        drawerCtrl.mount();
+      }
+    });
+
+    if (toggleBtn) {
+      toggleBtn.setAttribute("aria-expanded", String(expanded));
+      if (toggleLabel) {
+        toggleLabel.textContent = expanded ? "Thu gọn lộ trình" : "Xem lộ trình";
+      }
+    }
+  }
+
+  row.addEventListener("click", (event) => {
+    // Giữ nguyên hành vi mặc định cho các liên kết (tiêu đề, giảng viên, Chi tiết →) và nút ?.
+    if (event.target.closest("a, .scholar-help-btn")) return;
+    if (event.target.closest("button") && !event.target.closest(".topic-row__roadmap-toggle")) return;
+    setExpanded(!expanded);
+  });
+
+  item.append(row);
+  return item;
 }
 
 /**
@@ -447,4 +559,334 @@ function changePage(event) {
   const heading = document.getElementById("results-heading");
   heading.focus({ preventScroll: true });
   heading.scrollIntoView({ block: "start" });
+}
+
+/* ==========================================================================
+   POPOVER THÔNG TIN GOOGLE SCHOLAR CỦA GIẢNG VIÊN (DESKTOP HOVER + MOBILE ?)
+   ========================================================================== */
+
+/**
+ * Gắn event delegation cho danh sách chủ đề để hiện popover chỉ số Scholar khi hover tên giảng viên
+ * (desktop) hoặc bấm nút dấu ? bên cạnh tên giảng viên (mobile).
+ * @returns {void}
+ */
+function bindScholarPopover() {
+  const listEl = document.getElementById("topics-list");
+  if (!listEl) return;
+
+  listEl.addEventListener("mouseover", handleLecturerHoverIn);
+  listEl.addEventListener("mouseout", handleLecturerHoverOut);
+  listEl.addEventListener("focusin", handleLecturerFocusIn);
+  listEl.addEventListener("focusout", handleLecturerFocusOut);
+  listEl.addEventListener("click", handleScholarHelpClick);
+
+  document.addEventListener("click", handleOutsidePopoverClick, true);
+  document.addEventListener("keydown", handlePopoverKeydown);
+  window.addEventListener("pagehide", closeScholarPopover);
+  window.addEventListener("pageshow", closeScholarPopover);
+  window.addEventListener("scroll", handlePopoverScroll, { passive: true });
+  window.addEventListener("resize", () => {
+    if (scholarPopoverState.el && scholarPopoverState.trigger) {
+      positionScholarPopover(scholarPopoverState.el, scholarPopoverState.trigger);
+    }
+  });
+}
+
+/**
+ * Mở popover ở chế độ hover khi con trỏ đi vào tên giảng viên trên desktop.
+ * @param {MouseEvent} event Sự kiện mouseover nổi bọt trên danh sách.
+ * @returns {void}
+ */
+function handleLecturerHoverIn(event) {
+  if (window.matchMedia("(hover: none)").matches) return;
+  const link = event.target.closest(".topic-row__lecturer-link");
+  if (!link) return;
+  clearTimeout(scholarPopoverState.hideTimer);
+  if (scholarPopoverState.trigger === link && scholarPopoverState.el) return;
+  openScholarPopover(link, false);
+}
+
+/**
+ * Hẹn đóng popover khi rời chuột khỏi tên giảng viên (cho phép di chuột vào khung popover).
+ * @param {MouseEvent} event Sự kiện mouseout trên danh sách.
+ * @returns {void}
+ */
+function handleLecturerHoverOut(event) {
+  if (scholarPopoverState.pinned) return;
+  const link = event.target.closest(".topic-row__lecturer-link");
+  if (!link) return;
+  scheduleCloseScholarPopover();
+}
+
+/**
+ * Mở popover khi bàn phím điều hướng (focus-visible) vào liên kết tên giảng viên trên desktop.
+ * @param {FocusEvent} event Sự kiện focusin.
+ * @returns {void}
+ */
+function handleLecturerFocusIn(event) {
+  if (window.matchMedia("(hover: none)").matches) return;
+  const link = event.target.closest(".topic-row__lecturer-link");
+  if (!link || !link.matches(":focus-visible")) return;
+  clearTimeout(scholarPopoverState.hideTimer);
+  openScholarPopover(link, false);
+}
+
+/**
+ * Đóng popover khi focus rời khỏi tên giảng viên và không nằm trong popover.
+ * @param {FocusEvent} event Sự kiện focusout.
+ * @returns {void}
+ */
+function handleLecturerFocusOut(event) {
+  if (scholarPopoverState.pinned) return;
+  const next = event.relatedTarget;
+  if (next && scholarPopoverState.el?.contains(next)) return;
+  scheduleCloseScholarPopover();
+}
+
+/**
+ * Bật/tắt popover ở chế độ ghim khi người dùng bấm nút ? (mobile), hoặc đóng sạch trước khi mở trang giảng viên.
+ * @param {MouseEvent} event Sự kiện click trên danh sách.
+ * @returns {void}
+ */
+function handleScholarHelpClick(event) {
+  if (event.target.closest(".topic-row__lecturer-link")) {
+    closeScholarPopover();
+    return;
+  }
+  const btn = event.target.closest(".scholar-help-btn");
+  if (!btn) return;
+  event.preventDefault();
+  event.stopPropagation();
+
+  if (scholarPopoverState.trigger === btn && scholarPopoverState.el) {
+    closeScholarPopover();
+    btn.blur();
+    return;
+  }
+  openScholarPopover(btn, true);
+}
+
+/**
+ * Đóng popover khi bấm ra ngoài nút ? và khung popover:
+ * (1) Bấm vào chính thẻ topic chứa tên giảng viên đó: chỉ đóng pop-up, gỡ highlight, tuyệt đối không xổ slide-down.
+ * (2) Bấm vào thẻ topic khác hoặc vùng ngoài: đóng pop-up và gỡ highlight ở thẻ chứa nút ? gốc.
+ * @param {MouseEvent} event Sự kiện click toàn cục (giai đoạn capture).
+ * @returns {void}
+ */
+function handleOutsidePopoverClick(event) {
+  if (!scholarPopoverState.el) return;
+  if (scholarPopoverState.el.contains(event.target)) return;
+  if (scholarPopoverState.trigger?.contains(event.target)) return;
+
+  const originItem = scholarPopoverState.trigger?.closest(".topic-item");
+  const clickedItem = event.target.closest?.(".topic-item");
+  const isSameTopic = Boolean(originItem && clickedItem === originItem);
+
+  closeScholarPopover();
+  if (originItem && originItem.contains(document.activeElement)) {
+    document.activeElement.blur();
+  }
+
+  if (isSameTopic) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+}
+
+/**
+ * Đóng popover khi nhấn Escape và trả focus về nút kích hoạt nếu đang ở chế độ ghim.
+ * @param {KeyboardEvent} event Sự kiện bàn phím toàn cục.
+ * @returns {void}
+ */
+function handlePopoverKeydown(event) {
+  if (event.key !== "Escape" || !scholarPopoverState.el) return;
+  const trigger = scholarPopoverState.trigger;
+  const wasPinned = scholarPopoverState.pinned;
+  closeScholarPopover();
+  if (wasPinned && trigger?.isConnected) {
+    trigger.focus({ preventScroll: true });
+  }
+}
+
+/**
+ * Cập nhật vị trí hoặc ẩn popover hover khi người dùng cuộn trang.
+ * @returns {void}
+ */
+function handlePopoverScroll() {
+  if (!scholarPopoverState.el || !scholarPopoverState.trigger) return;
+  if (!scholarPopoverState.pinned) {
+    closeScholarPopover();
+    return;
+  }
+  positionScholarPopover(scholarPopoverState.el, scholarPopoverState.trigger);
+}
+
+/**
+ * Hẹn giờ đóng popover sau 180ms để người dùng có thể di chuột từ tên GV vào khung popover.
+ * @returns {void}
+ */
+function scheduleCloseScholarPopover() {
+  clearTimeout(scholarPopoverState.hideTimer);
+  scholarPopoverState.hideTimer = window.setTimeout(() => {
+    if (!scholarPopoverState.pinned) closeScholarPopover();
+  }, 180);
+}
+
+/**
+ * Đóng và gỡ hoàn toàn popover Scholar khỏi DOM, đồng bộ lại thuộc tính aria-expanded.
+ * @returns {void}
+ */
+function closeScholarPopover() {
+  clearTimeout(scholarPopoverState.hideTimer);
+  if (scholarPopoverState.trigger?.classList.contains("scholar-help-btn")) {
+    scholarPopoverState.trigger.setAttribute("aria-expanded", "false");
+  }
+  scholarPopoverState.trigger?.removeAttribute("aria-describedby");
+  scholarPopoverState.el?.remove();
+  scholarPopoverState.el = null;
+  scholarPopoverState.trigger = null;
+  scholarPopoverState.pinned = false;
+}
+
+/**
+ * Tạo và hiển thị khung popover chỉ số Google Scholar cạnh phần tử kích hoạt.
+ * @param {HTMLElement} trigger Liên kết tên giảng viên hoặc nút ?.
+ * @param {boolean} pinned True nếu mở bằng click nút ? (giữ mở đến khi đóng thủ công).
+ * @returns {void}
+ */
+function openScholarPopover(trigger, pinned) {
+  closeScholarPopover();
+  const email = trigger.dataset.lecturerEmail || "";
+  const lecturer = state.lecturersByEmail.get(email) || null;
+  const displayName = lecturer?.name || trigger.closest(".topic-row__lecturer-wrap")?.querySelector(".topic-row__lecturer-link")?.textContent || "Giảng viên";
+  const info = extractLecturerScholarInfo(lecturer);
+
+  const popover = buildScholarPopoverElement(displayName, info, pinned);
+  document.body.append(popover);
+
+  scholarPopoverState.el = popover;
+  scholarPopoverState.trigger = trigger;
+  scholarPopoverState.pinned = pinned;
+
+  if (trigger.classList.contains("scholar-help-btn")) {
+    trigger.setAttribute("aria-expanded", "true");
+  }
+  trigger.setAttribute("aria-describedby", popover.id);
+
+  popover.addEventListener("mouseenter", () => clearTimeout(scholarPopoverState.hideTimer));
+  popover.addEventListener("mouseleave", () => {
+    if (!scholarPopoverState.pinned) scheduleCloseScholarPopover();
+  });
+
+  positionScholarPopover(popover, trigger);
+}
+
+/**
+ * Dựng nội dung DOM an toàn cho popover thông tin Scholar; hiển thị "Chưa có dữ liệu" khi trống.
+ * @param {string} displayName Tên giảng viên hiển thị ở tiêu đề popover.
+ * @param {object} info Dữ liệu Scholar đã trích xuất từ extractLecturerScholarInfo.
+ * @param {boolean} showCloseButton Có hiển thị nút đóng × (dùng cho chế độ ghim mobile) hay không.
+ * @returns {HTMLDivElement} Phần tử popover hoàn chỉnh.
+ */
+function buildScholarPopoverElement(displayName, info, showCloseButton) {
+  const box = element("div", "scholar-popover");
+  box.id = "lecturer-scholar-popover";
+  box.setAttribute("role", showCloseButton ? "dialog" : "tooltip");
+  box.setAttribute("aria-label", "Thông tin nghiên cứu của " + displayName);
+
+  const header = element("div", "scholar-popover__header");
+  header.append(element("p", "scholar-popover__name", displayName));
+  if (showCloseButton) {
+    const closeBtn = element("button", "scholar-popover__close", "×");
+    closeBtn.type = "button";
+    closeBtn.setAttribute("aria-label", "Đóng thông tin Scholar");
+    closeBtn.addEventListener("click", () => {
+      const trigger = scholarPopoverState.trigger;
+      closeScholarPopover();
+      trigger?.focus({ preventScroll: true });
+    });
+    header.append(closeBtn);
+  }
+  box.append(header);
+
+  if (!info.hasData) {
+    box.append(element("p", "scholar-popover__empty", "Chưa có dữ liệu"));
+    return box;
+  }
+
+  // Hàng các chỉ số Scholar (chỉ hiển thị các chỉ số có số thật, bảo toàn số 0).
+  const metricPairs = [
+    ["h-index", info.hIndex],
+    ["Trích dẫn", info.citationCount],
+    ["Công bố", info.publicationCount],
+  ].filter(([, val]) => val !== null);
+
+  if (metricPairs.length === 0 && info.i10Index !== null) {
+    metricPairs.push(["i10-index", info.i10Index]);
+  }
+
+  if (metricPairs.length > 0) {
+    const grid = element("div", "scholar-popover__metrics");
+    grid.style.gridTemplateColumns = `repeat(${metricPairs.length}, minmax(0, 1fr))`;
+    for (const [label, value] of metricPairs) {
+      const cell = element("div", "scholar-popover__metric");
+      cell.append(
+        element("span", "scholar-popover__metric-val", String(value)),
+        element("span", "scholar-popover__metric-lbl", label),
+      );
+      grid.append(cell);
+    }
+    box.append(grid);
+  }
+
+  // Nhãn phòng Lab nếu giảng viên đã có thông tin labs[].
+  if (info.labs.length > 0) {
+    const labsWrap = element("div", "scholar-popover__labs");
+    for (const lab of info.labs) {
+      if (lab.url) {
+        const labLink = externalLink(lab.name, lab.url);
+        if (labLink) {
+          labLink.className = "badge badge--subject";
+          labsWrap.append(labLink);
+        }
+      } else {
+        labsWrap.append(element("span", "badge badge--subject", lab.name));
+      }
+    }
+    box.append(labsWrap);
+  }
+
+  // Chân popover: link Google Scholar an toàn và ngày cập nhật.
+  if (info.scholarUrl || info.asOf) {
+    const footer = element("div", "scholar-popover__footer");
+    if (info.scholarUrl) {
+      const scholarLink = externalLink("Google Scholar ↗", info.scholarUrl);
+      if (scholarLink) footer.append(scholarLink);
+    }
+    if (info.asOf) {
+      footer.append(element("span", "", "Cập nhật: " + info.asOf));
+    }
+    box.append(footer);
+  }
+
+  return box;
+}
+
+/**
+ * Định vị popover gần nút kích hoạt: ưu tiên hiện ở PHÍA TRÊN để không che nội dung bên dưới,
+ * chỉ tự lật xuống dưới khi gần mép trên viewport.
+ * @param {HTMLElement} popover Phần tử popover đã gắn vào body.
+ * @param {HTMLElement} trigger Phần tử kích hoạt.
+ * @returns {void}
+ */
+function positionScholarPopover(popover, trigger) {
+  const rect = trigger.getBoundingClientRect();
+  const bounds = popover.getBoundingClientRect();
+  const left = Math.max(12, Math.min(rect.left, window.innerWidth - bounds.width - 12));
+  const fitsAbove = rect.top - bounds.height - 8 >= 12;
+  const top = fitsAbove
+    ? rect.top - bounds.height - 8
+    : Math.min(window.innerHeight - bounds.height - 12, rect.bottom + 8);
+  popover.style.left = left + "px";
+  popover.style.top = top + "px";
 }

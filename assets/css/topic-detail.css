@@ -95,7 +95,8 @@
   margin: 12px 0 0;
   font-size: 13px;
   color: var(--color-muted);
-  max-width: 75ch;
+  max-width: none;
+  text-wrap: pretty;
 }
 
 /* Khung tương tác Mind Map & chế độ mở rộng toàn màn hình */
@@ -150,6 +151,7 @@
 #page-topic-detail .mindmap-toolbar__controls {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
 }
 
@@ -182,55 +184,49 @@
   align-items: center;
   justify-content: center;
   min-width: 44px;
+  height: 44px;
   min-height: 44px;
-  padding: 8px;
+  padding: 0 10px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   color: var(--color-text);
-  font-size: 20px;
+  font-size: 19px;
   line-height: 1;
 }
 
 #page-topic-detail .mindmap-tool-btn--with-label {
   gap: 6px;
-  padding: 8px 12px;
+  padding: 0 12px;
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
 }
 
 #page-topic-detail .mindmap-tool-btn__icon {
+  display: block;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
 }
 
 #page-topic-detail .mindmap-tool-btn__label {
-  line-height: 1.2;
+  display: inline-block;
+  line-height: 1;
 }
 
 #page-topic-detail .mindmap-tool-btn:hover {
   background: var(--color-surface-muted);
 }
 
-#page-topic-detail #btn-pan-mode[aria-pressed="true"] {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-#page-topic-detail #btn-pan-mode[aria-pressed="true"]:hover {
-  background: var(--color-primary);
-  filter: brightness(0.95);
-}
-
-/* Vùng sân khấu sơ đồ tư duy */
+/* Vùng sân khấu sơ đồ tư duy: cho phép kéo 2 chiều trực tiếp trên cả chuột lẫn cảm ứng */
 #page-topic-detail .mindmap-viewport {
   position: relative;
   height: clamp(320px, 56vh, 560px);
   height: clamp(320px, 56dvh, 560px);
   overflow: hidden;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -475,18 +471,20 @@
 }
 
 #page-topic-detail .mindmap-drawer__section + .mindmap-drawer__section {
-  margin-top: 24px;
+  margin-top: 20px;
 }
 
 #page-topic-detail .mindmap-drawer__label {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--color-muted);
-  margin-bottom: 8px;
+  margin: 0 0 8px;
 }
 
 #page-topic-detail .mindmap-drawer__text {
-  line-height: 1.7;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
 }
 
 #page-topic-detail .mindmap-drawer__subjects {
@@ -496,8 +494,10 @@
 }
 
 #page-topic-detail .mindmap-drawer__prereqs {
+  margin: 0;
   padding-left: 20px;
-  font-size: 14px;
+  font-size: 14.5px;
+  line-height: 1.6;
 }
 
 #page-topic-detail .mindmap-drawer__prereqs li + li {
@@ -584,7 +584,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
-  margin-bottom: 8px;
+  margin-bottom: 18px;
 }
 
 #page-topic-detail .knowledge-list__name {
@@ -750,6 +750,10 @@
   #page-topic-detail .topic-switcher {
     padding-top: 4px;
   }
+
+  #page-topic-detail .roadmap-footnote {
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 767px) {
@@ -760,49 +764,41 @@
   }
 
   #page-topic-detail .mindmap-toolbar {
-    justify-content: space-between;
-    gap: 8px 6px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
     padding: 10px;
   }
 
-  #page-topic-detail .mindmap-toolbar:has(#mindmap-controls:not([hidden]))::after {
-    content: "";
-    flex-basis: 100%;
-    order: 2;
-    height: 0;
-  }
-
   #page-topic-detail .mindmap-toolbar__views {
-    order: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
   }
 
   #page-topic-detail .mindmap-view-btn {
-    padding: 8px 12px;
-    font-size: 13px;
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    text-align: center;
   }
 
   #page-topic-detail .mindmap-toolbar__controls:not([hidden]) {
-    display: contents;
+    display: grid;
+    grid-template-columns: 44px 44px minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 6px;
+    width: 100%;
   }
 
-  #page-topic-detail #btn-fullscreen {
-    order: 2;
-  }
-
-  #page-topic-detail #btn-zoom-in,
-  #page-topic-detail #btn-zoom-out,
-  #page-topic-detail #btn-zoom-reset,
-  #page-topic-detail #btn-pan-mode {
-    order: 3;
-  }
-
-  #page-topic-detail #btn-zoom-reset,
-  #page-topic-detail #btn-pan-mode {
-    flex: 1 1 auto;
+  #page-topic-detail .mindmap-tool-btn {
+    min-width: 0;
+    width: 100%;
+    padding: 0 8px;
   }
 
   #page-topic-detail .mindmap-tool-btn--with-label {
-    padding: 8px 10px;
+    gap: 5px;
+    padding: 0 8px;
     font-size: 13px;
   }
 
@@ -841,24 +837,29 @@
 
 @media (max-width: 359px) {
   #page-topic-detail .mindmap-toolbar {
-    gap: 6px 4px;
+    gap: 6px;
     padding: 8px;
   }
 
   #page-topic-detail .mindmap-view-btn {
-    padding: 8px 9px;
-    font-size: 12.5px;
-  }
-
-  #page-topic-detail .mindmap-tool-btn--with-label {
-    gap: 4px;
     padding: 8px;
     font-size: 12.5px;
   }
 
+  #page-topic-detail .mindmap-toolbar__controls:not([hidden]) {
+    grid-template-columns: 38px 38px minmax(0, 1fr) minmax(0, 1.45fr);
+    gap: 4px;
+  }
+
+  #page-topic-detail .mindmap-tool-btn--with-label {
+    gap: 4px;
+    padding: 0 6px;
+    font-size: 11.5px;
+  }
+
   #page-topic-detail .mindmap-tool-btn__icon {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
   }
 }
 

@@ -1,4 +1,4 @@
-﻿import {
+import {
   loadResearch,
   normalizeEmail,
   readTopicQuery,
@@ -191,11 +191,6 @@ function renderHeaderInfo(topic, group) {
   if (elLecturer && topic.lecturer) {
     elLecturer.textContent = topic.lecturer.name;
     elLecturer.href = lecturerUrl(topic.lecturer.email);
-  }
-
-  const elEmail = document.getElementById("topic-email-link");
-  if (elEmail && topic.lecturer) {
-    elEmail.textContent = topic.lecturer.email;
   }
 
   const elActionLecturer = document.getElementById("btn-action-lecturer");
@@ -487,7 +482,7 @@ function buildMindMapTree(topic) {
       isRoot: false,
       outcome: kw.outcome || "",
       subjects: Array.isArray(kw.subjects) ? kw.subjects : [],
-      collapsed: true, // Mặc định thu gọn: người dùng bấm + mới mở nhánh con
+      collapsed: false, // Mở sẵn toàn bộ lộ trình khi nhấp vào chủ đề; vẫn hỗ trợ bấm −/+ để thu gọn từng nhánh
       parent: parentNode,
       children: [],
     };
@@ -1312,7 +1307,6 @@ function initToolbarControls() {
   document.getElementById("btn-zoom-in").addEventListener("click", zoomIn);
   document.getElementById("btn-zoom-out").addEventListener("click", zoomOut);
   document.getElementById("btn-zoom-reset").addEventListener("click", fitToScreen);
-  document.getElementById("btn-pan-mode")?.addEventListener("click", togglePanMode);
   document.getElementById("btn-view-mindmap").addEventListener("click", showMap);
   document.getElementById("btn-view-cards").addEventListener("click", showCards);
 
@@ -1326,19 +1320,6 @@ function initToolbarControls() {
 
   window.addEventListener("resize", resizeMap);
   window.addEventListener("scroll", hideOutcomeHelp, { passive: true });
-}
-
-/**
- * Bật hoặc tắt chế độ Kéo 2D trực tiếp bằng cảm ứng trên khung sơ đồ.
- * @returns {void}
- */
-function togglePanMode() {
-  hideOutcomeHelp();
-  state.pan2DMode = !state.pan2DMode;
-  const btn = document.getElementById("btn-pan-mode");
-  const viewport = document.getElementById("mindmap-viewport");
-  if (btn) btn.setAttribute("aria-pressed", String(state.pan2DMode));
-  viewport?.classList.toggle("mindmap-viewport--pan-2d", state.pan2DMode);
 }
 
 /**
@@ -1406,8 +1387,7 @@ function setView(view) {
 }
 
 /**
- * Cập nhật dòng gợi ý thao tác sơ đồ theo kích thước màn hình (khoá UX-05).
- * Trên mobile, bổ sung affordance "Kéo 2D" để người dùng không tưởng sơ đồ bị cắt là lỗi render.
+ * Cập nhật dòng gợi ý thao tác sơ đồ theo kích thước màn hình.
  * @returns {void}
  */
 function applyMindmapHint() {
@@ -1415,7 +1395,7 @@ function applyMindmapHint() {
   if (!hint) return;
   const isMobile = window.matchMedia("(max-width: 767px)").matches;
   hint.textContent = isMobile
-    ? "Chọn tên mục để xem chi tiết · Dùng +/− mở/thu nhánh, hoặc bật \"Kéo 2D\" để chạm kéo · Bấm \"Danh sách\" để xem tuần tự."
+    ? "Chọn tên mục để xem chi tiết · Chạm kéo hoặc chụm 2 ngón để thu phóng · Bấm \"Danh sách\" để xem tuần tự."
     : "Chọn tên mục để xem chi tiết · Dùng +/− để mở hoặc thu nhánh.";
 }
 
@@ -1673,12 +1653,76 @@ function initCanvasViewport() {
   if (!viewport || !nodesLayer) return;
   state.canvasInitialized = true;
 
+  const activePointers = new Map();
+  let isPinching = false;
+  let pinchStartDist = 1;
+  let pinchStartScale = 1;
+  let pinchWorldX = 0;
+  let pinchWorldY = 0;
+
   /**
-   * Giải phóng trạng thái kéo hiện tại khi nhả trỏ, hủy cảm ứng hoặc mất pointer capture.
+   * Tính khoảng cách (px) và trung điểm tương đối theo khung viewport giữa 2 ngón tay đầu tiên.
+   * @returns {{dist: number, midX: number, midY: number}} Khoảng cách và tọa độ trung điểm.
+   */
+  function getPinchGeometry() {
+    const [p1, p2] = [...activePointers.values()];
+    const rect = viewport.getBoundingClientRect();
+    const dist = Math.max(1, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+    const midX = (p1.x + p2.x) / 2 - rect.left;
+    const midY = (p1.y + p2.y) / 2 - rect.top;
+    return { dist, midX, midY };
+  }
+
+  /**
+   * Bắt đầu hoặc neo lại thao tác kéo 1 ngón/chuột từ tọa độ con trỏ cho sẵn.
+   * @param {number} pointerId Mã con trỏ đang điều khiển kéo.
+   * @param {{x: number, y: number}} pos Tọa độ con trỏ trên màn hình.
+   * @param {boolean} alreadyDragging True khi chuyển mượt từ chế độ pinch về kéo 1 ngón.
+   * @returns {void}
+   */
+  function startSinglePan(pointerId, pos, alreadyDragging = false) {
+    state.activePointerId = pointerId;
+    state.pointerStartX = pos.x;
+    state.pointerStartY = pos.y;
+    state.dragOriginPanX = state.panX;
+    state.dragOriginPanY = state.panY;
+    state.dragAnchorX = pos.x;
+    state.dragAnchorY = pos.y;
+    state.dragStartX = pos.x - state.panX;
+    state.dragStartY = pos.y - state.panY;
+    state.dragThresholdMet = alreadyDragging;
+    state.dragDirection = alreadyDragging ? "all" : null;
+    state.isDragging = alreadyDragging;
+    viewport.classList.toggle("mindmap-viewport--dragging", alreadyDragging);
+  }
+
+  /**
+   * Giải phóng trạng thái kéo/thu phóng hiện tại khi nhả trỏ, hủy cảm ứng hoặc mất pointer capture.
    * @param {PointerEvent} [e] Sự kiện con trỏ kết thúc hoặc bị hủy.
    * @returns {void}
    */
   function endPointerPan(e) {
+    if (e && e.pointerId !== undefined) {
+      activePointers.delete(e.pointerId);
+    }
+
+    if (isPinching) {
+      state.suppressClickUntil = performance.now() + 200;
+      if (activePointers.size >= 2) return;
+      isPinching = false;
+      if (activePointers.size === 1) {
+        const [remId, remPos] = activePointers.entries().next().value;
+        startSinglePan(remId, remPos, true);
+        return;
+      }
+      state.activePointerId = null;
+      state.isDragging = false;
+      state.dragThresholdMet = false;
+      state.dragDirection = null;
+      viewport.classList.remove("mindmap-viewport--dragging");
+      return;
+    }
+
     if (state.activePointerId === null) return;
     if (e && e.pointerId !== undefined && e.pointerId !== state.activePointerId) return;
 
@@ -1686,7 +1730,7 @@ function initCanvasViewport() {
       state.suppressClickUntil = performance.now() + 120;
     }
 
-    // Nếu cử chỉ là vuốt dọc để cuộn trang hoặc bị hủy, khôi phục nguyên trạng pan gốc
+    // Nếu cử chỉ là vuốt dọc bị hủy, khôi phục nguyên trạng pan gốc
     if (state.dragDirection === "vertical-ignored" || (e && e.type === "pointercancel")) {
       if (state.isDragging) {
         state.panX = state.dragOriginPanX;
@@ -1715,39 +1759,66 @@ function initCanvasViewport() {
   viewport.addEventListener(
     "pointerdown",
     /**
-     * Ghi nhận điểm bắt đầu tương tác trên canvas, bỏ qua nút đóng/mở nhánh và Drawer.
+     * Ghi nhận điểm bắt đầu tương tác trên canvas: 1 ngón/chuột để kéo 2D, 2 ngón để chụm thu phóng.
      * @param {PointerEvent} e Sự kiện nhấn chuột hoặc chạm cảm ứng.
      * @returns {void}
      */
     (e) => {
-      if (state.activePointerId !== null) return;
       if (e.pointerType === "mouse" && e.button !== 0) return;
       if (e.target.closest(".mindmap-node__toggle") || e.target.closest(".mindmap-drawer")) return;
 
       hideOutcomeHelp();
-      state.activePointerId = e.pointerId;
-      state.pointerStartX = e.clientX;
-      state.pointerStartY = e.clientY;
-      state.dragOriginPanX = state.panX;
-      state.dragOriginPanY = state.panY;
-      state.dragAnchorX = e.clientX;
-      state.dragAnchorY = e.clientY;
-      state.dragStartX = e.clientX - state.panX;
-      state.dragStartY = e.clientY - state.panY;
-      state.dragThresholdMet = false;
-      state.dragDirection = null;
-      state.isDragging = false;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 1) {
+        startSinglePan(e.pointerId, { x: e.clientX, y: e.clientY }, false);
+      } else if (activePointers.size === 2) {
+        isPinching = true;
+        state.suppressClickUntil = performance.now() + 200;
+        const prevId = state.activePointerId;
+        state.activePointerId = null;
+        state.isDragging = false;
+        viewport.classList.remove("mindmap-viewport--dragging");
+        try {
+          if (prevId !== null && viewport.hasPointerCapture?.(prevId)) {
+            viewport.releasePointerCapture(prevId);
+          }
+        } catch {
+          // Bỏ qua nếu không thể nhả pointer capture
+        }
+        const { dist, midX, midY } = getPinchGeometry();
+        pinchStartDist = dist;
+        pinchStartScale = state.scale;
+        pinchWorldX = (midX - state.panX) / state.scale;
+        pinchWorldY = (midY - state.panY) / state.scale;
+      }
     },
   );
 
   window.addEventListener(
     "pointermove",
     /**
-     * Xử lý kéo sơ đồ: hỗ trợ Kéo 2D tự do và mở khóa kéo 2 chiều sau ngưỡng vuốt ngang.
+     * Xử lý chụm 2 ngón để thu phóng theo trung điểm hoặc kéo 2 chiều tự do.
      * @param {PointerEvent} e Sự kiện di chuyển con trỏ hoặc ngón tay.
      * @returns {void}
      */
     (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (isPinching && activePointers.size >= 2) {
+        const { dist, midX, midY } = getPinchGeometry();
+        const nextScale = Math.min(
+          Math.max(pinchStartScale * (dist / pinchStartDist), CONFIG.MIN_ZOOM),
+          CONFIG.MAX_ZOOM,
+        );
+        state.scale = nextScale;
+        state.panX = midX - pinchWorldX * nextScale;
+        state.panY = midY - pinchWorldY * nextScale;
+        applyTransform();
+        return;
+      }
+
       if (state.activePointerId === null || e.pointerId !== state.activePointerId) return;
 
       const dx = e.clientX - state.pointerStartX;
@@ -1758,34 +1829,16 @@ function initCanvasViewport() {
         if (Math.hypot(dx, dy) < CONFIG.DRAG_THRESHOLD) return;
         state.dragThresholdMet = true;
 
-        if (state.pan2DMode || isMouse || isMapExpanded()) {
-          // Chuột, chế độ Kéo 2D hoặc toàn màn hình: kéo tự do cả hai chiều X và Y
-          state.dragDirection = "all";
-          state.isDragging = true;
-          viewport.classList.add("mindmap-viewport--dragging");
-          if (isMouse) {
-            try {
-              viewport.setPointerCapture?.(e.pointerId);
-            } catch {
-              // Bỏ qua nếu môi trường không hỗ trợ pointer capture
-            }
+        // Hỗ trợ kéo tự do 2 chiều (X & Y) trực tiếp bằng cả chuột lẫn chạm cảm ứng trên khung sơ đồ.
+        state.dragDirection = "all";
+        state.isDragging = true;
+        viewport.classList.add("mindmap-viewport--dragging");
+        if (isMouse) {
+          try {
+            viewport.setPointerCapture?.(e.pointerId);
+          } catch {
+            // Bỏ qua nếu môi trường không hỗ trợ pointer capture
           }
-        } else {
-          // Cảm ứng khi chưa bật Kéo 2D: giữ cuộn trang khi vuốt dọc, mở kéo chéo khi vượt ngưỡng ngang
-          const absDx = Math.abs(dx);
-          const absDy = Math.abs(dy);
-          if (absDy >= absDx) {
-            state.dragDirection = "vertical-ignored";
-            state.isDragging = false;
-            return;
-          }
-
-          // Ghi nhận điểm neo tại thời điểm mở khóa kéo ngang để di chuyển mượt cả panX và panY
-          state.dragDirection = "unlocked";
-          state.dragAnchorX = e.clientX;
-          state.dragAnchorY = e.clientY;
-          state.isDragging = true;
-          viewport.classList.add("mindmap-viewport--dragging");
         }
       }
 
@@ -1799,10 +1852,6 @@ function initCanvasViewport() {
         state.panX = e.clientX - state.dragStartX;
         state.panY = e.clientY - state.dragStartY;
         applyTransform();
-      } else if (state.dragDirection === "unlocked") {
-        state.panX = state.dragOriginPanX + (e.clientX - state.dragAnchorX);
-        state.panY = state.dragOriginPanY + (e.clientY - state.dragAnchorY);
-        applyTransform();
       }
     },
   );
@@ -1810,7 +1859,11 @@ function initCanvasViewport() {
   window.addEventListener("pointerup", endPointerPan);
   window.addEventListener("pointercancel", endPointerPan);
   viewport.addEventListener("lostpointercapture", endPointerPan);
-  window.addEventListener("blur", endPointerPan);
+  window.addEventListener("blur", () => {
+    activePointers.clear();
+    isPinching = false;
+    endPointerPan();
+  });
   viewport.addEventListener("keydown", handleViewportKeydown);
   nodesLayer.addEventListener("focusin", ensureFocusedNodeVisible, true);
 
@@ -1955,7 +2008,7 @@ function createKnowledgeItem(keyword, isRootKeyword = false) {
     element(
       "p",
       "knowledge-list__outcome",
-      "Đầu ra kỳ vọng: " + (keyword.outcome || "Chưa bổ sung."),
+      "Đầu ra: " + (keyword.outcome || "Chưa bổ sung."),
     ),
   );
 

@@ -51,8 +51,10 @@
     </header>
     <main id="main-content" class="container page">
       <header class="page-header">
-        <h1>Khám phá chủ đề nghiên cứu</h1>
-        <p id="data-stats" class="topics-summary">Đang tải thống kê…</p>
+        <h1>
+          <span class="nowrap">Khám phá</span> <span class="nowrap">chủ đề</span>
+          <span class="nowrap">nghiên cứu</span>
+        </h1>
       </header>
       <section class="topics-search" aria-label="Tìm và lọc chủ đề">
         <div class="form-group">
@@ -62,17 +64,10 @@
             type="search"
             placeholder="Tìm đề tài hoặc giảng viên…"
             autocomplete="off"
-            aria-describedby="topic-search-hint"
           />
-          <p id="topic-search-hint" class="topics-search__hint">
-            Hỗ trợ tìm có dấu hoặc không dấu, không phân biệt hoa thường.
-          </p>
         </div>
         <div class="topics-groups__header">
-          <p class="topics-groups__label">
-            Lọc theo nhóm
-            <span class="topics-groups__hint">(chọn một hoặc nhiều)</span>
-          </p>
+          <p class="topics-groups__label">Lọc theo nhóm</p>
           <button id="reset-filters" class="btn btn--quiet" type="button" hidden>
             Xóa bộ lọc
           </button>
@@ -87,7 +82,7 @@
       <section aria-labelledby="results-heading">
         <div class="topics-results">
           <h2 id="results-heading" class="topics-results__heading" tabindex="-1">Chủ đề</h2>
-          <p id="results-status" role="status" aria-live="polite">Đang tải chủ đề…</p>
+          <p id="results-status" role="status" aria-live="polite" hidden></p>
         </div>
         <div id="topics-list" class="topics-list"></div>
         <div id="topics-empty" class="topics-empty" hidden>

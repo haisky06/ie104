@@ -338,38 +338,190 @@ export function summarizeTopicScope(topic) {
   return parts.join(" · ");
 }
 
-/** Tạo hàng chủ đề dùng chung cho khám phá và hồ sơ giảng viên.
+/**
+ * Trích xuất thông tin chỉ số Google Scholar và Lab từ hồ sơ giảng viên (ưu tiên schema Job 4 mới, dự phòng trường cũ).
+ * Bảo toàn số 0 thật và không tự biến giá trị null/thiếu thành 0.
+ * @param {object|null|undefined} lecturer Bản ghi giảng viên từ lecturers.json.
+ * @returns {{hasData: boolean, hIndex: number|null, publicationCount: number|null, citationCount: number|null, i10Index: number|null, scholarUrl: string|null, asOf: string|null, labs: Array<{name: string, url: string|null}>}} Dữ liệu Scholar đã chuẩn hóa.
+ */
+export function extractLecturerScholarInfo(lecturer) {
+  const empty = {
+    hasData: false,
+    hIndex: null,
+    publicationCount: null,
+    citationCount: null,
+    i10Index: null,
+    scholarUrl: null,
+    asOf: null,
+    labs: [],
+  };
+  if (!lecturer || typeof lecturer !== "object") return empty;
+
+  const isValidNum = (val) => typeof val === "number" && Number.isFinite(val) && val >= 0;
+  const legacyMetric = Array.isArray(lecturer.metrics) ? lecturer.metrics[0] : null;
+  const newMetric = lecturer.research?.metrics || null;
+
+  const hIndex = isValidNum(newMetric?.hIndex)
+    ? newMetric.hIndex
+    : isValidNum(legacyMetric?.hIndex)
+      ? legacyMetric.hIndex
+      : null;
+  const publicationCount = isValidNum(newMetric?.publicationCount)
+    ? newMetric.publicationCount
+    : null;
+  const citationCount = isValidNum(newMetric?.citationCount)
+    ? newMetric.citationCount
+    : isValidNum(legacyMetric?.citations)
+      ? legacyMetric.citations
+      : null;
+  const i10Index = isValidNum(legacyMetric?.i10Index) ? legacyMetric.i10Index : null;
+
+  const legacyScholar = Array.isArray(lecturer.researchProfiles)
+    ? lecturer.researchProfiles.find((p) => /scholar/i.test(p?.label || ""))?.url
+    : null;
+  const scholarUrl = safeWebUrl(
+    lecturer.research?.scholarUrl || newMetric?.sourceUrl || legacyMetric?.sourceUrl || legacyScholar || "",
+  );
+  const asOf = newMetric?.asOf || legacyMetric?.asOf || null;
+
+  const labs = Array.isArray(lecturer.labs)
+    ? lecturer.labs
+        .filter((lab) => lab && typeof lab.name === "string" && lab.name.trim())
+        .map((lab) => ({ name: lab.name.trim(), url: safeWebUrl(lab.url || "") }))
+    : [];
+
+  const hasData =
+    hIndex !== null ||
+    publicationCount !== null ||
+    citationCount !== null ||
+    i10Index !== null ||
+    Boolean(scholarUrl) ||
+    labs.length > 0;
+
+  return { hasData, hIndex, publicationCount, citationCount, i10Index, scholarUrl, asOf, labs };
+}
+
+/**
+ * Trích xuất tối đa 4 tên trụ cột kiến thức cấp 1 của chủ đề để hiển thị tóm tắt trên thẻ.
+ * @param {object} topic Đối tượng chủ đề từ JSON nghiên cứu.
+ * @returns {string} Chuỗi danh sách trụ cột ngắn gọn hoặc chuỗi rỗng.
+ */
+function summarizeTopicPillars(topic) {
+  const keywords = Array.isArray(topic?.keywords) ? topic.keywords : [];
+  const names = keywords
+    .map((kw) => String(kw?.name || "").trim())
+    .filter(Boolean);
+  if (!names.length) return "";
+  const preview = names.slice(0, 4).join(" · ");
+  return names.length > 4 ? preview + " · …" : preview;
+}
+
+/** Tạo thẻ chủ đề phong cách InSecLab (tông xanh UIT + dải trái theo sắc độ nhóm) dùng chung cho khám phá và hồ sơ giảng viên.
  * @param {{group: object, topic: object}} entry Chủ đề và nhóm nguồn.
  * @param {number} [headingLevel=2] Cấp heading của tên đề tài (2 hoặc 3).
  * @param {boolean} [showMeta=true] Có hiển thị dòng "Hướng dẫn:" (meta) hay không.
- * @returns {HTMLElement} Article có link chủ đề và link giảng viên độc lập.
+ * @param {{index?: number, enableScholarHelp?: boolean}} [options={}] Tùy chọn số thứ tự và nút trợ giúp Scholar.
+ * @returns {HTMLElement} Article dạng thẻ InSecLab có dải màu trái, badge, tiêu đề, meta và link chi tiết.
  */
-export function createTopicRow(entry, headingLevel = 2, showMeta = true) {
+export function createTopicRow(entry, headingLevel = 2, showMeta = true, options = {}) {
   const { group, topic } = entry;
+  const tone = resolveGroupTone(group.id);
+  const href = topicUrl(group, topic);
   const row = element("article", "topic-row");
-  const badge = element("span", "badge topic-row__group", group.name);
-  badge.dataset.domainTone = resolveGroupTone(group.id);
-  const heading = element(headingLevel === 3 ? "h3" : "h2", "topic-row__title");
-  const link = element("a", "", topic.name);
-  link.href = topicUrl(group, topic);
-  heading.append(link);
+  row.dataset.domainTone = tone;
 
-  // Tóm tắt quy mô đặt bằng phần tử riêng (.topic-row__summary) để không bị xóa cùng .topic-row__meta.
-  const summaryText = summarizeTopicScope(topic);
-  const summary = summaryText ? element("p", "topic-row__summary", summaryText) : null;
-
-  // Chỉ dựng dòng "Hướng dẫn:" khi showMeta bật (trang khám phá cần, hồ sơ lược bỏ).
-  const meta = showMeta ? element("p", "topic-row__meta", "Hướng dẫn: ") : null;
-  if (meta) {
-    const lecturer = element("a", "", topic.lecturer.name);
-    lecturer.href = lecturerUrl(topic.lecturer.email);
-    meta.append(lecturer);
+  // Dải màu trái theo tông nhóm (SEC / DATA / NLP) hiển thị số thứ tự 2 chữ số (01, 02...).
+  const rail = element("div", "topic-row__rail");
+  rail.setAttribute("aria-hidden", "true");
+  if (typeof options.index === "number" && options.index > 0) {
+    rail.append(element("span", "topic-row__index", String(options.index).padStart(2, "0")));
   }
 
-  if (summary && meta) row.append(heading, summary, meta, badge);
-  else if (summary) row.append(heading, summary, badge);
-  else if (meta) row.append(heading, meta, badge);
-  else row.append(heading, badge);
+  const body = element("div", "topic-row__body");
+
+  // Hàng nhãn trên cùng: nhóm nghiên cứu + quy mô kiến thức + số môn gợi ý.
+  const badges = element("div", "topic-row__badges");
+  const groupBadge = element("span", "badge topic-row__group", group.name);
+  groupBadge.dataset.domainTone = tone;
+  badges.append(groupBadge);
+
+  const keywords = Array.isArray(topic?.keywords) ? topic.keywords : [];
+  if (keywords.length) {
+    const { nodeCount, subjectCount } = countTopicNodes(keywords);
+    badges.append(element("span", "badge topic-row__stat", nodeCount + " mục kiến thức"));
+    if (subjectCount > 0) {
+      badges.append(element("span", "badge topic-row__stat", subjectCount + " môn gợi ý"));
+    }
+  }
+
+  // Tiêu đề chính của chủ đề.
+  const heading = element(headingLevel === 3 ? "h3" : "h2", "topic-row__title");
+  const link = element("a", "", topic.name);
+  link.href = href;
+  heading.append(link);
+
+  body.append(badges, heading);
+
+  // Dòng giảng viên hướng dẫn (chỉ hiện ở trang Khám phá), hỗ trợ hover Scholar và nút ? trên mobile.
+  if (showMeta && topic.lecturer) {
+    const normalizedEmail = normalizeEmail(topic.lecturer.email);
+    const meta = element("div", "topic-row__meta");
+    meta.append(element("span", "topic-row__meta-label", "Hướng dẫn:"));
+
+    const lecturerWrap = element("span", "topic-row__lecturer-wrap");
+    const lecturerLink = element("a", "topic-row__lecturer-link", topic.lecturer.name);
+    lecturerLink.href = lecturerUrl(topic.lecturer.email);
+    lecturerLink.dataset.lecturerEmail = normalizedEmail;
+    lecturerWrap.append(lecturerLink);
+
+    if (options.enableScholarHelp) {
+      const helpBtn = element("button", "scholar-help-btn", "?");
+      helpBtn.type = "button";
+      helpBtn.dataset.lecturerEmail = normalizedEmail;
+      helpBtn.setAttribute("aria-label", "Xem thông tin Scholar của " + topic.lecturer.name);
+      helpBtn.setAttribute("aria-expanded", "false");
+      helpBtn.setAttribute("aria-haspopup", "dialog");
+      lecturerWrap.append(helpBtn);
+    }
+
+    meta.append(lecturerWrap);
+    body.append(meta);
+  }
+
+  // Hàng tóm tắt trụ cột kiến thức nền ngăn cách bằng đường kẻ mảnh (giống đoạn tóm tắt trên thẻ InSecLab).
+  const pillarsText = summarizeTopicPillars(topic);
+  if (pillarsText) {
+    const pillars = element("p", "topic-row__pillars");
+    pillars.append(
+      element("span", "topic-row__pillars-label", "Kiến thức nền: "),
+      pillarsText,
+    );
+    body.append(pillars);
+  }
+
+  // Liên kết hành động đáy thẻ: nút xổ nhanh lộ trình (nếu bật ở trang Khám phá) và "Chi tiết →".
+  const footer = element("div", "topic-row__footer");
+  if (options.enableInlineRoadmap) {
+    const roadmapBtn = element("button", "topic-row__roadmap-toggle");
+    roadmapBtn.type = "button";
+    roadmapBtn.setAttribute("aria-expanded", "false");
+    roadmapBtn.append(
+      element("span", "topic-row__roadmap-label", "Xem lộ trình"),
+      " ",
+      element("span", "topic-row__roadmap-chevron", "▾"),
+    );
+    footer.append(roadmapBtn);
+  }
+  const cta = element("a", "topic-row__cta", "Chi tiết");
+  cta.href = href;
+  cta.setAttribute("aria-label", "Xem chi tiết chủ đề " + topic.name);
+  const arrow = element("span", "topic-row__cta-arrow", "→");
+  arrow.setAttribute("aria-hidden", "true");
+  cta.append(" ", arrow);
+  footer.append(cta);
+  body.append(footer);
+
+  row.append(rail, body);
   return row;
 }
 
