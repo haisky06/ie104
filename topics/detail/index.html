@@ -67,7 +67,7 @@
             <span
               >Hướng dẫn:
               <a id="topic-lecturer-link" href="../../lecturers/index.html">Đang tải…</a></span
-            ><span id="topic-email-link">Email giảng viên</span>
+            >
           </div>
         </div>
         <div id="topic-switcher-container" class="topic-switcher"></div>
@@ -82,8 +82,7 @@
             <summary>Hướng dẫn thao tác</summary>
             <p>
               Chọn tên mục để xem đầu ra và môn học tham khảo; bấm +/− để mở hoặc thu nhánh. Kéo
-              vùng trống (hoặc bật “Kéo 2D” trên màn hình nhỏ) để di chuyển, dùng nút +/− hoặc phím
-              mũi tên/0 để điều chỉnh góc nhìn.
+              vùng trống để di chuyển, dùng nút +/− hoặc phím mũi tên/0 để điều chỉnh góc nhìn.
             </p>
           </details>
         </header>
@@ -132,30 +131,10 @@
                 type="button"
                 class="mindmap-tool-btn mindmap-tool-btn--with-label"
                 id="btn-zoom-reset"
-                aria-label="Căn vừa sơ đồ trong khung"
-                title="Căn vừa sơ đồ trong khung"
+                aria-label="Vừa khung"
+                title="Vừa khung"
               >
-                <svg
-                  class="mindmap-tool-btn__icon"
-                  viewBox="0 0 24 24"
-                  width="18"
-                  height="18"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M6 16h12V8H6v8zm-2 4h4v-2H4v-2H2v4c0 1.1.9 2 2 2zm0-16v4H2V4c0-1.1.9-2 2-2h4v2H4zm16-2h-4v2h4v4h2V4c0-1.1-.9-2-2-2zm0 18h-4v2h4c1.1 0 2-.9 2-2v-4h-2v4z"
-                  ></path>
-                </svg>
-                <span class="mindmap-tool-btn__label">Căn vừa</span></button
-              ><button
-                type="button"
-                class="mindmap-tool-btn mindmap-tool-btn--with-label"
-                id="btn-pan-mode"
-                aria-pressed="false"
-                title="Bật/tắt kéo 2 chiều trực tiếp trên sơ đồ"
-              >
-                <span class="mindmap-tool-btn__label">Kéo 2D</span></button
+                <span class="mindmap-tool-btn__label">Vừa khung</span></button
               ><button
                 type="button"
                 class="mindmap-tool-btn mindmap-tool-btn--with-label"
@@ -214,11 +193,11 @@
             <h3 class="mindmap-drawer__title" id="drawer-title">Tên kiến thức</h3>
             <div class="mindmap-drawer__body">
               <section class="mindmap-drawer__section" id="drawer-outcome-section">
-                <h4 class="mindmap-drawer__label">Đầu ra kỳ vọng</h4>
+                <h4 class="mindmap-drawer__label">Đầu ra</h4>
                 <p id="drawer-outcome" class="mindmap-drawer__text"></p>
               </section>
               <section class="mindmap-drawer__section" id="drawer-subjects-section">
-                <h4 class="mindmap-drawer__label">Môn học gợi ý tham khảo</h4>
+                <h4 class="mindmap-drawer__label">Môn học gợi ý</h4>
                 <div id="drawer-subjects" class="mindmap-drawer__subjects"></div>
               </section>
               <section class="mindmap-drawer__section" id="drawer-prereqs-section">
@@ -229,8 +208,9 @@
           </dialog>
         </div>
         <p class="roadmap-footnote">
-          Lưu ý: Lộ trình và môn học gợi ý là tài liệu tham khảo do nhóm biên soạn, không phải yêu
-          cầu bắt buộc của giảng viên.
+          Lưu ý: <span class="nowrap">Lộ trình</span> và môn học gợi ý là
+          <span class="nowrap">tài liệu tham khảo</span> do nhóm biên soạn, không phải yêu cầu
+          <span class="nowrap">bắt buộc</span> của <span class="nowrap">giảng viên.</span>
         </p>
       </section>
       <div class="topic-footer">

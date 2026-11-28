@@ -33,6 +33,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 6px 12px;
+  min-height: 44px;
   margin-top: 14px;
 }
 
@@ -84,7 +85,7 @@
   border-color: var(--color-link);
 }
 
-/* Nút "Tất cả" dùng màu chính khi kích hoạt; 3 chip lọc OR dùng nền nhấn trung tính và dấu ✓. */
+/* Nút "Tất cả" dùng màu chính khi kích hoạt; các chip nhóm giữ nguyên kích thước để không xê dịch khi bấm. */
 #page-topics .topics-groups__button[data-group=""][aria-pressed="true"] {
   background: var(--color-primary);
   color: var(--color-on-primary);
@@ -95,13 +96,7 @@
   background: var(--color-accent-soft);
   color: var(--color-link);
   border-color: var(--color-primary);
-}
-
-#page-topics .topics-groups__button[data-group]:not([data-group=""])[aria-pressed="true"]::before {
-  content: "✓";
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
+  box-shadow: inset 0 0 0 1px var(--color-primary);
 }
 
 #page-topics .topics-groups__more {
@@ -131,9 +126,11 @@
 }
 
 #page-topics .topics-list {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
+  display: grid;
+  gap: 14px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
   box-shadow: none;
 }
 
@@ -141,27 +138,562 @@
   display: none;
 }
 
-#page-topics .topic-row {
-  transition: background-color var(--transition-fast);
+/* ==========================================================================
+   KHỐI CHỦ ĐỀ 2 LỚP + SƠ ĐỒ ROADMAP XỔ XUỐNG TRỰC TIẾP TRÊN TRANG KHÁM PHÁ
+   ========================================================================== */
+#page-topics .topic-item {
+  position: relative;
+  min-width: 0;
 }
 
-#page-topics .topic-row:first-child {
-  border-top-left-radius: calc(var(--radius-card) - 1px);
-  border-top-right-radius: calc(var(--radius-card) - 1px);
+#page-topics .topic-row--expandable {
+  z-index: 2;
+  cursor: pointer;
 }
 
-#page-topics .topic-row:last-child {
-  border-bottom-left-radius: calc(var(--radius-card) - 1px);
-  border-bottom-right-radius: calc(var(--radius-card) - 1px);
+/* Nút "Xem lộ trình ▾" / "Thu gọn lộ trình ▴" cố định độ rộng bằng nhau và theo màu sắc chủ đạo của nhóm. */
+#page-topics .topic-row__roadmap-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 164px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid color-mix(in srgb, var(--topic-accent) 45%, var(--color-border));
+  border-radius: var(--radius-sm);
+  background: var(--topic-accent-bg);
+  color: var(--topic-accent);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
-#page-topics .topic-row:hover,
-#page-topics .topic-row:focus-within {
+#page-topics .topic-row__roadmap-toggle:hover {
+  background: var(--topic-accent);
+  border-color: var(--topic-accent);
+  color: var(--color-on-primary);
+}
+
+#page-topics .topic-row__roadmap-chevron {
+  display: inline-block;
+  transition: transform 220ms ease;
+}
+
+#page-topics .topic-item--expanded .topic-row__roadmap-chevron {
+  transform: rotate(180deg);
+}
+
+#page-topics .topic-item--expanded .topic-row__roadmap-toggle {
+  background: var(--topic-accent);
+  border-color: var(--topic-accent);
+  color: var(--color-on-primary);
+}
+
+/* Khi thẻ đang xổ lộ trình: lớp 1 (thẻ chủ đề) nổi ở trên, đổ bóng xuống lớp 2 liền kề bên dưới. */
+#page-topics .topic-item--expanded .topic-row {
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+  transform: none;
+  box-shadow: 0 8px 18px -8px rgb(15 23 42 / 24%);
+}
+
+#page-topics .topic-item--expanded[data-domain-tone="1"] .topic-row {
+  border-color: var(--color-domain-1-accent);
+}
+#page-topics .topic-item--expanded[data-domain-tone="2"] .topic-row {
+  border-color: var(--color-domain-2-accent);
+}
+#page-topics .topic-item--expanded[data-domain-tone="3"] .topic-row {
+  border-color: var(--color-domain-3-accent);
+}
+#page-topics .topic-item--expanded[data-domain-tone="4"] .topic-row {
+  border-color: var(--color-domain-4-accent);
+}
+#page-topics .topic-item--expanded[data-domain-tone="5"] .topic-row {
+  border-color: var(--color-domain-5-accent);
+}
+#page-topics .topic-item--expanded[data-domain-tone="6"] .topic-row {
+  border-color: var(--color-domain-6-accent);
+}
+
+/* Lớp 2: khung sơ đồ lộ trình liền sát dưới thẻ nhưng thụt nhẹ & nền lùi rõ ràng để phân biệt 2 layer. */
+#page-topics .topic-inline-roadmap {
+  position: relative;
+  z-index: 1;
+  margin: -2px 10px 0;
+  border: 1px solid var(--color-border);
+  border-top: 0;
+  border-left-width: 4px;
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  background: var(--color-surface-muted);
+  box-shadow: inset 0 8px 14px -10px rgb(15 23 42 / 24%);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+#page-topics .topic-item--expanded .topic-inline-roadmap {
+  opacity: 1;
+}
+
+#page-topics .topic-inline-roadmap[data-domain-tone="1"] {
+  border-left-color: var(--color-domain-1-accent);
+}
+#page-topics .topic-inline-roadmap[data-domain-tone="2"] {
+  border-left-color: var(--color-domain-2-accent);
+}
+#page-topics .topic-inline-roadmap[data-domain-tone="3"] {
+  border-left-color: var(--color-domain-3-accent);
+}
+#page-topics .topic-inline-roadmap[data-domain-tone="4"] {
+  border-left-color: var(--color-domain-4-accent);
+}
+#page-topics .topic-inline-roadmap[data-domain-tone="5"] {
+  border-left-color: var(--color-domain-5-accent);
+}
+#page-topics .topic-inline-roadmap[data-domain-tone="6"] {
+  border-left-color: var(--color-domain-6-accent);
+}
+
+#page-topics .topic-inline-roadmap__collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#page-topics .topic-item--expanded .topic-inline-roadmap__collapse {
+  grid-template-rows: 1fr;
+}
+
+#page-topics .topic-inline-roadmap__inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+#page-topics .topic-inline-roadmap__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface-muted) 80%, var(--color-border));
+}
+
+#page-topics .topic-inline-roadmap__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+#page-topics .topic-inline-roadmap__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+#page-topics .topic-inline-roadmap__hint {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+#page-topics .topic-inline-roadmap__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+#page-topics .topic-inline-roadmap__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 4px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#page-topics .topic-inline-roadmap__btn--text {
+  padding: 4px 10px;
+  font-size: 12.5px;
+}
+
+#page-topics .topic-inline-roadmap__btn:hover {
+  border-color: var(--color-link);
+  color: var(--color-link);
+}
+
+#page-topics .topic-inline-roadmap__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-link);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#page-topics .topic-inline-roadmap__link:hover {
+  border-color: var(--color-link);
+  background: var(--color-accent-soft);
+}
+
+/* Sân khấu sơ đồ ngang trong lớp 2: cho phép chạm kéo 2D tự do như bản đồ */
+#page-topics .inline-roadmap__viewport {
+  position: relative;
+  height: clamp(240px, 34vh, 340px);
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
   background: var(--color-surface-muted);
 }
 
-#page-topics .topic-row__title {
+#page-topics .inline-roadmap__viewport--dragging,
+#page-topics .inline-roadmap__viewport--dragging * {
+  cursor: grabbing;
+}
+
+#page-topics .inline-roadmap__stage {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+#page-topics .inline-roadmap__svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  pointer-events: none;
+  overflow: visible;
+  color: var(--color-muted);
+}
+
+#page-topics .inline-roadmap__curve {
+  fill: none;
+  stroke: var(--color-muted);
+  stroke-width: 1.5;
+}
+
+#page-topics .inline-roadmap__nodes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#page-topics .inline-roadmap__node {
+  pointer-events: auto;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 240px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 13.5px;
+  line-height: 1.45;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 6%);
+}
+
+#page-topics .inline-roadmap__node--root {
+  width: 270px;
+  background: var(--color-accent-soft);
+  border-color: var(--color-primary);
+  font-weight: 700;
+}
+
+#page-topics .inline-roadmap__viewport[data-domain-tone="1"] .inline-roadmap__node--root {
+  background: var(--color-domain-1-bg);
+  border-color: var(--color-domain-1-accent);
+}
+#page-topics .inline-roadmap__viewport[data-domain-tone="2"] .inline-roadmap__node--root {
+  background: var(--color-domain-2-bg);
+  border-color: var(--color-domain-2-accent);
+}
+#page-topics .inline-roadmap__viewport[data-domain-tone="3"] .inline-roadmap__node--root {
+  background: var(--color-domain-3-bg);
+  border-color: var(--color-domain-3-accent);
+}
+#page-topics .inline-roadmap__viewport[data-domain-tone="4"] .inline-roadmap__node--root {
+  background: var(--color-domain-4-bg);
+  border-color: var(--color-domain-4-accent);
+}
+#page-topics .inline-roadmap__viewport[data-domain-tone="5"] .inline-roadmap__node--root {
+  background: var(--color-domain-5-bg);
+  border-color: var(--color-domain-5-accent);
+}
+#page-topics .inline-roadmap__viewport[data-domain-tone="6"] .inline-roadmap__node--root {
+  background: var(--color-domain-6-bg);
+  border-color: var(--color-domain-6-accent);
+}
+
+#page-topics .inline-roadmap__node--pillar {
+  border-left: 3px solid var(--color-primary);
+  font-weight: 600;
+}
+
+#page-topics .inline-roadmap__node--leaf {
+  background: var(--color-bg);
+}
+
+#page-topics .inline-roadmap__node:hover,
+#page-topics .inline-roadmap__node--selected {
+  border-color: var(--color-link);
+}
+
+#page-topics .inline-roadmap__node--selected {
+  box-shadow: 0 0 0 2px var(--color-accent-soft);
+}
+
+#page-topics .inline-roadmap__card {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+#page-topics .inline-roadmap__toggle {
+  min-width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  margin-right: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-link);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#page-topics .inline-roadmap__toggle:hover {
+  background: var(--color-accent-soft);
+  border-color: var(--color-link);
+}
+
+#page-topics .inline-roadmap__empty {
+  padding: 24px 16px;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Dải chi tiết khi bấm vào một node trong sơ đồ inline */
+#page-topics .inline-roadmap__detail {
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+#page-topics .inline-roadmap__detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+#page-topics .inline-roadmap__detail-level {
+  background: var(--color-accent-soft);
+  color: var(--color-link);
+}
+
+#page-topics .inline-roadmap__detail-name {
+  flex: 1;
+  min-width: 140px;
+  font-size: 14.5px;
+}
+
+#page-topics .inline-roadmap__detail-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#page-topics .inline-roadmap__detail-outcome {
+  margin: 0 0 8px;
+  color: var(--color-text);
+}
+
+#page-topics .inline-roadmap__detail-subjects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+#page-topics .inline-roadmap__detail-sublabel {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-topics .topic-inline-roadmap,
+  #page-topics .topic-inline-roadmap__collapse,
+  #page-topics .topic-row__roadmap-chevron {
+    transition: none;
+  }
+}
+
+/* Popover hiển thị chỉ số Google Scholar khi hover tên giảng viên hoặc chạm nút ? trên mobile. */
+.scholar-popover {
+  position: fixed;
+  z-index: 95;
+  width: min(340px, calc(100vw - 24px));
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-dialog);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-overlay);
+  font-size: 13.5px;
   line-height: 1.5;
+}
+
+.scholar-popover__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.scholar-popover__name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.scholar-popover__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: #e51f0c;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.scholar-popover__close:hover {
+  background: rgb(229 31 12 / 8%);
+  color: #c81908;
+}
+
+.scholar-popover__empty {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13.5px;
+}
+
+.scholar-popover__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.scholar-popover__metric {
+  padding: 8px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  text-align: center;
+}
+
+.scholar-popover__metric-val {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.2;
+}
+
+.scholar-popover__metric-lbl {
+  display: block;
+  font-size: 11.5px;
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+
+.scholar-popover__labs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.scholar-popover__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.scholar-popover__footer a {
+  font-size: 13px;
+  font-weight: 600;
 }
 
 #page-topics .topics-empty {
@@ -243,11 +775,19 @@
     margin-bottom: 8px;
   }
 
-  #page-topics .topic-row {
-    padding: 16px;
+  #page-topics .topic-row__title {
+    font-size: 16.5px;
   }
 
-  #page-topics .topic-row__title {
-    font-size: 18px;
+  #page-topics .topic-inline-roadmap {
+    margin: -2px 4px 0;
+  }
+
+  #page-topics .topic-inline-roadmap__bar {
+    padding: 10px 12px;
+  }
+
+  #page-topics .inline-roadmap__viewport {
+    height: 300px;
   }
 }
