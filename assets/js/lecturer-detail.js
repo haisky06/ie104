@@ -410,7 +410,7 @@ function renderTopicPage(listEl, summaryEl, navEl, related, pageCount) {
 function createTopicFragment(related, start = 0, end = related.length) {
   const fragment = document.createDocumentFragment();
   for (let index = start; index < end; index++) {
-    fragment.appendChild(createRelatedTopicItem(related[index], index + 1));
+    fragment.appendChild(createRelatedTopicItem(related[index]));
   }
   return fragment;
 }
@@ -443,25 +443,23 @@ function handleTopicPaginationClick(event, listEl, summaryEl, navEl, related, bl
 }
 
 /**
- * Tạo phần tử li bọc một thẻ chủ đề nghiên cứu kèm số thứ tự.
+ * Tạo phần tử li bọc một hàng chủ đề nghiên cứu.
  * @param {object} entry - Bản ghi chủ đề kèm nhóm nguồn.
- * @param {number} orderNumber - Số thứ tự đề tài (1-based).
- * @returns {HTMLLIElement} Phần tử li chứa thẻ chủ đề.
+ * @returns {HTMLLIElement} Phần tử li chứa hàng chủ đề.
  */
-function createRelatedTopicItem(entry, orderNumber) {
+function createRelatedTopicItem(entry) {
   const item = element("li", "related-topic-item");
-  item.append(createProfileTopicRow(entry, orderNumber));
+  item.append(createProfileTopicRow(entry));
   return item;
 }
 
 /**
- * Tạo thẻ chủ đề nghiên cứu cho trang hồ sơ bằng component chung (lược bỏ dòng "Hướng dẫn:").
+ * Tạo hàng chủ đề nghiên cứu cho trang hồ sơ bằng component chung (lược bỏ dòng "Hướng dẫn:").
  * @param {object} entry - Bản ghi chủ đề và nhóm nguồn.
- * @param {number} orderNumber - Số thứ tự đề tài (1-based).
- * @returns {HTMLElement} Phần tử thẻ chủ đề giữ nguyên tên đề tài, trụ cột và badge nhóm.
+ * @returns {HTMLElement} Phần tử hàng chủ đề giữ nguyên tên đề tài, tóm tắt trụ cột và badge nhóm.
  */
-function createProfileTopicRow(entry, orderNumber) {
-  return createTopicRow(entry, 3, false, { index: orderNumber });
+function createProfileTopicRow(entry) {
+  return createTopicRow(entry, 3, false);
 }
 
 /**

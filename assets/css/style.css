@@ -39,7 +39,6 @@
   --radius-dialog: 12px;
   --radius-pill: 999px;
   --shadow-soft: none;
-  --shadow-card-hover: 0 10px 24px -8px rgb(15 23 42 / 14%), 0 4px 10px -4px rgb(15 23 42 / 8%);
   --shadow-overlay: 0 12px 32px rgb(15 23 42 / 18%);
   --container-max: 1200px;
   --transition-fast: 150ms ease;
@@ -73,7 +72,6 @@
     --color-domain-6-bg: #1e3742;
     --color-domain-6-accent: #a3ddef;
     --shadow-soft: none;
-    --shadow-card-hover: 0 12px 28px -8px rgb(0 0 0 / 50%), 0 4px 12px -4px rgb(0 0 0 / 35%);
     --shadow-overlay: 0 12px 36px rgb(0 0 0 / 45%);
   }
 
@@ -106,7 +104,6 @@
   --color-domain-6-bg: #1e3742;
   --color-domain-6-accent: #a3ddef;
   --shadow-soft: none;
-  --shadow-card-hover: 0 12px 28px -8px rgb(0 0 0 / 50%), 0 4px 12px -4px rgb(0 0 0 / 35%);
   --shadow-overlay: 0 12px 36px rgb(0 0 0 / 45%);
 }
 
@@ -151,11 +148,6 @@ h3 {
   color: var(--color-text);
   line-height: 1.3;
   font-weight: 700;
-  text-wrap: balance;
-}
-
-.nowrap {
-  white-space: nowrap;
 }
 
 h1 {
@@ -564,304 +556,66 @@ select:focus {
   align-items: center;
 }
 
-/* Thẻ đề tài phong cách InSecLab (tông xanh UIT + dải trái theo sắc độ nhóm) dùng chung ở Khám phá và Hồ sơ. */
+/* Hàng đề tài dùng lại ở khám phá và hồ sơ. */
 .topic-row {
-  --topic-accent: var(--color-link);
-  --topic-accent-bg: var(--color-accent-soft);
-  position: relative;
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
-  min-width: 0;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  overflow: hidden;
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    transform var(--transition-fast),
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast),
-    background-color var(--transition-fast);
-}
-
-.topic-row[data-domain-tone="1"] {
-  --topic-accent: var(--color-domain-1-accent);
-  --topic-accent-bg: var(--color-domain-1-bg);
-}
-
-.topic-row[data-domain-tone="2"] {
-  --topic-accent: var(--color-domain-2-accent);
-  --topic-accent-bg: var(--color-domain-2-bg);
-}
-
-.topic-row[data-domain-tone="3"] {
-  --topic-accent: var(--color-domain-3-accent);
-  --topic-accent-bg: var(--color-domain-3-bg);
-}
-
-.topic-row[data-domain-tone="4"] {
-  --topic-accent: var(--color-domain-4-accent);
-  --topic-accent-bg: var(--color-domain-4-bg);
-}
-
-.topic-row[data-domain-tone="5"] {
-  --topic-accent: var(--color-domain-5-accent);
-  --topic-accent-bg: var(--color-domain-5-bg);
-}
-
-.topic-row[data-domain-tone="6"] {
-  --topic-accent: var(--color-domain-6-accent);
-  --topic-accent-bg: var(--color-domain-6-bg);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .topic-row:hover {
-    border-color: var(--topic-accent);
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-card-hover);
-  }
-}
-
-.topic-row:has(:focus-visible) {
-  border-color: var(--topic-accent);
-  box-shadow: var(--shadow-card-hover);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .topic-row:hover,
-  .topic-row:has(:focus-visible) {
-    transform: none;
-  }
-}
-
-/* Dải trái mang sắc độ chủ đề (SEC / DATA / NLP) chứa số thứ tự 01, 02... */
-.topic-row__rail {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px 8px;
-  background: var(--color-accent-soft);
-  color: var(--color-primary);
-  border-right: 1px solid var(--color-border);
-}
-
-.topic-row[data-domain-tone="1"] .topic-row__rail {
-  background: var(--color-domain-1-bg);
-  color: var(--color-domain-1-accent);
-}
-
-.topic-row[data-domain-tone="2"] .topic-row__rail {
-  background: var(--color-domain-2-bg);
-  color: var(--color-domain-2-accent);
-}
-
-.topic-row[data-domain-tone="3"] .topic-row__rail {
-  background: var(--color-domain-3-bg);
-  color: var(--color-domain-3-accent);
-}
-
-.topic-row[data-domain-tone="4"] .topic-row__rail {
-  background: var(--color-domain-4-bg);
-  color: var(--color-domain-4-accent);
-}
-
-.topic-row[data-domain-tone="5"] .topic-row__rail {
-  background: var(--color-domain-5-bg);
-  color: var(--color-domain-5-accent);
-}
-
-.topic-row[data-domain-tone="6"] .topic-row__rail {
-  background: var(--color-domain-6-bg);
-  color: var(--color-domain-6-accent);
-}
-
-.topic-row__index {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.topic-row__body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px 20px;
+  gap: 4px;
+  padding: 14px 16px;
   min-width: 0;
 }
 
-.topic-row__badges {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.topic-row__stat {
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface-muted);
-  color: var(--color-muted);
-}
-
-.topic-row__group {
-  border-radius: var(--radius-pill);
-  font-weight: 600;
+.topic-row + .topic-row {
+  border-top: 1px solid var(--color-border);
 }
 
 .topic-row__title {
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.4;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
   margin: 0;
 }
 
 .topic-row__title a {
-  display: inline-block;
-  padding-block: 4px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: -8px;
+  margin-bottom: 2px;
   color: var(--color-text);
   text-decoration: none;
 }
 
 .topic-row__title a:hover {
-  color: var(--topic-accent);
+  color: var(--color-link);
   text-decoration: underline;
-  text-decoration-skip-ink: none;
+}
+
+.topic-row__summary {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-muted);
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .topic-row__meta {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 6px;
-  color: var(--color-muted);
-  font-size: 14px;
-}
-
-.topic-row__lecturer-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.topic-row__lecturer-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  font-weight: 500;
-  color: var(--topic-accent);
-  text-decoration-skip-ink: none;
-}
-
-.topic-row__lecturer-link:hover {
-  color: var(--topic-accent);
-}
-
-/* Nút ? trợ giúp Scholar hiển thị trên thiết bị chạm / màn hình nhỏ (đường kính 22px khớp chiều cao tên GV). */
-.scholar-help-btn {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  min-height: 22px;
-  padding: 0;
-  border: 1px solid color-mix(in srgb, var(--topic-accent) 40%, var(--color-border));
-  border-radius: var(--radius-pill);
-  background: var(--topic-accent-bg);
-  color: var(--topic-accent);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.scholar-help-btn:hover,
-.scholar-help-btn[aria-expanded="true"] {
-  background: var(--topic-accent);
-  border-color: var(--topic-accent);
-  color: var(--color-on-primary);
-}
-
-@media (hover: none), (max-width: 767px) {
-  .scholar-help-btn {
-    display: inline-flex;
-  }
-}
-
-.topic-row__pillars {
-  margin: 4px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--color-border);
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--color-muted);
-  overflow-wrap: anywhere;
-}
-
-.topic-row__pillars-label {
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.topic-row__footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  margin-top: 2px;
-}
-
-.topic-row__cta {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 4px;
-  min-height: 44px;
+  color: var(--color-muted);
   font-size: 14px;
-  font-weight: 700;
-  color: var(--topic-accent);
-  text-decoration: none;
 }
 
-.topic-row__cta::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 10px;
-  height: 1.5px;
-  background: currentColor;
-  opacity: 0;
-  transition: opacity var(--transition-fast);
+.topic-row__meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: 2px;
 }
 
-.topic-row__cta:hover::after {
-  opacity: 1;
-}
-
-.topic-row__cta-arrow {
-  transition: transform var(--transition-fast);
-}
-
-.topic-row__cta:hover .topic-row__cta-arrow {
-  transform: translateX(3px);
-}
-
-@media (max-width: 520px) {
-  .topic-row {
-    grid-template-columns: 48px minmax(0, 1fr);
-  }
-
-  .topic-row__index {
-    font-size: 17px;
-  }
-
-  .topic-row__body {
-    padding: 14px 14px;
-  }
+.topic-row__group {
+  justify-self: start;
 }
 
 @media (min-width: 768px) {
@@ -898,11 +652,7 @@ select:focus {
   }
 
   .topic-row {
-    grid-template-columns: 78px minmax(0, 1fr);
-  }
-
-  .topic-row__body {
-    padding: 18px 24px;
+    padding: 16px 20px;
   }
 }
 
@@ -912,7 +662,30 @@ select:focus {
   }
 
   .topic-row {
-    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 24px;
+  }
+
+  .topic-row__title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .topic-row__summary {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .topic-row__meta {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .topic-row__group {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    max-width: 190px;
   }
 }
 
@@ -969,7 +742,6 @@ select:focus {
   line-height: 1.65;
   margin-top: 18px;
   max-width: 48ch;
-  text-wrap: pretty;
 }
 
 #page-home .home__actions {
