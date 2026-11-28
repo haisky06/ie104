@@ -1,4 +1,4 @@
-/** @file Trang Khám phá Chủ đề: lọc OR, ưu tiên hồ sơ nghiên cứu đầy đủ và phân trang 12 mục. */
+/** @file Trang Khám phá Chủ đề: lọc đơn theo nhóm, ưu tiên hồ sơ nghiên cứu đầy đủ và phân trang 12 mục. */
 import {
   loadResearch,
   loadLecturers,
@@ -10,7 +10,6 @@ import {
   extractLecturerScholarInfo,
   resolveGroupTone,
   topicUrl,
-  countTopicNodes,
   lecturerUrl,
   createPaginationNav,
 } from "./data.js";
@@ -125,13 +124,15 @@ function getGroup(entry) {
 function restoreUrlState() {
   const params = new URLSearchParams(location.search);
 
-  // Nhóm: giữ mọi mã hợp lệ để khôi phục bộ lọc OR từ URL.
+  // Nhóm: chỉ nhận duy nhất một mã nhóm hợp lệ (lọc đơn).
   const groupParam = params.get("group");
   if (groupParam) {
     for (const id of groupParam.split(",")) {
       const groupId = id.trim();
       if (groupId && state.groups.some((group) => group.id === groupId)) {
+        state.selected.clear();
         state.selected.add(groupId);
+        break;
       }
     }
   }
@@ -326,16 +327,19 @@ function toggleGroupsExpanded() {
 }
 
 /**
- * Bật/tắt một nhóm nghiên cứu trong bộ lọc OR hoặc xóa toàn bộ bằng nút Tất cả.
+ * Chọn một nhóm hoặc quay về Tất cả nếu bấm lại nhóm đang chọn.
  * @param {HTMLButtonElement} button - Nút nhóm vừa được bấm.
  * @returns {void}
  */
 function toggleGroup(button) {
   const id = button.dataset.group;
-  // Từng chip thay đổi độc lập; Tất cả xóa tập nhóm đã chọn.
-  if (!id) state.selected.clear();
-  else if (state.selected.has(id)) state.selected.delete(id);
-  else state.selected.add(id);
+  // Chỉ cho phép chọn một nhóm tại một thời điểm; bấm lại nhóm đang chọn hoặc "Tất cả" sẽ về mặc định.
+  if (!id || state.selected.has(id)) {
+    state.selected.clear();
+  } else {
+    state.selected.clear();
+    state.selected.add(id);
+  }
   state.page = 1;
   // Khi đang thu gọn nhiều nhóm, dựng lại danh sách nút để ẩn/hiện đúng các nhóm ngoài top 6.
   if (state.groups.length > MAX_COLLAPSED_GROUPS && !state.groupsExpanded) {
@@ -461,21 +465,6 @@ function renderTopics() {
   syncUrl();
 }
 
-/**
- * Trích xuất tối đa 4 tên trụ cột kiến thức cấp 1 của chủ đề để hiển thị tóm tắt trên thẻ.
- * @param {object} topic Đối tượng chủ đề từ JSON nghiên cứu.
- * @returns {string} Chuỗi danh sách trụ cột ngắn gọn hoặc chuỗi rỗng.
- */
-function summarizeTopicPillars(topic) {
-  const keywords = Array.isArray(topic?.keywords) ? topic.keywords : [];
-  const names = keywords
-    .map((kw) => String(kw?.name || "").trim())
-    .filter(Boolean);
-  if (!names.length) return "";
-  const preview = names.slice(0, 4).join(" · ");
-  return names.length > 4 ? preview + " · …" : preview;
-}
-
 /** Tạo thẻ chủ đề phong cách InSecLab (tông xanh UIT + dải trái theo sắc độ nhóm) dành riêng cho trang Khám phá.
  * @param {{group: object, topic: object}} entry Chủ đề và nhóm nguồn.
  * @param {number} [headingLevel=2] Cấp heading của tên đề tài (2 hoặc 3).
@@ -499,20 +488,8 @@ function createExploreTopicRow(entry, headingLevel = 2, showMeta = true, options
 
   const body = element("div", "topic-row__body");
 
-  // Hàng nhãn trên cùng: nhóm nghiên cứu + quy mô kiến thức + số môn gợi ý.
-  const badges = element("div", "topic-row__badges");
   const groupBadge = element("span", "badge topic-row__group", group.name);
   groupBadge.dataset.domainTone = tone;
-  badges.append(groupBadge);
-
-  const keywords = Array.isArray(topic?.keywords) ? topic.keywords : [];
-  if (keywords.length) {
-    const { nodeCount, subjectCount } = countTopicNodes(keywords);
-    badges.append(element("span", "badge topic-row__stat", nodeCount + " mục kiến thức"));
-    if (subjectCount > 0) {
-      badges.append(element("span", "badge topic-row__stat", subjectCount + " môn gợi ý"));
-    }
-  }
 
   // Tiêu đề chính của chủ đề.
   const heading = element(headingLevel === 3 ? "h3" : "h2", "topic-row__title");
@@ -520,13 +497,13 @@ function createExploreTopicRow(entry, headingLevel = 2, showMeta = true, options
   link.href = href;
   heading.append(link);
 
-  body.append(badges, heading);
+  body.append(heading);
+  const meta = element("div", "topic-row__meta");
+  meta.append(groupBadge);
 
   // Dòng giảng viên hướng dẫn (chỉ hiện ở trang Khám phá), hỗ trợ hover Scholar và nút ? trên mobile.
   if (showMeta && topic.lecturer) {
     const normalizedEmail = normalizeEmail(topic.lecturer.email);
-    const meta = element("div", "topic-row__meta");
-    meta.append(element("span", "topic-row__meta-label", "Hướng dẫn:"));
 
     const lecturerWrap = element("span", "topic-row__lecturer-wrap");
     const lecturerLink = element("a", "topic-row__lecturer-link", topic.lecturer.name);
@@ -545,19 +522,8 @@ function createExploreTopicRow(entry, headingLevel = 2, showMeta = true, options
     }
 
     meta.append(lecturerWrap);
-    body.append(meta);
   }
-
-  // Hàng tóm tắt trụ cột kiến thức nền ngăn cách bằng đường kẻ mảnh (giống đoạn tóm tắt trên thẻ InSecLab).
-  const pillarsText = summarizeTopicPillars(topic);
-  if (pillarsText) {
-    const pillars = element("p", "topic-row__pillars");
-    pillars.append(
-      element("span", "topic-row__pillars-label", "Kiến thức nền: "),
-      pillarsText,
-    );
-    body.append(pillars);
-  }
+  body.append(meta);
 
   // Liên kết hành động đáy thẻ: nút xổ nhanh lộ trình (nếu bật ở trang Khám phá) và "Chi tiết →".
   const footer = element("div", "topic-row__footer");
@@ -621,11 +587,12 @@ function createExpandableTopicItem(entry, index) {
     if (expanded && !drawerCtrl) {
       drawerCtrl = createInlineRoadmapDrawer(entry, {
         tone,
-        detailHref: topicUrl(entry.group, entry.topic),
-        onClose: () => setExpanded(false),
       });
       item.append(drawerCtrl.element);
+      toggleBtn?.setAttribute("aria-controls", drawerCtrl.element.id);
     }
+
+    if (drawerCtrl) drawerCtrl.element.inert = !expanded;
 
     // Kích hoạt lớp chuyển động ở frame tiếp theo khi drawer vừa được gắn lần đầu.
     requestAnimationFrame(() => {

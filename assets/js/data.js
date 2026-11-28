@@ -187,6 +187,20 @@ export function lecturerUrl(email) {
   url.search = new URLSearchParams({ email: normalizeEmail(email) });
   return url.href;
 }
+
+/**
+ * Tạo link điều hướng tới trang Môn học và mở sẵn học phần theo mã môn.
+ * @param {string} [code=""] Mã môn học cần mở (ví dụ: "IT007").
+ * @returns {string} URL tương thích subpath tới trang Môn học.
+ */
+export function courseUrl(code = "") {
+  const url = new URL("courses/index.html", projectRoot);
+  const normalizedCode = String(code || "").trim().toUpperCase();
+  if (normalizedCode) {
+    url.search = new URLSearchParams({ code: normalizedCode });
+  }
+  return url.href;
+}
 /** Đọc định danh chủ đề trên URL. @param {string} search Query URL. @returns {object} Khóa đối chiếu. */
 export function readTopicQuery(search = location.search) {
   const query = new URLSearchParams(search);

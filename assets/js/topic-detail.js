@@ -5,6 +5,7 @@ import {
   findTopic as findDataTopic,
   topicUrl,
   lecturerUrl,
+  courseUrl,
   element,
   searchText,
   renderPageMessage,
@@ -1151,18 +1152,44 @@ function handleDrawerKey(event) {
     event.stopPropagation();
     closeDrawer();
   } else if (event.key === "Tab") {
-    event.preventDefault();
-    document.getElementById("drawer-close").focus();
+    const focusable = [
+      ...drawer.querySelectorAll(
+        'button:not([disabled]):not([hidden]), a[href]:not([hidden]), [tabindex]:not([tabindex="-1"])',
+      ),
+    ];
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (focusable.length === 1) {
+      event.preventDefault();
+      first.focus();
+    } else if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 }
 
 /**
- * Tạo badge môn học gợi ý tham khảo với modifier ngữ nghĩa badge--subject.
- * @param {string} subject Tên môn học gợi ý.
- * @returns {HTMLElement} Thẻ span badge môn học.
+ * Tạo badge môn học gợi ý có thể nhấn để mở trực tiếp học phần tương ứng trên trang Môn học.
+ * @param {string} subject Nhãn môn học gợi ý (ví dụ: "IT007 - Hệ điều hành").
+ * @returns {HTMLElement} Thẻ liên kết hoặc span badge môn học.
  */
 function createSubjectBadge(subject) {
-  return element("span", "badge badge--subject", subject);
+  const label = String(subject || "").trim();
+  const match = label.match(/^([A-Z0-9]+)\s*[-–—]\s+/i);
+  if (!match) {
+    return element("span", "badge badge--subject", label);
+  }
+  const code = match[1].toUpperCase();
+  const link = element("a", "badge badge--subject badge--subject-link", label);
+  link.href = courseUrl(code);
+  link.title = "Xem chi tiết môn học " + label;
+  link.setAttribute("aria-label", "Xem chi tiết môn học " + label);
+  return link;
 }
 
 /**

@@ -1,0 +1,928 @@
+[
+  {
+    "code": "CS106",
+    "name": "Trí tuệ nhân tạo",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Bắt buộc",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Môn học cung cấp một số kiến thức cơ bản của khoa học Trí tuệ nhân tạo. Nội dung chính gồm: Lịch sử hình thành và phát triển của Trí tuệ nhân tạo, các hướng nghiên cứu và ứng dụng của Trí tuệ nhân tạo trong đời sống; Các phương pháp giải quyết vấn đề và các áp dụng, đặc biệt nhấn mạnh thuật giải heuristic và các chiến lược tìm kiếm; Một số phương pháp biểu diễn tri thức cơ bản và kỹ thuật suy diễn tự động."
+  },
+  {
+    "code": "CS114",
+    "name": "Máy học",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Cơ sở ngành",
+    "courseType": "Bắt buộc",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Môn học cung cấp một số kiến thức cơ bản về Máy học. Nội dung chính bao gồm: o Giới thiệu tổng quan về máy học với các nội dung như máy học là gì, các khái niệm cơ bản, lịch sử hình thành và phát triển của Máy học, các hướng nghiên cứu và ứng dụng của Máy học trong đời sống, giới thiệu một số công cụ, công nghệ và các thách thức hiện nay; o Những cách khác nhau dùng máy học để giải quyết vấn đề, một số bài toán tiêu biểu trong máy học như hồi quy, phân lớp, gom cụm cùng với các phương pháp cơ bản để giải quyết; o Áp dụng các phương pháp và kỹ thuật máy học cơ bản để giải quyết một số bài toán trong thực tế."
+  },
+  {
+    "code": "CS115",
+    "name": "Toán cho KHMT",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Cơ sở ngành",
+    "courseType": "Bắt buộc",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo",
+      "Khoa học dữ liệu"
+    ],
+    "description": "Môn học cung cấp kiến thức Toán ứng dụng trong các lĩnh vực máy học, trí tuệ nhân tạo, khai phá dữ liệu và xử lý tín hiệu số."
+  },
+  {
+    "code": "CS116",
+    "name": "Lập trình Python cho Máy học",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo",
+      "Khoa học dữ liệu"
+    ],
+    "description": "Môn học cung cấp cho sinh viên kiến thức và kĩ năng lập trình bằng ngôn ngữ Python, khai thác các công cụ, thư viện, nền tảng tính toán hiện đại dựa trên Python, nhằm phát triển và ứng dụng các phương pháp máy học (machine learning) một cách hiệu quả."
+  },
+  {
+    "code": "CS214",
+    "name": "Biểu diễn tri thức và suy luận",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Cung cấp cho sinh viên các phương pháp biểu diễn tri thức và suy luận rộng hơn và sâu hơn, trong đó đặc biệt là phương pháp tiếp cận BDTT dựa trên các ontology, từ đó có thể tiếp cận để giải quyết các vấn đề thực tế. Vận dụng các phương pháp kĩ thuật trong một số các ứng dụng cụ thể."
+  },
+  {
+    "code": "CS221",
+    "name": "Xử lý ngôn ngữ tự nhiên",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Môn học nhằm cung cấp cho sinh viên một số kiến thức nhập môn của chuyên ngành xử lý ngôn ngữ tự nhiên, bao gồm những nội dung chính về: văn phạm phi ngữ cảnh CFG (Context-Free Grammar), văn phạm DCG (Definite Clause Grammar), cài đặt và giải thích cơ chế xử lý văn phạm DCG trên Prolog, FSA (Finite State Automata). Trên cơ sở những kiến thức nền tảng này sinh viên có thể học tiếp môn chuyên ngành tự chọn “Xử lý ngôn ngữ tự nhiên nâng cao”."
+  },
+  {
+    "code": "CS222",
+    "name": "Xử lý ngôn ngữ tự nhiên nâng cao",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Nội dung môn học bao gồm những nội dung chính: Probabilistic Context-Free Grammar, Unification-Based Grammar, Lexicalized Probabilistic Context-Free Grammar,... - Đối với hệ Cử nhân Tài năng: Sinh viên được tăng cường các bài tập lý thuyết và bài tập thực hành nâng cao về các phương pháp và kỹ thuật xử lý cú pháp trên nhiều mô hình lý thuyết ngữ pháp."
+  },
+  {
+    "code": "CS226",
+    "name": "Ngôn ngữ học máy tính",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Môn học nhằm mục tiêu giảng dạy cho sinh viên những kiến thức nền tảng trong lĩnh vực Ngôn ngữ học máy tính, bao gồm các các mô hình và phương pháp xử lý văn phạm hình thức, các chiến lược và thuật toán phân tích cú pháp trên máy tính. - Đối với hệ Cử nhân Tài năng: Sinh viên được tăng cường các bài tập lý thuyết và bài tập thực hành nâng cao của môn Ngôn ngữ học máy tính."
+  },
+  {
+    "code": "CS229",
+    "name": "Ngữ nghĩa học tính toán",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Môn học nhằm mục tiêu cung cấp cho sinh viên những kiến thức và kỹ năng trong việc sử dụng các phương pháp, kỹ thuật phân tích và tính toán ngữ nghĩa. Nội dung môn học tập trung vào vấn đề xử lý ngữ nghĩa của các câu và văn bản. - Đối với hệ Cử nhân Tài năng: Sinh viên được tăng cường các bài tập lý thuyết và bài tập thực hành về các phương pháp và kỹ thuật nâng cao trong xử lý ngữ nghĩa..."
+  },
+  {
+    "code": "CS231",
+    "name": "Nhập môn Thị giác máy tính",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo",
+      "Khoa học dữ liệu"
+    ],
+    "description": "Môn học này giới thiệu các nội dung căn bản trong ngành Thị giác máy tính, bao gồm các chủ đề về low-level computer vision và mid-level computer vision. Các chủ đề cụ thể gồm: rút trích và khai thác thông tin trên ảnh, các loại đặc trưng thị giác cấp thấp và phương pháp biểu diễn đặc trưng thị giác cấp thấp, các kĩ thuật so khớp ảnh, các kĩ thuật phân đoạn ảnh, phương pháp theo vết (tracking)."
+  },
+  {
+    "code": "CS232",
+    "name": "Tính toán Đa phương tiện",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Môn học này cung cấp kiến thức nền tảng về tính toán, xử lý dữ liệu đa phương tiện (hình ảnh, video, âm thanh) và các ứng dụng, công nghệ đa phương tiện. Các chủ đề chính bao gồm: media characteristics, multimedia representation, data formats, compression, multimedia technology, multimedia computing applications."
+  },
+  {
+    "code": "CS312",
+    "name": "Hệ thống đa tác tử",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Môn học cung cấp một số kiến thức về Công nghệ đa tác tử. Nội dung chính gồm: o Các khái niệm về tác tử và hệ thống đa tác tử. o Các hoạt động trong hệ thống đa tác tử. o Công nghệ về hệ thống đa tác tử - JADE. o Ứng dụng của tác tử trong một số lĩnh vực."
+  },
+  {
+    "code": "CS313",
+    "name": "Khai thác dữ liệu và ứng dụng",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Học phần cung cấp cho sinh viên các kiến thức và kỹ thuật khai thác dữ liệu để rút trích các tri thức quí báu từ các kho dữ liệu. Mối quan hệ giữa tri thức rút trích và tiến trình ra quyết định, hoạch địch chính sách sẽ được thảo luận với nhiều ứng dụng thực tế. Trong học phần này, sinh viên sẽ tìm hiểu các chủ đề: vai trò của khai thác dữ liệu, chuẩn bị dữ liệu, dự đoán/mô tả dữ liệu và ứng dụng đi kèm, các vấn đề đang được quan tâm giải quyết."
+  },
+  {
+    "code": "CS317",
+    "name": "Phát triển và vận hành hệ thống máy học",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo"
+    ],
+    "description": null
+  },
+  {
+    "code": "CS321",
+    "name": "Ngôn ngữ học ngữ liệu",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo",
+      "Khoa học dữ liệu"
+    ],
+    "description": "Ngữ liệu là tập hợp dữ liệu ngôn ngữ được lưu trữ trên máy tính nhằm phục vụ cho các nghiên cứ về xử lý ngôn ngữ tự nhiên trên máy tính. Mục tiêu của ngôn ngữ học ngữ liệu là giới thiệu các khía cạnh nghiên cứu của ngữ liệu nhằm phục vụ cho các bài toán trong xử lý ngôn ngữ tự nhiên cũng như các lĩnh vực liên quan như nghiên cứu ngôn ngữ, giảng dạy ngoại ngữ."
+  },
+  {
+    "code": "CS323",
+    "name": "Các hệ thống hỏi-đáp",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo",
+      "Khoa học dữ liệu"
+    ],
+    "description": "Môn học cung cấp kiến thức cơ bản thuộc hướng nghiên cứu Question Answering trong xử lý ngôn ngữ tự nhiên gồm: phương pháp phân tích câu hỏi, phương pháp phân tích tài liệu văn bản đề xác định câu trả lời, mô hình các hệ thống hỏi-đáp, phương pháp đánh giá một hệ thống hỏi-đáp."
+  },
+  {
+    "code": "CS324",
+    "name": "Máy học trong xử lý ngôn ngữ tự nhiên",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính"
+    ],
+    "description": "Máy học là một trong những công cụ quan trọng thường được sử dụng trong các nghiên cứu về xử lý ngôn ngữ tự nhiên. Do đó, môn học này nhằm cung cấp cho sinh viên một số kiến thức nền tảng về các phương pháp máy học thường được sử dụng trong xử lý ngôn ngữ tự nhiên."
+  },
+  {
+    "code": "CS325",
+    "name": "Dịch máy",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Dịch máy, là một lĩnh vực thuộc ngôn ngữ học máy tính nghiên cứu về phần mềm máy tính dịch văn bản hoặc tiếng nói từ một ngôn ngữ tự nhiên sang một ngôn ngữ khác. Ở mức độ căn bản, MT chỉ đơn thuần thay thế các từ trong một ngôn ngữ tự nhiên sang các từ thuộc ngôn ngữ khác. Với kỹ thuật ngữ liệu thì chúng ta có thể dịch được những văn bản phức tạp hơn, cho phép xử lý tốt hơn với các loại hình ngôn ngữ khác nhau, nhận dạng cụm từ, thành ngữ."
+  },
+  {
+    "code": "CS337",
+    "name": "Xử lý âm thanh và tiếng nói",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Môn học này giới thiệu kiến thức nền tảng về xử lý tín hiệu số, trong đó đặc biệt là tín hiệu âm thanh và tiếng nói. Các chủ đề bao gồm: acoustic modeling, linear prediction, homomorphic processing, Time-Frequency analysis, auditory, fundamental speech recognition and synthesis."
+  },
+  {
+    "code": "CS419",
+    "name": "Truy xuất thông tin",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Môn học giới thiệu những kiến thức căn bản trong lĩnh vực truy xuất thông tin, bao gồm: các mô hình truy xuất thông tin, các phương pháp lập chỉ mục, mô hình không gian véc-tơ và phương pháp đánh giá mô hình truy xuất thông tin.Ngoài ra, sinh viên được hướng dẫn để thực hiện một đồán môn học. Mục đích: Môn học cung cấp cho sinh viên những kiến thức cơ sở trong lĩnh vực truy xuất thông tn, từ đó sinh viên có khả năng triển khai, dưới sự hướng dẫn của giảng viên, một đồán môn học dựa trên những kiến thức đã được học."
+  },
+  {
+    "code": "CS431",
+    "name": "Các kĩ thuật học sâu và ứng dụng",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Môn này cung cấp các kiến thức cơ bản trong lĩnh vực máy học đồng thời tiếp cận các hướng tiếp cận máy học hiện đại như thuật toán học sâu (Deep Learning). Qua môn học này sinh viên có thể cài đặt được thuật toán huấn luyện Gradient Descend để huấn luyện mạng Neural Network(NN), hiểu được kiến trúc mạng Convolutional Neural Network(CNN) cho bài toán phân loại đối tượng, huấn luyện lại mạng CNN cho dữ liệu mới và một số ứng dụng của mạng CNN trong một số bài toán như nhận dạng gương mặt, phát hiện đối tượng, truy vấn đối tượng."
+  },
+  {
+    "code": "CS535",
+    "name": "Tổng hợp tiếng nói",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học máy tính",
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Tiếng nói là phương tiện giao tiếp tự nhiên nhất trong trao đổi và tiếp nhận thông tin hàng ngày giữa người với người. Trong môn học này, các kỹ thuật và mô hình học trong xử lý ngôn ngữ nói được trình bày thông qua các lý thuyết nền tảng về nhận dạng tiếng nói (Speech Recognition), tổng hợp tiếng nói (Speech Synthesis) và các hệ thống giao tiếp giữa người và máy qua tiếng nói (Dialog)."
+  },
+  {
+    "code": "CS5423",
+    "name": "Nguyên lý các hệ cơ sở dữ liệu",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Cơ sở ngành",
+    "courseType": "Bắt buộc",
+    "majors": [
+      "Hệ thống thông tin"
+    ],
+    "description": "Khái quát về các hệ quản trị cơ sở dữ liệu, mô hình thực thể mối kết hợp, ngôn nữ truy vấn có cấu trúc, đại số quan hệ, thiết kế CSDL quan hệ với các định lý về chuẩn hóa, các ràng buộc toàn vẹn CSDL và nguyên lý các hệ CSDL với internet."
+  },
+  {
+    "code": "DS102",
+    "name": "Học máy thống kê",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Cơ sở ngành",
+    "courseType": "Bắt buộc",
+    "majors": [
+      "Khoa học dữ liệu"
+    ],
+    "description": "Môn học nhằm cung cấp cho sinh viên những kiến thức nền tảng và nâng cao về học máy, đặc biệt là học máy thống kê, học từ dữ liệu như: phân tích dữ liệu thống kê, các phương pháp chọn mẫu dữ liệu, hồi qui tuyến tính, logistics, các phương pháp học có giám sát, không giám sát. Thêm vào đó, người học cũng được trang bị kiến thức liên quan những khó khăn khi học từ dữ liệu: không cân bằng dữ liệu, quá khớp, nhiễu. Thông qua những ví dụ thực tế, người học dễ dàng nắm bắt những kiến thức về học máy thống kê và dễ dàng áp dụng những phương pháp học máy thống kê vào những lĩnh vực ứng dụng khác nhau."
+  },
+  {
+    "code": "DS103",
+    "name": "Thu thập và tiền xử lý dữ liệu",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Môn học cung cấp những cách thức để thu thập và xử lý dữ liệu nhằm phục vụ cho những mục đích sử dụng dữ liệu về sau. Môn học trình bày những điều cơ bản cần thiết để thu thập dữ liệu bao gồm lấy dữ liệu thô từ web, API, cơ sở dữ liệu và từ các nguồn khác nhau ở những định dạng khác nhau, làm sạch dữ liệu và làm cho dữ liệu mang tính sẵn sàng để chia sẻ. Dữ liệu sẵn sàng sẽ đem lại hiệu quả đáng kể trong phân tích dữ liệu."
+  },
+  {
+    "code": "DS104",
+    "name": "Tính toán song song và phân tán",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học dữ liệu"
+    ],
+    "description": "Môn học giới thiệu tổng quan về khái niệm, mô hình và những thách thức của hệ thống xử lý song song và xử lý phân bố. Môn học đề cập đến một số phương pháp và nền tảng cụ thể hỗ trợ giải quyết các bài toán dữ liệu lớn trên mô hình xử lý song song và xử lý phân bố."
+  },
+  {
+    "code": "DS108",
+    "name": "Tiền xử lý và xây dựng bộ dữ liệu",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Bắt buộc",
+    "majors": [
+      "Công nghệ thông tin",
+      "Khoa học dữ liệu"
+    ],
+    "description": null
+  },
+  {
+    "code": "DS111",
+    "name": "Phân tích dữ liệu",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Cơ sở ngành",
+    "courseType": "Bắt buộc",
+    "majors": [
+      "Khoa học dữ liệu"
+    ],
+    "description": null
+  },
+  {
+    "code": "DS200",
+    "name": "Phân tích dữ liệu lớn",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Trí tuệ nhân tạo",
+      "Khoa học dữ liệu"
+    ],
+    "description": "Môn học nhằm cung cấp cho sinh viên những kiến thức nền tảng, một bức tranh tổng quan về lĩnh vực dữ liệu lớn. Môn học là nền tảng cho khoa học và công nghệ dữ liệu. Bên cạnh đó, môn học giúp sinh viên bước đầu hiểu, tư duy về việc tạo ra những ứng dụng, bài toán thực tế về dữ liệu lớn. Đồng thời, giúp sinh viên làm quen với Hadoop framework, một nền tảng cơ bản giúp xử lý, phân tích dữ liệu lớn một cách dễ dàng."
+  },
+  {
+    "code": "DS201",
+    "name": "Deep Learning trong khoa học dữ liệu",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Trí tuệ nhân tạo",
+      "Khoa học dữ liệu"
+    ],
+    "description": "Môn học cung cấp các kiến thức vé ứng dụng học sâu trong khoa học dữ liệu. Môn học trìng bày khái quát về học sâu và ứng dụng học sâu trong khoa học dữ liệu. Cách dùng học sâu đề khám phá biểu diễn các loại dữ liệu có cấu trúc và phi cấu trúc như văn bản, hình ảnh, dữ liệu chuỗi thời. Các kiến thức về học sâu có giám sát, các phương pháp học sâu: convolutional networks and recurrent networks. Lý thuyết và kinh nghiệm để huấn luyện các mô hình học sâu bao gồm tối ưu hóa bằng cách sử dụng gradient giảm. Các ví dụ ứng dụng về học sâu cho khoa học dữ liệu trong các lĩnh vực phân tích văn bản, dự báo chuỗi thời gian, xử lý dữ liệu ảnh."
+  },
+  {
+    "code": "DS302",
+    "name": "Phân tích thống kê đa biến",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học dữ liệu"
+    ],
+    "description": "Môn học dựa trên nền tảng của thống kê kinh điển trình bày về sự mở rộng củaToán thống kê sang trường hợp đa biến. Cung cấp sự hiểu biết về nguyên lý xử lý dữ liệu và cách triển khai thực hiện. Sinh viên có khả năng sử dụng các kỹ thuật, công cụ để có thể thiết kế, thao tác trên các bài toán cụ thể (phân tích phương sai, phân tích nhân tố, phân tích chùm) phục vụ cho nhiều môn học nâng cao về xác suất và thống kê (thống kê Bayes, mô phỏng số Monter – Carlo, học máy thống kê-Statistical Learning), trong những học kỳ kế tiếp. Trong quá trình học và thực hành về môn này sinh viên sẽ được trang bị những định hướng mới về thống kê đa biến và những phần mềm chuyên dùng như SPSS cùng các phần mềm mã nguồn mở như R."
+  },
+  {
+    "code": "DS303",
+    "name": "Thống kê Bayes",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học dữ liệu"
+    ],
+    "description": "Môn học cung cấp cho sinh viên những kiến thức cơ sở về xác suất và thống kê Bayes. Sinh viên có khả năng sử dụng các nguyên lý thống kê Bayes kết hợp với các định đề về xác suất để giải quyết các bài toán từ thực tế: các bài toán phân tích và dự báo về các đại lượng ngẫu nhiên và quá trình ngẫu nhiên."
+  },
+  {
+    "code": "DS305",
+    "name": "Phân tích dữ liệu chuỗi thời gian và ứng dụng",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học dữ liệu"
+    ],
+    "description": "Môn học cung cấp cho sinh viên những kiến thức cơ sở về quá trình ngẫu nhiên với thời gian rời rạc – chuỗi thời gian. Sinh viên có khả năng sử dụng các nguyên lý của xác suất thống kê kết hợp với các kiến thức toán khác như giải tích, đại số tuyến tính để giải quyết các bài toán từ thực tế: Các bài toán phân tích và dự báo về chuỗi thời gian trong công nghệ và trong kinh tế."
+  },
+  {
+    "code": "DS306",
+    "name": "Phân tích dữ liệu lớn trong tài chính",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học dữ liệu"
+    ],
+    "description": "Môn học cung cấp các kiến thức để triển khai ứng dụng thực tế về phân tích dữ liệu lớn trong lĩnh vực tài chính nhằm hỗ trợ các quyết định đầu tư. Môn học tập trung vào các ứng dụng các mô hình phân tích dữ liệu lớn để giải quyết các bài toán trong lĩnh vực tài chính như dư báo, phân tích khách hàng, phân tích gian lận, phân tích hồi qui, phân tích rủi ro, ... Môn học sẽ kết hợp của Lý thuyết và thực tiễn với các trường hợp dữ liệu tài chính như các báo cáo tài chính của các công ty được niêm yết trên thị trường chứng khoán, dự báo giá cổ phiếu, phát hiện các gian lận trong bào cáo tài chính, ... Bên cạnh đó các kỹ thuật trực quan hóa được áp dụng để nêu bật kết quả phân tích. Môn học có sự tham gia của các giảng viên từ các khoa kế toán-tài chính nhắm giúp sinh viên có các hiểu biết cụ thể về ứng dụng phân tích dữ liệu lớn trong lĩnh vực tài chính."
+  },
+  {
+    "code": "DS307",
+    "name": "Phân tích dữ liệu truyền thông xã hội",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Công nghệ thông tin",
+      "Khoa học dữ liệu"
+    ],
+    "description": "Môn học nhằm cung cấp cho sinh viên những kiến thức về thu thập, phân tích, xử lý dữ liệu trong lĩnh vực truyền thông xã hội. Bên cạnh đó, sinh viên được tiếp cận với một số bài toán trong lĩnh vực truyền thông xã hội như: bài toán phân tích cảm xúc (Sentiment Analysis), khai thác quan điểm công đồng (Opinion Mining), bài toán nhận biết tin nóng, sự kiện thời sự nhất từ mạng xã hội (Top Story Detection)."
+  },
+  {
+    "code": "DS314",
+    "name": "Rút trích và truy vấn thông tin",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học dữ liệu"
+    ],
+    "description": null
+  },
+  {
+    "code": "DS315",
+    "name": "Phân tích kho dữ liệu",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học dữ liệu"
+    ],
+    "description": null
+  },
+  {
+    "code": "DS317",
+    "name": "Khai phá dữ liệu trong doanh nghiệp",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Công nghệ thông tin",
+      "Khoa học dữ liệu"
+    ],
+    "description": null
+  },
+  {
+    "code": "DS318",
+    "name": "Đạo đức trong trí tuệ nhân tạo và khoa học dữ liệu",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học dữ liệu"
+    ],
+    "description": null
+  },
+  {
+    "code": "DS319",
+    "name": "Mô hình ngôn ngữ lớn",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học dữ liệu"
+    ],
+    "description": null
+  },
+  {
+    "code": "DS320",
+    "name": "Học đa thể thức",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học dữ liệu"
+    ],
+    "description": null
+  },
+  {
+    "code": "DS321",
+    "name": "Khoa học dữ liệu cho an toàn thông tin",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học dữ liệu"
+    ],
+    "description": null
+  },
+  {
+    "code": "DS322",
+    "name": "Thiết kế hệ thống học máy",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Công nghệ thông tin",
+      "Khoa học dữ liệu"
+    ],
+    "description": null
+  },
+  {
+    "code": "DS325",
+    "name": "Thiết kế ứng dụng với dữ liệu chuyên sâu",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học dữ liệu"
+    ],
+    "description": null
+  },
+  {
+    "code": "DS327",
+    "name": "Các mô hình nền tảng",
+    "dept": "Khoa Khoa học Máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Khoa học dữ liệu"
+    ],
+    "description": null
+  },
+  {
+    "code": "IE201",
+    "name": "Xử lý dữ liệu thống kê",
+    "dept": "Khoa Khoa học & Kỹ thuật Thông tin",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Công nghệ thông tin"
+    ],
+    "description": "Môn học nhằm trình bày những phương pháp sơ cấp cơ bản để xử lý, mô tả, phân tích, phán đoán, các dữ liệu thống kê, cùng với cơ sở lí luận xác suất của các phương pháp đó. Môn học gồm 4 chương: Mô tả đầy đủ các phân phối; Mô tả đặc trưng các phân phối; Phân tích tương quan và hồi qui; Phương pháp kiểm định."
+  },
+  {
+    "code": "IE212",
+    "name": "Công nghệ dữ liệu lớn",
+    "dept": "Khoa Khoa học & Kỹ thuật Thông tin",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Công nghệ thông tin"
+    ],
+    "description": "Môn học giới thiệu tổng quan về khái niệm, đặc trưng cũng như những thách thức của Big data (Khả năng phân tích, dự đoán nhằm trích xuất một giá trị lớn hơn từ dữ liệu). Giới thiệu một số phương pháp và công cụ phổ biến để khai thác và quản lý Big data (Hadoop, MapReduce và Spark)."
+  },
+  {
+    "code": "IE233",
+    "name": "Phân tích và mô hình mạng xã hội",
+    "dept": "Khoa Khoa học & Kỹ thuật Thông tin",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Công nghệ thông tin",
+      "Khoa học dữ liệu"
+    ],
+    "description": null
+  },
+  {
+    "code": "IE313",
+    "name": "Phân tích và trực quan dữ liệu",
+    "dept": "Khoa Khoa học & Kỹ thuật Thông tin",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Công nghệ thông tin"
+    ],
+    "description": null
+  },
+  {
+    "code": "IE403",
+    "name": "Khai thác dữ liệu truyền thông xã hội",
+    "dept": "Khoa Khoa học & Kỹ thuật Thông tin",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Công nghệ thông tin",
+      "Khoa học dữ liệu"
+    ],
+    "description": "Môn học này sẽ trình bày các khái niệm cơ bản, các vấn đề đang nổi lên, và các thuật toán để phân tích hiệu quả mạng và khai thác dữ liệu. Chương trình cung cấp các kiến thức về Social Media Mining và có các bài tập đi kèm mỗi chương với độ khó khác nhau để nâng cao sự hiểu biết và giúp áp dụng được các khái niệm, nguyên tắc, phương pháp trong các bài toán khai thác dữ liệu truyền thông xã hội."
+  },
+  {
+    "code": "IS211",
+    "name": "Cơ sở dữ liệu phân tán",
+    "dept": "Khoa Hệ thống Thông tin",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Môn học cung cấp các kiến thức về nguyên lý thiết kế cơ sở dữ liệu phân tán, quản lý giao tác, điều khiển tương tranh và phục hồi dữ liệu... Trên cơ sở này, người học có thể nắm vững phương pháp thiết kế cơ sở dữ liệu phân tán, giải quyết được vấn đề về quản lý giao dịch, đặc trưng và các tính chất giao dịch. Cũng như, hiểu được các thuật toán điều khiển tương tranh, phục hồi dữ liệu nhằm ứng dụng vào thực tế và nghiên cứu. Đồng thời vận dụng được kỹ thuật xử lý phân tán và cách triển khai CSDL phân tán bằng Oracle/MS SQL Server."
+  },
+  {
+    "code": "IS403",
+    "name": "Phân tích dữ liệu kinh doanh",
+    "dept": "Khoa Hệ thống Thông tin",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Môn học nhằm cung cấp các kỹ thuật phân tích dữ liệu cần thiết cho việc thực hiện phân tích dữ liệu trong nghiên cứu, các dữ liệu trong kinh doanh. Sinh viên được trang bị kiến thức kiến thức nền tảng của các công thức toán học cần thiết, từ các tình huống gần gũi trong thực tế, dưới dạng các ứng dụng trong kinh doanh,thực hành trên các phần mềm EVIEWS, SPSS…"
+  },
+  {
+    "code": "IT002",
+    "name": "Lập trình hướng đối tượng",
+    "dept": "Công nghệ phần mềm",
+    "knowledgeBlock": "Cơ sở ngành",
+    "courseType": "Bắt buộc",
+    "majors": [
+      "An toàn thông tin",
+      "Khoa học máy tính",
+      "Công nghệ thông tin",
+      "Trí tuệ nhân tạo",
+      "Khoa học dữ liệu"
+    ],
+    "description": "Môn học trang bị cho sinh viên kiến thức và kỹ năng về lập trình hướng đối tượng, các nguyên lý cơ bản của thiết kế hướng đối tượng, các vấn đề căn bản và một số vấn đề nâng cao trong việc cài đặt các lớp và phương thức. Các quan niệm nằm sau cây thừa kế, đa hình, các tính chất của đối tượng, thừa kế và phân lớp. Cách thức trao đổi và truyền thông giữa các đối tượng."
+  },
+  {
+    "code": "IT003",
+    "name": "Cấu trúc dữ liệu và giải thuật",
+    "dept": "Khoa học máy tính",
+    "knowledgeBlock": "Cơ sở ngành",
+    "courseType": "Bắt buộc",
+    "majors": [
+      "An toàn thông tin",
+      "Khoa học máy tính",
+      "Công nghệ thông tin",
+      "Trí tuệ nhân tạo",
+      "Khoa học dữ liệu"
+    ],
+    "description": "Môn học giúp sinh viên hiểu tầm quan trọng của giải thuật và cách tổ chức dữ liệu, là hai thành tố quan trọng nhất cho một chương trình. Nắm bắt, áp dụng được các giải thuật, cấu trúc dữ liệu thường được áp dụng trong việc giải quyết bài toán trong tin học. Giúp củng cố và phát triển kỹ năng lập trình vừa được học trong môn học trước."
+  },
+  {
+    "code": "IT004",
+    "name": "Cơ sở dữ liệu",
+    "dept": "Hệ thống thông tin",
+    "knowledgeBlock": "Cơ sở ngành",
+    "courseType": "Bắt buộc",
+    "majors": [
+      "An toàn thông tin",
+      "Khoa học máy tính",
+      "Công nghệ thông tin",
+      "Trí tuệ nhân tạo",
+      "Khoa học dữ liệu"
+    ],
+    "description": "Môn học trình bày về sự cần thiết của cơ sở dữ liệu trong doanh nghiệp và trong các loại hình tổ chức khác. Cung cấp sự hiểu biết về nguyên lý của các hệ thống cơ sở dữ liệu, tập trung trên CSDL quan hệ (mô hình dữ liệu quan hệ, các ngôn ngữ truy vấn). Sinh viên có khả năng sử dụng các kỹ thuật, công cụ để có thể thiết kế, thao tác với một CSDL quan hệ thông qua hệ quản trị CSDL cụ thể (MS SQL Server), phục vụ cho nhiều môn học nâng cao về CSDL trong những học kỳ kế tiếp."
+  },
+  {
+    "code": "IT005",
+    "name": "Nhập môn mạng máy tính",
+    "dept": "Mạng máy tính",
+    "knowledgeBlock": "Cơ sở ngành",
+    "courseType": "Bắt buộc",
+    "majors": [
+      "An toàn thông tin",
+      "Khoa học máy tính",
+      "Công nghệ thông tin",
+      "Trí tuệ nhân tạo",
+      "Khoa học dữ liệu"
+    ],
+    "description": "Cung cấp cho sinh viên những khái niệm cơ bản về mạng máy tính và truyền dữ liệu trên mạng; các dịch vụ mạng cơ bản, kỹ thuật mạng không dây."
+  },
+  {
+    "code": "IT006",
+    "name": "Kiến trúc máy tính",
+    "dept": "Kỹ thuật máy tính",
+    "knowledgeBlock": "Cơ sở ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "An toàn thông tin"
+    ],
+    "description": "Môn học này trình bày kiến thức cơ bản về kiến trúc máy tính bao gồm: lịch sử hình thành máy tính và các công nghệ liên quan đến phát triển máy tính; các khái niệm chính trong kiến trúc máy tính như thành phần cấu tạo, quy tắc hoạt động, kiến trúc tập lệnh và hiệu suất của một máy tính. Môn học cũng cung cấp kiến thức liên quan đến lập trình hợp ngữ và các vấn đề liên quan tới CPU như thiết kế datapath cơ bản và cơ chế pipeline."
+  },
+  {
+    "code": "IT007",
+    "name": "Hệ điều hành",
+    "dept": "Kỹ thuật máy tính",
+    "knowledgeBlock": "Cơ sở ngành",
+    "courseType": "Bắt buộc",
+    "majors": [
+      "An toàn thông tin",
+      "Khoa học máy tính",
+      "Công nghệ thông tin",
+      "Trí tuệ nhân tạo",
+      "Khoa học dữ liệu"
+    ],
+    "description": "Giới thiệu các khái niệm, các nguyên lý hoạt động cơ bản trong hệ điều hành đi theo trình tự từ đơn giản đến phức tạp. Môn học gồm có 8 chương ứng với các khối kiến thức sau: tổng quan về hệ điều hành, cấu trúc hệ điều hành, quản lý tiến trình, định thời CPU, đồng bộ hóa tiến trình, tắc nghẽn (deadlocks), quản lý bộ nhớ và bộ nhớ ảo. Kết thúc phần lý thuyết của từng khối kiến thức sẽ là các bài thực hành trong phòng lab để có cái nhìn thực tế hơn về các khái niệm, các giải thuật đã được giới thiệu."
+  },
+  {
+    "code": "MA003",
+    "name": "Đại số tuyến tính",
+    "dept": "Bộ môn Toán Lý",
+    "knowledgeBlock": "Đại cương",
+    "courseType": "Bắt buộc",
+    "majors": [
+      "An toàn thông tin",
+      "Khoa học máy tính",
+      "Công nghệ thông tin",
+      "Trí tuệ nhân tạo",
+      "Khoa học dữ liệu"
+    ],
+    "description": "Đại số tuyến tính là môn học ở giai đoạn kiến thức đại cương, là môn học bắt buộc đối với tất cả sinh viên. Môn học này giúp cho sinh viên nắm được khái niệm và làm được các phép toán về: ma trận, hạng, định thức, hệ phương trình tuyến tính; cách giải hệ phương trình tuyến tính bằng phương pháp Cramer, phương pháp Gauss, phương pháp Gauss-Jordan; về không gian vector, sự phụ thuộc, độc lập tuyến tính, tập sinh, cơ sở và số chiều của không gian vector; ma trận chéo hóa và ý nghĩa của việc chéo hóa ma trận; về ánh xạ tuyến tính, toán tử tuyến tính, dạng toàn phương và phép đưa dạng toàn phương về dạng chính tắc; để từ đó SV có thể tiếp tục học tập những môn chuyên ngành, hay phục vụ cho quá trình làm khóa luận tốt nghiệp."
+  },
+  {
+    "code": "MA004",
+    "name": "Cấu trúc rời rạc",
+    "dept": "Bộ môn Toán Lý",
+    "knowledgeBlock": "Đại cương",
+    "courseType": "Bắt buộc",
+    "majors": [
+      "An toàn thông tin",
+      "Khoa học máy tính",
+      "Công nghệ thông tin",
+      "Trí tuệ nhân tạo",
+      "Khoa học dữ liệu"
+    ],
+    "description": "Cấu trúc rời rạc là môn học ở giai đoạn kiến thức đại cương, là môn học bắt buộc đối với tất cả sinh viên. Đây là một trong những môn thi tuyển sinh đầu vào ở bậc Sau đại học ngành công nghệ thông tin. Môn học này giúp cho sinh viên có kiến thức, có kỹ năng giải quyết được những bài toán liên quan đến Toán rời rạc (cơ sở logic, các phương pháp đếm, quan hệ, đại số Bool và hàm Bool), và Lý thuyết đồ thị (các khái niệm cơ bản về lý thuyết đồ thị, đường đi, chu trình và cây)."
+  },
+  {
+    "code": "MA005",
+    "name": "Xác suất thống kê",
+    "dept": "Bộ môn Toán Lý",
+    "knowledgeBlock": "Đại cương",
+    "courseType": "Bắt buộc",
+    "majors": [
+      "An toàn thông tin",
+      "Khoa học máy tính",
+      "Công nghệ thông tin",
+      "Trí tuệ nhân tạo",
+      "Khoa học dữ liệu"
+    ],
+    "description": "Xác suất thống kê là môn học bắt buộc (hoặc tự chọn) của sinh viên một số ngành thuộc lĩnh vực công nghệ thông tin. Đây là một trong những môn thi tuyển sinh đầu vào ở bậc Sau đại học ngành Khoa học máy tính. Môn học này trình bày các khái niệm và phương pháp về: Lý thuyết xác suất (Không gian xác suất; Biến ngẫu nhiên; Hàm đăc trưng; Dãy các biến ngẫu nhiên; Các quy luật phân phối xác suất; Các định lý giới hạn phân phối xác suất) và Thống kê (Mẫu ngẫu nhiên; Ước lượng điểm và ước lượng khoảng; Kiểm định các giả thiết thống kê; Phân tích tương quan và hồi quy; Một số vấn đề về quá trình ngẫu nhiên). Ngoài ra, môn học này còn giới thiệu về cách thức nhận diện, phân tích và xử lý một vấn đề thực tế; xử lý các số liệu thống kê; để từ đó giúp cho người dùng đưa ra các suy luận phù hợp (nhằm hỗ trợ cho quá trình ra quyết định)."
+  },
+  {
+    "code": "MSIS4013",
+    "name": "Thiết kế, quản lý và quản trị hệ cơ sở dữ liệu",
+    "dept": "Trường ĐH Công nghệ Thông tin",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Bắt buộc",
+    "majors": [
+      "Hệ thống thông tin"
+    ],
+    "description": "Các khía cạnh lý thuyết và nghiệp vụ của các mô hình dữ liệu và CSDL. An toàn dữ liệu, duy trì tính toàn vẹn CSDL và quản trị CSDL trong môi trường phân tán, mạng và dùng chung. Các khái niệm liên quan đến CSDL bao gồm CSDL hướng đối tượng và phát triển CSDL Web. Phân tích, thiết kế và hiện thực hệ CSDL dùng các công cụ CSDL và các ngôn ngữ cấp cao để đọc và xử lý dữ liệu."
+  },
+  {
+    "code": "MSIS406",
+    "name": "Dữ liệu lớn trên nền điện toán đám mây",
+    "dept": "Trường ĐH Công nghệ Thông tin",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Bắt buộc",
+    "majors": [
+      "Hệ thống thông tin"
+    ],
+    "description": null
+  },
+  {
+    "code": "MSIS4133",
+    "name": "Công nghệ thông tin trong thương mại điện tử",
+    "dept": "Trường ĐH Công nghệ Thông tin",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Hệ thống thông tin"
+    ],
+    "description": "Sử dụng các kỹ thuật, hệ thống và các ứng dụng Web trên Internet cho phép các tổ chức vượt qua rào cản thời gian, khoảng cách địa lý trong thương mại. Những ứng dụng bao gồm mã mở và ngôn ngữ đánh dấu (scripting and markup languages), các công cụ lập trình Web, và các kỹ thuật kết nối trong quá trình thiết kế và phát triển các hệ thống ứng dụng thương mại điện tử."
+  },
+  {
+    "code": "NT132",
+    "name": "Quản trị mạng và hệ thống",
+    "dept": "Mạng máy tính",
+    "knowledgeBlock": "Cơ sở ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "An toàn thông tin"
+    ],
+    "description": "Trang bị cho sinh viên những kiến thức và kỹ năng chuyên về thiết kế, cài đặt và quản trị hệ thống mạng trên nền hệ điều hành Windows, Linux, cũng như cấu hình và quản trị hạ tầng mạng, thiết bị mạng. Cụ thể hơn, môn học hướng dẫn kỹ thuật: i) thiết kế, cài đặt và cấu hình mạng; ii) quản trị tài khoản, người dùng, nhóm người dùng, máy tính, chính sách...; iii) quản trị cơ sở hạ tầng mạng: dịch vụ, cấu hình địa chỉ IP động, tên miền, cấp chứng nhận số và mạng riêng ảo,…; iv) quản trị dịch vụ WWW, truyền tập tin, thư điện tử, chia sẻ tập tin và máy in; v) các cơ chế và công cụ bảo mật hệ thống và hạ tầng mạng; vi) công cụ quản trị mạng, hệ thống và SNMP."
+  },
+  {
+    "code": "NT137",
+    "name": "Kỹ thuật phân tích mã độc",
+    "dept": "Mạng máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "An toàn thông tin"
+    ],
+    "description": "Số lượng mã độc ngày càng lớn, việc nắm vững cơ chế phân tích tìm hiểu về mã độc là thực sự cần thiết. Môn học này trang bị cho sinh viên các kiến thức, kĩ thuật cập nhật nhất về phân tích mã độc. Hai kĩ thuật phần tích chính là phân tích tĩnh và phân tích động được trình bày"
+  },
+  {
+    "code": "NT140",
+    "name": "An toàn mạng",
+    "dept": "Mạng máy tính",
+    "knowledgeBlock": "Cơ sở ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "An toàn thông tin"
+    ],
+    "description": null
+  },
+  {
+    "code": "NT204",
+    "name": "Hệ thống tìm kiếm, phát hiện và ngăn ngừa xâm nhập",
+    "dept": "Mạng máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "An toàn thông tin"
+    ],
+    "description": "Tổng quan về các Hệ thống tìm kiếm, phát hiện và ngăn ngừa xâm nhập. Các phương thức ngăn chặn tấn công, đóng lỗ hổng. Các hệ thống cảnh báo tấn công và thu thập thông tin về các cuộc tấn công mạng. Cách thức thu thập chứng cứ pháp lý và hoành thiện báo cáo đầy đủ. Các tính năng không an toàn như tin nhắn được mã hóa và đường hầm VPN trong các IDS và khả năng hạn chế hoạt động hacker"
+  },
+  {
+    "code": "NT207",
+    "name": "Quản lý rủi ro và an toàn thông tin trong doanh nghiệp",
+    "dept": "Mạng máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "An toàn thông tin"
+    ],
+    "description": "Các loại rủi ro của công ty và các phương tiện thiết thực bảo vệ chống rủi ro. Vị trí an ninh thông tin trong các cơ quan của chính phủ, các tổ chức thương mại và công nghiệp. Xây dựng chương trình quản lý rủi ro hiệu quả, đánh giá hiệu năng chống rủi ro của một chương trình bảo mật thông tin."
+  },
+  {
+    "code": "NT209",
+    "name": "Lập trình hệ thống",
+    "dept": "Mạng máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "An toàn thông tin"
+    ],
+    "description": "Cung cấp cho sinh viên những khái niệm cơ bản về lập trình hệ thống máy tính ở dạng ngôn ngữ Asssembly, cách chuyển đổi ngôn ngữ cấp cao sang mã máy và ngược lại. Môn học cung cấp kiến thức và kỹ năng tối ưu hóa chương trình, những khái niệm về stack, pointer, cache và kiến trúc máy tính để từ đó xây dựng được chương trình an toàn hơn, hiệu quả hơn và có tầm nhìn hệ thống hơn. Đồng thời, kiến thức của môn này còn phục vụ cho các kỹ thuật dịch ngược, debug và kiểm lỗi phần mềm."
+  },
+  {
+    "code": "NT211",
+    "name": "An ninh nhân sự, định danh và chứng thực",
+    "dept": "Mạng máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "An toàn thông tin"
+    ],
+    "description": "Môn học đề cập tới những khái niệm căn bản về định danh, xác thực và ứng dụng của chúng trong quản lý truy cập. Các công nghệ hiện đại trong định danh và xác thực được đề cập trong lý thuyết cũng như qua các bài thực hành dưới dạng các trường hợp sử dụng thực (use case). Môn học trang bị cho sinh viên ngành an ninh thông tin: - Khái niệm nền tảng về an ninh liên quan tới con người, - Kiến thức về định danh cùng các công nghệ định danh hiện đại - Kiến thức về xác thực và những công nghệ liên quan đến xác thực - Ứng dụng định danh và xác thực trong hệ thống CNTT Đối với hệ Cử nhân tài năng: - Trình bày chuyên sâu hơn các nội dung Sinh trắc và các phương pháp chính; Quản lý tài khoản với Token; Quản lý tài khoản liên hợp;Tấn công thẻ thông minh. - Bổ sung các bài tập nâng cao ở các nội dung trình bày chuyên sâu trên và các nội dung Bẻ mật khẩu phức tạp; Thiết kế, xây dựng và triển khai hệ thống cấp chứng chỉ số ở quy mô lớn. - Sinh viên thực hiện seminar chuyên đề theo định hướng của chương trình tài năng, trong đó sinh viên được chọn đề tài, tự tìm tài liệu và thực hiện báo cáo theo yêu cầu của giảng viên."
+  },
+  {
+    "code": "NT213",
+    "name": "Bảo mật web và ứng dụng",
+    "dept": "Mạng máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "An toàn thông tin",
+      "Công nghệ thông tin"
+    ],
+    "description": "Môn học này cung cấp kiến thức tổng quan về hack ứng dụng Web. Bên cạnh đó, sinh viên sẽ nắm bắt được các kỹ thuật bảo mật như: thu thập thông tin, xác nhận đầu vào tại server side, bảo mật cho client-side framework. Ngoài ra, môn học cũng cung cấp kiến thức về Malware trên nền web"
+  },
+  {
+    "code": "NT219",
+    "name": "Mật mã học",
+    "dept": "Mạng máy tính",
+    "knowledgeBlock": "Cơ sở ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "An toàn thông tin"
+    ],
+    "description": "• Lược sử mã hóa. • Các khái niệm cơ bản trong lý thuyết thông tin. • Khóa bí mật; mã hóa (DES, thám mã sai phân) và mã chứng thực thông điệp. • Khóa công khai; mã hóa và chữ ký (RSA, Elgamal, Rabin). • Hàm băm một-chiều và tính kháng đụng độ. • Định nghĩa và chứng minh hình thức (dựa trên trò chơi) các tính chất an ninh. • Lược đồ định danh và tri thức trị không. • Hạ tầng khóa công khai"
+  },
+  {
+    "code": "NT230",
+    "name": "Cơ chế hoạt động của mã độc",
+    "dept": "Mạng máy tính",
+    "knowledgeBlock": "Cơ sở ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "An toàn thông tin"
+    ],
+    "description": "Mã độc là chủ đề quan trọng trong an toàn thông tin. Việc hiểu được cơ chế hoạt động của mã độc sẽ giúp ích trong việc xây dựng được các hệ thống phát hiện, ngăn chặn chúng. Do đó, môn học này có mục tiêu trang bị cho sinh viên kiến thức cả lý thuyết và thực hành về hoạt động của các mã độc thông dụng. Cụ thể môn học trình bày cơ chế vận hành, các kĩ thuật được sử dụng của các mã độc thông dụng như virus, sâu, botnet, rootkit, ..."
+  },
+  {
+    "code": "NT521",
+    "name": "Lập trình an toàn và khai thác lỗ hổng phần mềm",
+    "dept": "Mạng máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "An toàn thông tin"
+    ],
+    "description": null
+  },
+  {
+    "code": "NT522",
+    "name": "Phương pháp học máy trong an toàn thông tin",
+    "dept": "Mạng máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "An toàn thông tin"
+    ],
+    "description": null
+  },
+  {
+    "code": "NT547",
+    "name": "Blockchain: nền tảng, ứng dụng và bảo mật",
+    "dept": "Mạng máy tính",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "An toàn thông tin"
+    ],
+    "description": null
+  },
+  {
+    "code": "SE113",
+    "name": "Kiểm chứng phần mềm",
+    "dept": "Khoa Kỹ thuật Phần mềm",
+    "knowledgeBlock": "Chuyên ngành",
+    "courseType": "Tự chọn",
+    "majors": [
+      "Công nghệ thông tin",
+      "Trí tuệ nhân tạo"
+    ],
+    "description": "Môn học này trình bày về các kiến thức cơ bản về kiểm chức phần mềm và các kỹ thuật liên quan; và là học phần bắt buộc cho sinh viên công nghệ thông tin trong một học kỳ. Học phần được phân làm 4 phần: phần 1 là các khái niệm liên quan tới kiểm chứng phần mềm; phần 2 là các kĩ thuật kiểm chứng phần mềm; phần 3 là các chiến lược kiểm chứng phần mềm; phần 4 là các vấn đề nâng cao."
+  }
+]

@@ -406,14 +406,49 @@
   border-top: 1px solid var(--color-border);
 }
 
-/* Hệ badge phân tầng cấp độ trung tính (dùng chung cho Drawer & Danh sách) */
+/* Hệ badge phân tầng cấp độ theo thang màu xanh dương chủ đạo giảm dần:
+ * Light Mode: chữ đen (#0b1f33) tương phản cao trên nền xanh dương giảm dần.
+ * Dark Mode: chữ trắng (#ffffff) tương phản cao trên nền xanh dương sâu giảm dần.
+ */
+#page-topic-detail {
+  --level-leaf-bg: #7ec8f8;
+  --level-leaf-border: #4aaae8;
+  --level-intermediate-bg: #b7e1fc;
+  --level-intermediate-border: #84c7f4;
+  --level-pillar-bg: #e3f3fe;
+  --level-pillar-border: #b8dcf8;
+  --level-ink: #0b1f33;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) #page-topic-detail {
+    --level-leaf-bg: #0b63a3;
+    --level-leaf-border: #2c86c9;
+    --level-intermediate-bg: #124875;
+    --level-intermediate-border: #29689c;
+    --level-pillar-bg: #163352;
+    --level-pillar-border: #2a4e76;
+    --level-ink: #ffffff;
+  }
+}
+
+html[data-theme="dark"] #page-topic-detail {
+  --level-leaf-bg: #0b63a3;
+  --level-leaf-border: #2c86c9;
+  --level-intermediate-bg: #124875;
+  --level-intermediate-border: #29689c;
+  --level-pillar-bg: #163352;
+  --level-pillar-border: #2a4e76;
+  --level-ink: #ffffff;
+}
+
 #page-topic-detail .badge--level-root,
 #page-topic-detail .badge--level-pillar,
 #page-topic-detail .badge--level-intermediate,
 #page-topic-detail .badge--level-leaf {
-  border-radius: 5px;
-  font-weight: 500;
-  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-weight: 600;
+  border: 1px solid transparent;
 }
 
 #page-topic-detail .badge--level-root {
@@ -422,19 +457,50 @@
   color: var(--color-on-primary);
 }
 
-#page-topic-detail .badge--level-pillar {
-  background: var(--color-accent-soft);
-  color: var(--color-text);
-}
-
-#page-topic-detail .badge--level-intermediate {
-  background: var(--color-surface);
-  color: var(--color-text);
-}
-
+/* Mức 1 (thiết yếu nhất): Nền tảng tiên quyết */
 #page-topic-detail .badge--level-leaf {
+  background: var(--level-leaf-bg);
+  border-color: var(--level-leaf-border);
+  color: var(--level-ink);
+}
+
+/* Mức 2: Kiến thức cơ sở */
+#page-topic-detail .badge--level-intermediate {
+  background: var(--level-intermediate-bg);
+  border-color: var(--level-intermediate-border);
+  color: var(--level-ink);
+}
+
+/* Mức 3: Kiến thức cốt lõi */
+#page-topic-detail .badge--level-pillar {
+  background: var(--level-pillar-bg);
+  border-color: var(--level-pillar-border);
+  color: var(--level-ink);
+}
+
+/* Badge môn học gợi ý: khi hover chỉ đổi màu chữ và hiện rõ viền, không nhấc thẻ, không mũi tên */
+#page-topic-detail .badge--subject-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 11px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
   background: var(--color-surface-muted);
-  color: var(--color-muted);
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+#page-topic-detail .badge--subject-link:hover,
+#page-topic-detail .badge--subject-link:focus-visible {
+  border-color: var(--color-link);
+  color: var(--color-link);
+  text-decoration: none;
 }
 
 /* Drawer chi tiết node kiến thức */
