@@ -439,13 +439,14 @@ function changePage(event) {
  */
 function createLecturerCard(lecturer) {
   const card = element("article", "lecturer-card");
+  // Card Job 4 theo hướng InsecLab: avatar tròn + nhãn vai trò + tên ở phần đầu,
+  // nhóm chủ đề và chân card gồm số chủ đề cùng link hồ sơ.
   const header = element("div", "lecturer-card__header");
   const meta = element("div", "lecturer-card__meta");
 
-  // Tên và email giảng viên giữ nguyên để phục vụ tra cứu nhanh trên thẻ.
-  const heading = element("h2", "lecturer-card__name", lecturer.name);
-  const email = element("span", "lecturer-card__email", lecturer.email);
-  meta.append(heading, email);
+  const role = element("p", "lecturer-card__role", "Giảng viên");
+  const name = element("h2", "lecturer-card__name", lecturer.name);
+  meta.append(role, name);
 
   header.append(avatar(lecturer, "lecturer-card__avatar"), meta);
 
@@ -453,7 +454,7 @@ function createLecturerCard(lecturer) {
   const ids = new Set(related.map(getGroupId));
   const tags = createGroupTags(groups, ids, "lecturer-card__tags");
 
-  const link = element("a", "lecturer-card__profile-link", "Xem hồ sơ →");
+  const link = element("a", "lecturer-card__profile-link", "Xem hồ sơ");
   link.href = lecturerUrl(lecturer.email);
   link.setAttribute("aria-label", "Xem hồ sơ chi tiết của " + lecturer.name);
 

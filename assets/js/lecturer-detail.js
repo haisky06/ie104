@@ -146,43 +146,135 @@ function renderProfile(lecturer, related, groups) {
   document.title = lecturer.name + " | UIT Discovery";
   const title = document.getElementById("profile-title");
   title.textContent = lecturer.name;
-
-  const breadcrumbCurrent = document.getElementById("profile-breadcrumb-current");
-  if (breadcrumbCurrent) {
-    breadcrumbCurrent.textContent = lecturer.name;
-  }
+  document.getElementById("profile-breadcrumb-current")?.replaceChildren(document.createTextNode(lecturer.name));
 
   const card = element("article", "profile-card");
   card.append(createProfileHeader(lecturer, title, related, groups));
-  // Quick-facts (M1/UI-05): 3 số liệu suy từ JSON thật (chủ đề / kiến thức / môn) làm điểm
-  // neo thông tin cho cả hồ sơ đầy đủ lẫn hồ sơ tối giản (không thêm dữ liệu mới).
+
+  const tabs = element("div", "profile-tabs");
+  tabs.setAttribute("role", "tablist");
+  tabs.setAttribute("aria-label", "Nội dung hồ sơ giảng viên");
+
+  const overview = element("div", "profile-tab-panel__content");
+  overview.append(hasProfileDetails(lecturer) ? createBiography(lecturer) : createMinimalProfileNote());
   const quickFacts = createQuickFacts(related);
-  if (quickFacts) card.append(quickFacts);
+  if (quickFacts) overview.append(quickFacts);
+  const panels = [createProfileTab(tabs, "Tổng quan", "profile-overview", overview)];
 
-  const research = extractLecturerScholarInfo(lecturer);
-  const links = createResearchLinks(lecturer, research);
-  const metrics = renderMetrics(research);
-  const labs = createLabs(research.labs);
+  const research = createResearchPanel(lecturer);
+  if (research) panels.push(createProfileTab(tabs, "Nghiên cứu", "profile-research", research));
+
   topicCurrentPage = 1;
-  const topicsSection = createRelatedTopics(related);
-
-  if (hasProfileDetails(lecturer)) {
-    // Hồ sơ có dữ liệu giới thiệu thực: giữ luồng Giới thiệu -> Hồ sơ NC -> Chỉ số -> Chủ đề.
-    card.append(createBiography(lecturer));
-    if (links) card.append(links);
-    if (metrics) card.append(metrics);
-    if (labs) card.append(labs);
-    card.append(topicsSection);
-  } else {
-    // Hồ sơ chưa có dữ liệu giới thiệu chi tiết: ưu tiên Chủ đề nghiên cứu ngay sau header, đặt ghi chú ở cuối.
-    card.append(topicsSection);
-    if (links) card.append(links);
-    if (metrics) card.append(metrics);
-    if (labs) card.append(labs);
-    if (!links && !metrics && !labs) card.append(createMinimalProfileNote());
+  if (related.length) {
+    panels.push(createProfileTab(tabs, "Chủ đề", "profile-topics", createRelatedTopics(related)));
   }
 
+  tabs.addEventListener("click", handleProfileTabClick);
+  tabs.addEventListener("keydown", handleProfileTabKey);
+  card.append(tabs, ...panels);
   document.getElementById("profile-content").replaceChildren(card);
+}
+
+
+/**
+ * Dựng nội dung nghiên cứu từ dữ liệu đã chuẩn hóa, gồm liên kết, chỉ số và phòng lab.
+ * @param {object} lecturer - Dữ liệu giảng viên.
+ * @returns {HTMLElement|null} Nội dung tab hoặc null nếu chưa có dữ liệu.
+ */
+function createResearchPanel(lecturer) {
+  const research = extractLecturerScholarInfo(lecturer);
+  const content = element("div", "profile-tab-panel__content");
+  for (const block of [createResearchLinks(lecturer, research), renderMetrics(research), createLabs(research.labs)]) {
+    if (block) content.append(block);
+  }
+  return content.children.length ? content : null;
+}
+
+/**
+ * Tạo nút tab và panel tương ứng với quan hệ ARIA hai chiều.
+ * @param {HTMLElement} tabs - Thanh tab.
+ * @param {string} label - Nhãn tab.
+ * @param {string} id - ID của panel.
+ * @param {HTMLElement} content - Nội dung panel.
+ * @returns {HTMLElement} Panel vừa dựng.
+ */
+function createProfileTab(tabs, label, id, content) {
+  // Chỉ tab đầu tiên nằm trong thứ tự Tab khi vừa tải trang.
+  const active = !tabs.children.length;
+  const button = element("button", "profile-tabs__button", label);
+  button.type = "button";
+  button.id = id + "-tab";
+  button.setAttribute("role", "tab");
+  button.setAttribute("aria-controls", id);
+  button.setAttribute("aria-selected", String(active));
+  button.tabIndex = active ? 0 : -1;
+  tabs.append(button);
+
+  const panel = element("section", "profile-tab-panel");
+  panel.id = id;
+  panel.setAttribute("role", "tabpanel");
+  panel.setAttribute("aria-labelledby", button.id);
+  panel.tabIndex = 0;
+  panel.hidden = !active;
+  panel.append(content);
+  return panel;
+}
+
+/**
+ * Đồng bộ tab đang chọn với panel và thứ tự Tab.
+ * @param {HTMLButtonElement} selected - Tab được kích hoạt.
+ * @returns {void}
+ */
+function selectProfileTab(selected) {
+  for (const button of selected.parentElement.children) {
+    const active = button === selected;
+    button.setAttribute("aria-selected", String(active));
+    button.tabIndex = active ? 0 : -1;
+    document.getElementById(button.getAttribute("aria-controls")).hidden = !active;
+  }
+}
+
+/**
+ * Chọn tab vừa được bấm.
+ * @param {MouseEvent} event - Sự kiện click trên thanh tab.
+ * @returns {void}
+ */
+function handleProfileTabClick(event) {
+  const button = event.target.closest('[role="tab"]');
+  if (button) selectProfileTab(button);
+}
+
+/**
+ * Di chuyển và kích hoạt tab bằng phím mũi tên, Home hoặc End.
+ * @param {KeyboardEvent} event - Sự kiện bàn phím trên thanh tab.
+ * @returns {void}
+ */
+function handleProfileTabKey(event) {
+  const buttons = [...event.currentTarget.children];
+  const current = buttons.indexOf(event.target);
+  if (current < 0) return;
+  let next;
+  // Mũi tên chuyển vòng qua tab đầu và cuối.
+  switch (event.key) {
+    case "ArrowLeft": next = (current + buttons.length - 1) % buttons.length; break;
+    case "ArrowRight": next = (current + 1) % buttons.length; break;
+    case "Home": next = 0; break;
+    case "End": next = buttons.length - 1; break;
+    default: return;
+  }
+  event.preventDefault();
+  selectProfileTab(buttons[next]);
+  buttons[next].focus();
+}
+
+/**
+ * Xác định ảnh hồ sơ cục bộ theo email.
+ * @param {object} lecturer - Dữ liệu giảng viên.
+ * @returns {string|null} Đường dẫn ảnh hoặc null để hiển thị chữ cái.
+ */
+function lecturerPhoto(lecturer) {
+  if (normalizeEmail(lecturer.email) === "camnt@uit.edu.vn") return "assets/images/lecturers/camnt.webp";
+  return null;
 }
 
 /**
@@ -223,7 +315,9 @@ function createProfileHeader(lecturer, title, related, groups) {
     info.append(tags);
   }
 
-  header.append(avatar(lecturer, "profile-header__avatar"), info);
+  const photoPath = lecturerPhoto(lecturer);
+  const avatarData = photoPath ? { ...lecturer, photo: { path: photoPath, alt: lecturer.name } } : lecturer;
+  header.append(avatar(avatarData, "profile-header__avatar"), info);
   return header;
 }
 
@@ -325,7 +419,7 @@ function createMinimalProfileNote() {
   return element(
     "p",
     "profile-minimal-note",
-    "Chưa có thêm tiểu sử hoặc chỉ số học thuật trong dữ liệu hiện tại.",
+    "Chưa có thêm tiểu sử trong dữ liệu hiện tại.",
   );
 }
 
