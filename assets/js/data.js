@@ -98,6 +98,15 @@ export async function loadResearch() {
     return !item.group?.id || !item.group?.name || !Array.isArray(item.topics);
   }
 }
+/**
+ * Lấy tập mã hợp lệ để chỉ tạo liên kết đến các học phần có trong danh mục.
+ * @returns {Promise<Set<string>>} Các mã học phần viết hoa.
+ */
+export async function loadCourseCodes() {
+  const courses = await loadJson("courses.json");
+  return new Set(courses.map((course) => String(course.code || "").trim().toUpperCase()).filter(Boolean));
+}
+
 /** Đọc danh bạ. @returns {Promise<object[]>} Giảng viên. */
 export async function loadLecturers() {
   const data = await loadJson("lecturers.json");
@@ -589,4 +598,24 @@ export function createGroupTags(groups, ids, containerClass) {
     container.append(tag);
   }
   return container;
+}
+
+/**
+ * Tạo badge môn học gợi ý có thể nhấn để mở trực tiếp học phần tương ứng trên trang Môn học.
+ * @param {string} subject Nhãn môn học gợi ý (ví dụ: "IT007 - Hệ điều hành").
+ * @param {Set<string>} courseCodes Các mã có trong danh mục.
+ * @returns {HTMLElement} Thẻ liên kết hoặc span badge môn học.
+ */
+export function createSubjectBadge(subject, courseCodes) {
+  const label = String(subject || "").trim();
+  const match = label.match(/^([A-Z0-9]+)\s*[-–—]\s+/i);
+  if (!match || !courseCodes.has(match[1].toUpperCase())) {
+    return element("span", "badge badge--subject", label);
+  }
+  const code = match[1].toUpperCase();
+  const link = element("a", "badge badge--subject badge--subject-link", label);
+  link.href = courseUrl(code);
+  link.title = "Xem chi tiết môn học " + label;
+  link.setAttribute("aria-label", "Xem chi tiết môn học " + label);
+  return link;
 }

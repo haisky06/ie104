@@ -1,7 +1,8 @@
-/** @file Trang Khám phá Chủ đề: lọc đơn theo nhóm, ưu tiên hồ sơ nghiên cứu đầy đủ và phân trang 12 mục. */
+/** @file Trang Khám phá Chủ đề: lọc OR theo nhóm, ưu tiên hồ sơ nghiên cứu đầy đủ và phân trang 12 mục. */
 import {
   loadResearch,
   loadLecturers,
+  loadCourseCodes,
   flattenTopics,
   searchText,
   normalizeEmail,
@@ -19,6 +20,7 @@ const pageSize = 12;
 const MAX_COLLAPSED_GROUPS = 6;
 const state = {
   entries: [],
+  courseCodes: new Set(),
   groups: [],
   lecturersByEmail: new Map(),
   completenessByEmail: new Map(),
@@ -44,12 +46,14 @@ document.addEventListener("DOMContentLoaded", initTopics);
  */
 async function initTopics() {
   try {
-    const [data, lecturerData] = await Promise.all([
+    const [data, lecturerData, courseCodes] = await Promise.all([
       loadResearch(),
       loadLecturers().catch(() => null),
+      loadCourseCodes().catch(() => new Set()),
     ]);
     // Trải phẳng toàn bộ chủ đề kèm thông tin nhóm để lọc và sắp xếp đồng nhất.
     state.entries = flattenTopics(data);
+    state.courseCodes = courseCodes;
     state.groups = data.groups.map(getGroup);
     const lecturerLookup = buildLecturerLookup(lecturerData);
     state.lecturersByEmail = lecturerLookup.lecturersByEmail;
@@ -124,15 +128,13 @@ function getGroup(entry) {
 function restoreUrlState() {
   const params = new URLSearchParams(location.search);
 
-  // Nhóm: chỉ nhận duy nhất một mã nhóm hợp lệ (lọc đơn).
+  // Nhóm: giữ mọi mã hợp lệ để khôi phục bộ lọc OR từ URL.
   const groupParam = params.get("group");
   if (groupParam) {
     for (const id of groupParam.split(",")) {
       const groupId = id.trim();
       if (groupId && state.groups.some((group) => group.id === groupId)) {
-        state.selected.clear();
         state.selected.add(groupId);
-        break;
       }
     }
   }
@@ -327,19 +329,16 @@ function toggleGroupsExpanded() {
 }
 
 /**
- * Chọn một nhóm hoặc quay về Tất cả nếu bấm lại nhóm đang chọn.
+ * Bật/tắt một nhóm nghiên cứu trong bộ lọc OR hoặc xóa toàn bộ bằng nút Tất cả.
  * @param {HTMLButtonElement} button - Nút nhóm vừa được bấm.
  * @returns {void}
  */
 function toggleGroup(button) {
   const id = button.dataset.group;
-  // Chỉ cho phép chọn một nhóm tại một thời điểm; bấm lại nhóm đang chọn hoặc "Tất cả" sẽ về mặc định.
-  if (!id || state.selected.has(id)) {
-    state.selected.clear();
-  } else {
-    state.selected.clear();
-    state.selected.add(id);
-  }
+  // Từng chip thay đổi độc lập; Tất cả xóa tập nhóm đã chọn.
+  if (!id) state.selected.clear();
+  else if (state.selected.has(id)) state.selected.delete(id);
+  else state.selected.add(id);
   state.page = 1;
   // Khi đang thu gọn nhiều nhóm, dựng lại danh sách nút để ẩn/hiện đúng các nhóm ngoài top 6.
   if (state.groups.length > MAX_COLLAPSED_GROUPS && !state.groupsExpanded) {
@@ -587,6 +586,7 @@ function createExpandableTopicItem(entry, index) {
     if (expanded && !drawerCtrl) {
       drawerCtrl = createInlineRoadmapDrawer(entry, {
         tone,
+        courseCodes: state.courseCodes,
       });
       item.append(drawerCtrl.element);
       toggleBtn?.setAttribute("aria-controls", drawerCtrl.element.id);

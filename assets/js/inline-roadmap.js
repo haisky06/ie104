@@ -3,7 +3,7 @@
  * @description Bộ dựng sơ đồ lộ trình kiến thức ngang (mở sẵn toàn bộ) nhúng trực tiếp
  * bên dưới thẻ chủ đề ở trang Khám phá chủ đề (tách lớp layer 2 liền kề thẻ topic).
  */
-import { countTopicNodes, element } from "./data.js";
+import { countTopicNodes, createSubjectBadge, element } from "./data.js";
 
 const INLINE_CONFIG = {
   MIN_COL_GAP: 72,
@@ -21,12 +21,12 @@ let drawerInstanceCounter = 0;
 /**
  * Dựng panel lộ trình xổ xuống gắn liền bên dưới một thẻ chủ đề ở trang Khám phá.
  * @param {{group: object, topic: object}} entry Cặp nhóm và chủ đề nguồn.
- * @param {{tone: string}} options Màu theo nhóm chủ đề.
+ * @param {{tone: string, courseCodes: Set<string>}} options Màu theo nhóm chủ đề.
  * @returns {{element: HTMLElement, mount: () => void, refit: () => void}} Bộ điều khiển panel lộ trình.
  */
 export function createInlineRoadmapDrawer(entry, options) {
   const { topic } = entry;
-  const { tone } = options;
+  const { tone, courseCodes } = options;
   const instanceId = ++drawerInstanceCounter;
   const markerId = `inline-roadmap-arrow-${instanceId}`;
 
@@ -45,7 +45,8 @@ export function createInlineRoadmapDrawer(entry, options) {
   titleWrap.append(element("span", "topic-inline-roadmap__title", "Lộ trình"));
   const { nodeCount } = countTopicNodes(Array.isArray(topic.keywords) ? topic.keywords : []);
   const count = element("span", "topic-inline-roadmap__count", nodeCount + " mục kiến thức");
-  titleWrap.append(count);
+  const hint = element("p", "topic-inline-roadmap__hint", "Chọn một ô kiến thức để xem mô tả và môn gợi ý.");
+  titleWrap.append(count, hint);
 
   const controls = element("div", "topic-inline-roadmap__controls");
   const btnZoomOut = createControlButton("−", "Thu nhỏ sơ đồ");
@@ -70,13 +71,19 @@ export function createInlineRoadmapDrawer(entry, options) {
   stage.append(svg, nodesLayer);
   viewport.append(stage);
 
-  inner.append(bar, viewport);
+  // Mô tả và môn học của ô kiến thức đang chọn.
+  const detailPanel = element("div", "inline-roadmap__detail");
+  detailPanel.id = drawer.id + "-detail";
+  detailPanel.hidden = true;
+  detailPanel.addEventListener("keydown", handleDetailKey);
+  inner.append(bar, viewport, detailPanel);
   collapseWrap.append(inner);
   drawer.append(collapseWrap);
 
   // Trạng thái riêng của từng panel lộ trình inline.
   const localState = {
     rootNode: buildExpandedTree(topic, instanceId),
+    selectedNode: null,
     panX: 24,
     panY: 24,
     scale: 1,
@@ -132,6 +139,7 @@ export function createInlineRoadmapDrawer(entry, options) {
   function mount() {
     if (!localState.rootNode.children.length) {
       controls.hidden = true;
+      hint.hidden = true;
       viewport.replaceChildren(
         element("p", "inline-roadmap__empty", "Chủ đề này chưa có dữ liệu lộ trình kiến thức nền."),
       );
@@ -153,6 +161,7 @@ export function createInlineRoadmapDrawer(entry, options) {
    */
   function renderTree(shouldFit = false) {
     const { visibleNodes, links } = collectVisible(localState.rootNode);
+    if (localState.selectedNode && !visibleNodes.includes(localState.selectedNode)) closeNodeDetail();
     const fragment = document.createDocumentFragment();
     for (const node of visibleNodes) {
       node.domElement = createNodeElement(node);
@@ -207,7 +216,20 @@ export function createInlineRoadmapDrawer(entry, options) {
   function createNodeElement(node) {
     const levelClass = getNodeLevelClass(node);
     const wrap = element("div", `inline-roadmap__node ${levelClass}`);
-    wrap.append(element("span", "inline-roadmap__card", node.name));
+    if (localState.selectedNode?.id === node.id) {
+      wrap.classList.add("inline-roadmap__node--selected");
+    }
+
+    const cardBtn = element("button", "inline-roadmap__card", node.name);
+    cardBtn.type = "button";
+    cardBtn.setAttribute("aria-controls", detailPanel.id);
+    cardBtn.setAttribute("aria-expanded", String(localState.selectedNode?.id === node.id));
+    cardBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (localState.moved) return;
+      selectNode(node);
+    });
+    wrap.append(cardBtn);
 
     if (!node.isRoot && node.children.length > 0) {
       const toggle = element("button", "inline-roadmap__toggle", node.collapsed ? "+" : "−");
@@ -221,11 +243,107 @@ export function createInlineRoadmapDrawer(entry, options) {
         event.stopPropagation();
         node.collapsed = !node.collapsed;
         renderTree(false);
+        node.domElement.querySelector(".inline-roadmap__toggle").focus();
       });
       wrap.append(toggle);
     }
 
     return wrap;
+  }
+
+  /**
+   * Chọn một node và hiển thị tóm tắt đầu ra kỳ vọng + môn học gợi ý ngay bên dưới sơ đồ.
+   * @param {object} node Node vừa được bấm.
+   * @returns {void}
+   */
+  function selectNode(node) {
+    if (localState.selectedNode?.id === node.id) {
+      closeNodeDetail();
+      return;
+    }
+    localState.selectedNode = node;
+    updateSelectedClass();
+
+    const frag = document.createDocumentFragment();
+    const head = element("div", "inline-roadmap__detail-head");
+    head.append(
+      element("span", "badge inline-roadmap__detail-level", getNodeLevelLabel(node)),
+      element("strong", "inline-roadmap__detail-name", node.name),
+    );
+    const closeDetail = element("button", "inline-roadmap__detail-close", "×");
+    closeDetail.type = "button";
+    closeDetail.setAttribute("aria-label", "Đóng chi tiết mục kiến thức");
+    closeDetail.addEventListener("click", closeNodeDetailAndFocus);
+    head.append(closeDetail);
+    frag.append(head);
+
+    if (node.outcome) {
+      const outcome = element("p", "inline-roadmap__detail-outcome");
+      outcome.append(element("strong", "", "Đầu ra: "), node.outcome);
+      frag.append(outcome);
+    } else if (node.isRoot) {
+      frag.append(
+        element(
+          "p",
+          "inline-roadmap__detail-outcome",
+          "Đây là chủ đề nghiên cứu mục tiêu. Các nhánh bên phải là kiến thức nền cần chuẩn bị theo thứ tự mũi tên.",
+        ),
+      );
+    }
+
+    if (node.subjects.length > 0) {
+      const subjectsWrap = element("div", "inline-roadmap__detail-subjects");
+      subjectsWrap.append(element("span", "inline-roadmap__detail-sublabel", "Môn gợi ý:"));
+      for (const subject of node.subjects) {
+        subjectsWrap.append(createSubjectBadge(subject, courseCodes));
+      }
+      frag.append(subjectsWrap);
+    }
+
+    detailPanel.replaceChildren(frag);
+    detailPanel.hidden = false;
+  }
+
+
+  /** Ẩn chi tiết và xóa trạng thái chọn. @returns {void} */
+  function closeNodeDetail() {
+    localState.selectedNode = null;
+    detailPanel.hidden = true;
+    updateSelectedClass();
+  }
+
+  /** Đóng chi tiết và trả focus về ô vừa chọn. @returns {void} */
+  function closeNodeDetailAndFocus() {
+    const trigger = localState.selectedNode?.domElement?.querySelector(".inline-roadmap__card");
+    closeNodeDetail();
+    trigger?.focus();
+  }
+
+  /**
+   * Dùng Escape để đóng chi tiết khi focus đang ở trong panel.
+   * @param {KeyboardEvent} event Sự kiện bàn phím.
+   * @returns {void}
+   */
+  function handleDetailKey(event) {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    event.stopPropagation();
+    closeNodeDetailAndFocus();
+  }
+
+  /**
+   * Đồng bộ lớp CSS đánh dấu node đang được chọn.
+   * @returns {void}
+   */
+  function updateSelectedClass() {
+    for (const el of nodesLayer.querySelectorAll(".inline-roadmap__node--selected")) {
+      el.classList.remove("inline-roadmap__node--selected");
+      el.querySelector(".inline-roadmap__card").setAttribute("aria-expanded", "false");
+    }
+    if (localState.selectedNode?.domElement) {
+      localState.selectedNode.domElement.classList.add("inline-roadmap__node--selected");
+      localState.selectedNode.domElement.querySelector(".inline-roadmap__card").setAttribute("aria-expanded", "true");
+    }
   }
 
   /**
@@ -435,6 +553,8 @@ function buildExpandedTree(topic, instanceId) {
     depth: 0,
     isRoot: true,
     collapsed: false,
+    outcome: "",
+    subjects: [],
     children: [],
   };
 
@@ -445,6 +565,8 @@ function buildExpandedTree(topic, instanceId) {
       depth,
       isRoot: false,
       collapsed: false,
+      outcome: kw.outcome || "",
+      subjects: Array.isArray(kw.subjects) ? kw.subjects : [],
       parent,
       children: [],
     };
@@ -636,4 +758,16 @@ function getNodeLevelClass(node) {
   if (node.depth === 1) return "inline-roadmap__node--pillar";
   if (!node.children.length) return "inline-roadmap__node--leaf";
   return "inline-roadmap__node--intermediate";
+}
+
+/**
+ * Lấy nhãn cấp kiến thức.
+ * @param {object} node Ô chủ đề hoặc kiến thức.
+ * @returns {string} Nhãn tiếng Việt của cấp kiến thức.
+ */
+function getNodeLevelLabel(node) {
+  if (node.isRoot) return "Chủ đề mục tiêu";
+  if (node.depth === 1) return "Trụ cột kiến thức";
+  if (!node.children.length) return "Kiến thức nền gốc";
+  return "Kiến thức trung gian";
 }

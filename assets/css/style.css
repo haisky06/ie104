@@ -351,6 +351,21 @@ dialog {
   }
 }
 
+@media (max-width: 359px) {
+  .site-nav,
+  .site-nav__list > li {
+    min-width: 0;
+  }
+
+  .site-nav__link {
+    min-height: 36px;
+    padding-inline: 4px;
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}
+
 .theme-toggle {
   margin-left: auto;
   display: inline-flex;
@@ -966,7 +981,7 @@ select:focus {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  color: var(--color-primary);
+  color: var(--color-link);
   background: var(--color-accent-soft);
   font-size: 12px;
   font-weight: 700;

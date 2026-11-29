@@ -29,10 +29,9 @@ async function initCoursesPage() {
     for (const tier of TIERS) {
       document.getElementById("course-tier").add(new Option(tier.label, tier.id));
     }
-    restoreUrlState();
-    const requestedCode = state.selectedCode;
+    const requestedCode = restoreUrlState();
     bindEvents();
-    renderWorkspace();
+    renderWorkspace(requestedCode);
     if (requestedCode && requestedCode === state.selectedCode) {
       const button = document.getElementById("course-" + requestedCode);
       if (button && button.getBoundingClientRect().top >= window.innerHeight) {
@@ -40,6 +39,7 @@ async function initCoursesPage() {
       }
     }
   } catch {
+    document.getElementById("courses-status").hidden = false;
     document.getElementById("courses-status").textContent =
       "Không thể tải dữ liệu môn học. Hãy tải lại trang để thử lại.";
   }
@@ -104,7 +104,7 @@ function normalizeCourse(item) {
 
 /**
  * Khôi phục trạng thái ?tier=&major=&type=&q=&code= từ URL nếu hợp lệ.
- * @returns {void}
+ * @returns {string|null} M? ???c y?u c?u ho?c null n?u kh?ng c? tham s? code.
  */
 function restoreUrlState() {
   const params = new URLSearchParams(location.search);
@@ -135,8 +135,10 @@ function restoreUrlState() {
     state.query = searchText(q);
   }
 
-  const code = params.get("code") || "";
-  if (code) state.selectedCode = code.trim().toUpperCase();
+  const code = params.get("code");
+  const requestedCode = code === null ? null : code.trim().toUpperCase();
+  state.selectedCode = requestedCode || "";
+  return requestedCode;
 }
 
 /**
@@ -293,13 +295,21 @@ function matchesFilter(course) {
   return true;
 }
 
-/** Lọc danh mục, tính số môn thực tế trong mỗi tầng rồi khôi phục lựa chọn hợp lệ. @returns {void} */
-function renderWorkspace() {
+/**
+ * Lọc danh mục, tính số môn theo tầng và kiểm tra liên kết trực tiếp lúc tải trang.
+ * @param {string|null} [requestedCode=null] Mã từ URL, kể cả chuỗi rỗng nếu tham số code bị bỏ trống.
+ * @returns {void}
+ */
+function renderWorkspace(requestedCode = null) {
   state.filtered = state.courses.filter(matchesFilter);
   const groups = TIERS.map((tier) => ({
     tier, courses: state.filtered.filter((course) => course.tierId === tier.id),
   })).filter((group) => group.courses.length);
-  const selected = state.filtered.find((course) => course.code === state.selectedCode)
+  // Khi mở liên kết trực tiếp, chỉ hiện đúng học phần được yêu cầu.
+  const missingCode = requestedCode !== null && !state.courses.some((course) => course.code === requestedCode);
+  const excludedCode = requestedCode !== null && !missingCode &&
+    !state.filtered.some((course) => course.code === requestedCode);
+  const selected = missingCode || excludedCode ? undefined : state.filtered.find((course) => course.code === state.selectedCode)
     || groups.find((group) => state.openTiers.has(group.tier.id))?.courses[0]
     || groups[0]?.courses[0];
   state.selectedCode = selected?.code || "";
@@ -321,7 +331,12 @@ function renderWorkspace() {
   const hasFilter = Boolean(count || state.query);
   document.getElementById("courses-reset").hidden = !hasFilter;
   const status = document.getElementById("courses-status");
-  if (!state.filtered.length) {
+  if (missingCode || excludedCode) {
+    status.hidden = false;
+    status.textContent = missingCode
+      ? "Không tìm thấy môn học theo mã trên đường dẫn."
+      : "Môn học trên đường dẫn không khớp bộ lọc hiện tại.";
+  } else if (!state.filtered.length) {
     status.hidden = false;
     status.textContent = hasFilter ? "Không có môn học nào khớp bộ lọc." : "Chưa có môn học.";
   } else if (hasFilter) {
@@ -332,7 +347,7 @@ function renderWorkspace() {
     status.textContent = "";
   }
   renderSelection();
-  syncUrl();
+  if (!missingCode && !excludedCode) syncUrl();
 }
 
 /** Tạo tiêu đề đóng/mở và các dòng mã môn của một tầng kiến thức.

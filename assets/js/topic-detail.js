@@ -5,7 +5,8 @@ import {
   findTopic as findDataTopic,
   topicUrl,
   lecturerUrl,
-  courseUrl,
+  createSubjectBadge,
+  loadCourseCodes,
   element,
   searchText,
   renderPageMessage,
@@ -105,6 +106,7 @@ const state = {
   dragStartY: 0,
 
   // Trạng thái hiển thị và điều phối khung hình
+  courseCodes: new Set(),
   activeView: "mindmap",
   mapFrame: 0,
   renderVersion: 0,
@@ -126,7 +128,12 @@ async function initTopicDetailPage() {
   state.lastViewportWidth = window.innerWidth;
 
   try {
-    state.researchData = await loadResearch();
+    const [research, courseCodes] = await Promise.all([
+      loadResearch(),
+      loadCourseCodes().catch(() => new Set()),
+    ]);
+    state.researchData = research;
+    state.courseCodes = courseCodes;
     const found = findDataTopic(state.researchData, readTopicQuery());
     if (!found) {
       renderTopicNotFound();
@@ -1042,7 +1049,7 @@ function renderDrawerContent(node) {
 
   document
     .getElementById("drawer-subjects")
-    .replaceChildren(...node.subjects.map(createSubjectBadge));
+    .replaceChildren(...node.subjects.map((subject) => createSubjectBadge(subject, state.courseCodes)));
   document
     .getElementById("drawer-prereqs")
     .replaceChildren(...node.children.map(createPrerequisite));
@@ -1171,25 +1178,6 @@ function handleDrawerKey(event) {
       first.focus();
     }
   }
-}
-
-/**
- * Tạo badge môn học gợi ý có thể nhấn để mở trực tiếp học phần tương ứng trên trang Môn học.
- * @param {string} subject Nhãn môn học gợi ý (ví dụ: "IT007 - Hệ điều hành").
- * @returns {HTMLElement} Thẻ liên kết hoặc span badge môn học.
- */
-function createSubjectBadge(subject) {
-  const label = String(subject || "").trim();
-  const match = label.match(/^([A-Z0-9]+)\s*[-–—]\s+/i);
-  if (!match) {
-    return element("span", "badge badge--subject", label);
-  }
-  const code = match[1].toUpperCase();
-  const link = element("a", "badge badge--subject badge--subject-link", label);
-  link.href = courseUrl(code);
-  link.title = "Xem chi tiết môn học " + label;
-  link.setAttribute("aria-label", "Xem chi tiết môn học " + label);
-  return link;
 }
 
 /**
@@ -2051,7 +2039,7 @@ function createKnowledgeItem(keyword, isRootKeyword = false) {
 
   if (keyword.subjects?.length) {
     const subjects = element("div", "knowledge-list__subjects");
-    subjects.append("Môn học gợi ý: ", ...keyword.subjects.map(createSubjectBadge));
+    subjects.append("Môn học gợi ý: ", ...keyword.subjects.map((subject) => createSubjectBadge(subject, state.courseCodes)));
     item.append(subjects);
   }
 

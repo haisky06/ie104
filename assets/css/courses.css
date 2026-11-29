@@ -4,10 +4,10 @@
  */
 #page-courses {
   --tier-code-foundation: #005fa3;
-  --tier-code-core-base: #0d7ec9;
+  --tier-code-core-base: #116daf;
   --tier-code-specialization: #2b9ae0;
   --courses-topic-ink: #111827;
-  --courses-topic-hover: #0d7ec9;
+  --courses-topic-hover: #116daf;
 }
 
 @media (prefers-color-scheme: dark) {

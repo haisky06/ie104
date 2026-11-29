@@ -72,7 +72,7 @@
 }
 
 #page-about .member-card[data-member-tone="member-3"] {
-  --member-accent: #7a6610;
+  --member-accent: #706015;
   --member-border: #d4c06e;
   --member-bg: #fbf9ec;
   --member-avatar-bg: #f1e9c2;
@@ -80,7 +80,7 @@
 }
 
 #page-about .member-card[data-member-tone="member-4"] {
-  --member-accent: #b34427;
+  --member-accent: #a63c22;
   --member-border: #e09c89;
   --member-bg: #fdf3f0;
   --member-avatar-bg: #f7dfd7;
