@@ -1,8 +1,7 @@
-/** @file Trang Khám phá Chủ đề: lọc OR theo nhóm, ưu tiên hồ sơ nghiên cứu đầy đủ và phân trang 12 mục. */
+/** @file Trang Khám phá Chủ đề: lọc theo nhóm, ưu tiên hồ sơ nghiên cứu đầy đủ và phân trang 12 mục. */
 import {
   loadResearch,
   loadLecturers,
-  loadCourseCodes,
   flattenTopics,
   searchText,
   normalizeEmail,
@@ -15,20 +14,25 @@ import {
   createPaginationNav,
 } from "./data.js";
 import { createInlineRoadmapDrawer } from "./inline-roadmap.js";
+import { createPageHistory } from "./page-history.js";
 
 const pageSize = 12;
 const MAX_COLLAPSED_GROUPS = 6;
 const state = {
   entries: [],
-  courseCodes: new Set(),
   groups: [],
   lecturersByEmail: new Map(),
   completenessByEmail: new Map(),
   selected: new Set(),
+  selectMultiple: false,
+  expandedTopics: new Set(),
+  roadmapViews: new Map(),
   query: "",
   page: 1,
   groupsExpanded: false,
 };
+const mountedDrawers = new Set();
+let pageHistory;
 const scholarPopoverState = {
   el: null,
   trigger: null,
@@ -45,20 +49,20 @@ document.addEventListener("DOMContentLoaded", initTopics);
  * @returns {Promise<void>} Không trả về giá trị; cập nhật DOM theo trạng thái tải dữ liệu.
  */
 async function initTopics() {
+  pageHistory = createPageHistory("topics", readTopicsState);
   try {
-    const [data, lecturerData, courseCodes] = await Promise.all([
+    const [data, lecturerData] = await Promise.all([
       loadResearch(),
       loadLecturers().catch(() => null),
-      loadCourseCodes().catch(() => new Set()),
     ]);
     // Trải phẳng toàn bộ chủ đề kèm thông tin nhóm để lọc và sắp xếp đồng nhất.
     state.entries = flattenTopics(data);
-    state.courseCodes = courseCodes;
     state.groups = data.groups.map(getGroup);
     const lecturerLookup = buildLecturerLookup(lecturerData);
     state.lecturersByEmail = lecturerLookup.lecturersByEmail;
     state.completenessByEmail = lecturerLookup.completenessByEmail;
-    restoreUrlState();
+    if (pageHistory.state) restoreTopicsState(pageHistory.state);
+    else restoreUrlState();
     renderGroups();
     bindFilters();
     bindScholarPopover();
@@ -68,6 +72,8 @@ async function initTopics() {
       status.hidden = false;
       status.textContent = "Không thể tải dữ liệu chủ đề. Hãy tải lại trang để thử lại.";
     }
+  } finally {
+    pageHistory.restore();
   }
 }
 
@@ -128,13 +134,14 @@ function getGroup(entry) {
 function restoreUrlState() {
   const params = new URLSearchParams(location.search);
 
-  // Nhóm: giữ mọi mã hợp lệ để khôi phục bộ lọc OR từ URL.
+  // Liên kết trực tiếp dùng chế độ mặc định và chọn nhóm hợp lệ đầu tiên.
   const groupParam = params.get("group");
   if (groupParam) {
     for (const id of groupParam.split(",")) {
       const groupId = id.trim();
       if (groupId && state.groups.some((group) => group.id === groupId)) {
         state.selected.add(groupId);
+        break;
       }
     }
   }
@@ -167,10 +174,8 @@ function syncUrl() {
   params.delete("q");
   params.delete("page");
 
-  // Nhóm: viết theo thứ tự dữ liệu nguồn để URL ổn định; bỏ qua khi không chọn nhóm nào.
-  const selectedIds = state.groups
-    .filter((group) => state.selected.has(group.id))
-    .map((group) => group.id);
+  // Giữ thứ tự chọn để liên kết chứa nhiều nhóm vẫn xác định được nhóm chọn sau cùng.
+  const selectedIds = [...state.selected];
   if (selectedIds.length) params.set("group", selectedIds.join(","));
 
   // Chỉ ghi giá trị khác mặc định để URL ngắn gọn khi không có bộ lọc.
@@ -184,6 +189,45 @@ function syncUrl() {
   if (target !== location.pathname + location.search + location.hash) {
     history.replaceState(history.state, "", target);
   }
+}
+
+/** Đọc bộ lọc và lộ trình của mục lịch sử hiện tại. @returns {object} Trạng thái để ghi vào lịch sử. */
+function readTopicsState() {
+  return {
+    selected: [...state.selected],
+    selectMultiple: state.selectMultiple,
+    groupsExpanded: state.groupsExpanded,
+    query: document.getElementById("topic-search").value,
+    page: state.page,
+    expandedTopics: [...state.expandedTopics],
+    roadmapViews: [...state.roadmapViews],
+  };
+}
+
+/**
+ * Dựng lại bộ lọc và lộ trình từ mục lịch sử đang mở.
+ * @param {object} saved Trạng thái đã được lưu trên trang chủ đề.
+ * @returns {void}
+ */
+function restoreTopicsState(saved) {
+  const knownGroups = new Set(state.groups.map(getGroupId));
+  state.selected = new Set(saved.selected.filter((id) => knownGroups.has(id)));
+  state.selectMultiple = saved.selectMultiple;
+  state.groupsExpanded = saved.groupsExpanded;
+  document.getElementById("topic-search").value = saved.query;
+  state.query = searchText(saved.query);
+  state.page = saved.page;
+  state.expandedTopics = new Set(saved.expandedTopics);
+  state.roadmapViews = new Map(saved.roadmapViews);
+}
+
+/**
+ * Lấy mã định danh của nhóm nghiên cứu.
+ * @param {object} group Nhóm nguồn.
+ * @returns {string} Mã nhóm.
+ */
+function getGroupId(group) {
+  return group.id;
 }
 
 /**
@@ -294,6 +338,7 @@ function getEmail(entry) {
 function bindFilters() {
   document.getElementById("topic-search").addEventListener("input", updateSearch);
   document.getElementById("reset-filters").addEventListener("click", resetFilters);
+  document.getElementById("select-multiple-groups").addEventListener("click", toggleGroupMode);
   // Nút trong bảng rỗng dùng chung luồng reset để giữ nhất quán thao tác và focus.
   document
     .getElementById("topics-empty")
@@ -326,19 +371,39 @@ function toggleGroupsExpanded() {
   renderGroups();
   renderFilterState();
   document.querySelector("#group-pills .topics-groups__more")?.focus({ preventScroll: true });
+  pageHistory.save();
 }
 
 /**
- * Bật/tắt một nhóm nghiên cứu trong bộ lọc OR hoặc xóa toàn bộ bằng nút Tất cả.
+ * Đổi chế độ lọc nhóm, giữ nhóm được chọn gần nhất khi quay về chế độ một nhóm.
+ * @returns {void}
+ */
+function toggleGroupMode() {
+  state.selectMultiple = !state.selectMultiple;
+  if (!state.selectMultiple && state.selected.size > 1) {
+    // Set duy trì thứ tự chọn của các nhóm còn bật.
+    state.selected = new Set([[...state.selected].at(-1)]);
+  }
+  state.page = 1;
+  renderGroups();
+  renderTopics();
+}
+
+/**
+ * Bật/tắt nhóm nghiên cứu theo chế độ hiện tại hoặc xóa toàn bộ bằng nút Tất cả.
  * @param {HTMLButtonElement} button - Nút nhóm vừa được bấm.
  * @returns {void}
  */
 function toggleGroup(button) {
   const id = button.dataset.group;
-  // Từng chip thay đổi độc lập; Tất cả xóa tập nhóm đã chọn.
-  if (!id) state.selected.clear();
-  else if (state.selected.has(id)) state.selected.delete(id);
-  else state.selected.add(id);
+  if (!id) {
+    state.selected.clear();
+  } else if (state.selected.has(id)) {
+    state.selected.delete(id);
+  } else {
+    if (!state.selectMultiple) state.selected.clear();
+    state.selected.add(id);
+  }
   state.page = 1;
   // Khi đang thu gọn nhiều nhóm, dựng lại danh sách nút để ẩn/hiện đúng các nhóm ngoài top 6.
   if (state.groups.length > MAX_COLLAPSED_GROUPS && !state.groupsExpanded) {
@@ -371,13 +436,12 @@ function resetFilters() {
   state.query = "";
   state.page = 1;
   state.selected.clear();
+  state.selectMultiple = false;
+  state.groupsExpanded = false;
   // C8 (UX-06): không cần xóa riêng ?group= — renderTopics() -> syncUrl() sẽ dọn toàn bộ query
   // khi trạng thái về mặc định (group rỗng, q rỗng, page 1).
   document.getElementById("topic-search").value = "";
-  // Thu gọn lại các nhóm phụ vừa bỏ chọn khi danh sách vượt ngưỡng hiển thị mặc định.
-  if (state.groups.length > MAX_COLLAPSED_GROUPS && !state.groupsExpanded) {
-    renderGroups();
-  }
+  renderGroups();
   // Nút Xóa bộ lọc sẽ ẩn sau renderTopics(); trả focus về ô tìm kiếm để không mất vị trí bàn phím.
   document.getElementById("topic-search").focus({ preventScroll: true });
   renderTopics();
@@ -442,6 +506,8 @@ function getEntry(item) {
  */
 function renderTopics() {
   closeScholarPopover();
+  for (const drawer of mountedDrawers) drawer.dispose();
+  mountedDrawers.clear();
   const entries = getFilteredTopics();
   const pageCount = Math.ceil(entries.length / pageSize);
   // Giới hạn state.page trong khoảng hợp lệ sau khi tập kết quả thay đổi.
@@ -462,6 +528,7 @@ function renderTopics() {
   createPaginationNav(document.getElementById("topic-pagination"), state.page, pageCount, "topics-pagination__button");
   // C8 (UX-06): đồng bộ ?group=&q=&page= với trạng thái vừa render (một cơ chế duy nhất).
   syncUrl();
+  pageHistory.save();
 }
 
 /** Tạo thẻ chủ đề phong cách InSecLab (tông xanh UIT + dải trái theo sắc độ nhóm) dành riêng cho trang Khám phá.
@@ -532,9 +599,10 @@ function createExploreTopicRow(entry, headingLevel = 2, showMeta = true, options
     roadmapBtn.setAttribute("aria-expanded", "false");
     roadmapBtn.append(
       element("span", "topic-row__roadmap-label", "Xem lộ trình"),
-      " ",
-      element("span", "topic-row__roadmap-chevron", "▾"),
     );
+    const chevron = element("span", "topic-row__roadmap-chevron", "▾");
+    chevron.setAttribute("aria-hidden", "true");
+    roadmapBtn.append(chevron);
     footer.append(roadmapBtn);
   }
   const cta = element("a", "topic-row__cta", "Chi tiết");
@@ -559,6 +627,8 @@ function createExploreTopicRow(entry, headingLevel = 2, showMeta = true, options
  */
 function createExpandableTopicItem(entry, index) {
   const tone = resolveGroupTone(entry.group.id);
+  // Tên đề tài có thể trùng giữa nhóm hoặc giữa các giảng viên.
+  const topicId = JSON.stringify([entry.group.id, entry.topic.name, getEmail(entry)]);
   const item = element("div", "topic-item");
   item.dataset.domainTone = tone;
 
@@ -586,18 +656,22 @@ function createExpandableTopicItem(entry, index) {
     if (expanded && !drawerCtrl) {
       drawerCtrl = createInlineRoadmapDrawer(entry, {
         tone,
-        courseCodes: state.courseCodes,
+        savedView: state.roadmapViews.get(topicId),
+        onChange: saveRoadmap,
       });
+      mountedDrawers.add(drawerCtrl);
       item.append(drawerCtrl.element);
       toggleBtn?.setAttribute("aria-controls", drawerCtrl.element.id);
     }
 
     if (drawerCtrl) drawerCtrl.element.inert = !expanded;
+    if (expanded) state.expandedTopics.add(topicId);
+    else state.expandedTopics.delete(topicId);
 
     // Kích hoạt lớp chuyển động ở frame tiếp theo khi drawer vừa được gắn lần đầu.
     requestAnimationFrame(() => {
       item.classList.toggle("topic-item--expanded", expanded);
-      if (expanded && drawerCtrl) {
+      if (expanded && item.isConnected) {
         drawerCtrl.mount();
       }
     });
@@ -610,14 +684,30 @@ function createExpandableTopicItem(entry, index) {
     }
   }
 
+  /**
+   * Lưu nhánh đang thu gọn và vị trí xem sơ đồ của chủ đề.
+   * @param {object} view Trạng thái hiện tại của sơ đồ.
+   * @returns {void}
+   */
+  function saveRoadmap(view) {
+    state.roadmapViews.set(topicId, view);
+    pageHistory.save();
+  }
+
   row.addEventListener("click", (event) => {
     // Giữ nguyên hành vi mặc định cho các liên kết (tiêu đề, giảng viên, Chi tiết →) và nút ?.
     if (event.target.closest("a, .scholar-help-btn")) return;
     if (event.target.closest("button") && !event.target.closest(".topic-row__roadmap-toggle")) return;
     setExpanded(!expanded);
+    item.classList.remove("topic-item--restored");
+    pageHistory.save();
   });
 
   item.append(row);
+  if (state.expandedTopics.has(topicId)) {
+    item.classList.add("topic-item--restored");
+    setExpanded(true);
+  }
   return item;
 }
 
@@ -657,7 +747,7 @@ function renderEmptyState(total) {
  * @returns {boolean} True nếu bộ lọc đang khác trạng thái mặc định.
  */
 function hasCustomFilter() {
-  return Boolean(state.query) || state.selected.size > 0;
+  return Boolean(state.query) || state.selected.size > 0 || state.selectMultiple;
 }
 
 /**
@@ -665,6 +755,7 @@ function hasCustomFilter() {
  * @returns {void}
  */
 function renderFilterState() {
+  document.getElementById("select-multiple-groups").setAttribute("aria-pressed", String(state.selectMultiple));
   for (const button of document.querySelectorAll("#group-pills button[data-group]")) {
     const id = button.dataset.group;
     button.setAttribute("aria-pressed", String(id ? state.selected.has(id) : !state.selected.size));

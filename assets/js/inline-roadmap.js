@@ -3,17 +3,18 @@
  * @description Bộ dựng sơ đồ lộ trình kiến thức ngang (mở sẵn toàn bộ) nhúng trực tiếp
  * bên dưới thẻ chủ đề ở trang Khám phá chủ đề (tách lớp layer 2 liền kề thẻ topic).
  */
-import { countTopicNodes, createSubjectBadge, element } from "./data.js";
+import { countTopicNodes, element } from "./data.js";
 
 const INLINE_CONFIG = {
   MIN_COL_GAP: 72,
   NODE_MARGIN_Y: 22,
   START_X: 32,
   START_Y: 32,
-  MIN_ZOOM: 0.15,
+  MIN_ZOOM: 0.08,
   MAX_ZOOM: 2.0,
   ZOOM_STEP: 0.2,
   DRAG_THRESHOLD: 6,
+  FIT_PADDING: 12,
 };
 
 let drawerInstanceCounter = 0;
@@ -21,12 +22,12 @@ let drawerInstanceCounter = 0;
 /**
  * Dựng panel lộ trình xổ xuống gắn liền bên dưới một thẻ chủ đề ở trang Khám phá.
  * @param {{group: object, topic: object}} entry Cặp nhóm và chủ đề nguồn.
- * @param {{tone: string, courseCodes: Set<string>}} options Màu theo nhóm chủ đề.
- * @returns {{element: HTMLElement, mount: () => void, refit: () => void}} Bộ điều khiển panel lộ trình.
+ * @param {{tone: string, savedView?: object, onChange: (view: object) => void}} options Màu theo nhóm và trạng thái sơ đồ.
+ * @returns {{element: HTMLElement, mount: () => void, dispose: () => void}} Bộ điều khiển panel lộ trình.
  */
 export function createInlineRoadmapDrawer(entry, options) {
   const { topic } = entry;
-  const { tone, courseCodes } = options;
+  const { tone, savedView, onChange } = options;
   const instanceId = ++drawerInstanceCounter;
   const markerId = `inline-roadmap-arrow-${instanceId}`;
 
@@ -45,8 +46,7 @@ export function createInlineRoadmapDrawer(entry, options) {
   titleWrap.append(element("span", "topic-inline-roadmap__title", "Lộ trình"));
   const { nodeCount } = countTopicNodes(Array.isArray(topic.keywords) ? topic.keywords : []);
   const count = element("span", "topic-inline-roadmap__count", nodeCount + " mục kiến thức");
-  const hint = element("p", "topic-inline-roadmap__hint", "Chọn một ô kiến thức để xem mô tả và môn gợi ý.");
-  titleWrap.append(count, hint);
+  titleWrap.append(count);
 
   const controls = element("div", "topic-inline-roadmap__controls");
   const btnZoomOut = createControlButton("−", "Thu nhỏ sơ đồ");
@@ -71,23 +71,20 @@ export function createInlineRoadmapDrawer(entry, options) {
   stage.append(svg, nodesLayer);
   viewport.append(stage);
 
-  // Mô tả và môn học của ô kiến thức đang chọn.
-  const detailPanel = element("div", "inline-roadmap__detail");
-  detailPanel.id = drawer.id + "-detail";
-  detailPanel.hidden = true;
-  detailPanel.addEventListener("keydown", handleDetailKey);
-  inner.append(bar, viewport, detailPanel);
+  inner.append(bar, viewport);
   collapseWrap.append(inner);
   drawer.append(collapseWrap);
 
   // Trạng thái riêng của từng panel lộ trình inline.
+  const collapsed = new Set(savedView?.collapsed);
   const localState = {
-    rootNode: buildExpandedTree(topic, instanceId),
-    selectedNode: null,
-    panX: 24,
-    panY: 24,
-    scale: 1,
+    rootNode: buildExpandedTree(topic, collapsed),
+    panX: savedView?.panX ?? 24,
+    panY: savedView?.panY ?? 24,
+    scale: savedView?.scale ?? 1,
+    manualView: savedView?.manualView ?? false,
     bounds: null,
+    width: 0,
     mounted: false,
     isDragging: false,
     pointerId: null,
@@ -97,6 +94,8 @@ export function createInlineRoadmapDrawer(entry, options) {
     originPanY: 0,
     moved: false,
   };
+  const listeners = new AbortController();
+  const observer = new ResizeObserver(handleViewportResize);
 
   btnZoomOut.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -109,14 +108,10 @@ export function createInlineRoadmapDrawer(entry, options) {
   btnFit.addEventListener("click", (e) => {
     e.stopPropagation();
     fitToViewport();
+    saveView();
   });
 
   bindViewportPan();
-  collapseWrap.addEventListener("transitionend", (event) => {
-    if (event.target === collapseWrap && event.propertyName === "grid-template-rows") {
-      fitToViewport();
-    }
-  });
 
   /**
    * Tạo nút điều khiển chuẩn kích thước tối thiểu 36px trên thanh công cụ inline.
@@ -137,21 +132,30 @@ export function createInlineRoadmapDrawer(entry, options) {
    * @returns {void}
    */
   function mount() {
+    if (localState.mounted) return;
+    localState.mounted = true;
     if (!localState.rootNode.children.length) {
       controls.hidden = true;
-      hint.hidden = true;
+      viewport.classList.add("inline-roadmap__viewport--empty");
       viewport.replaceChildren(
         element("p", "inline-roadmap__empty", "Chủ đề này chưa có dữ liệu lộ trình kiến thức nền."),
       );
-      localState.mounted = true;
       return;
     }
-    if (!localState.mounted) {
-      localState.mounted = true;
-      renderTree(true);
-    } else {
-      requestAnimationFrame(() => fitToViewport());
-    }
+    renderTree(!localState.manualView);
+    observer.observe(viewport);
+  }
+
+  /** Ngừng theo dõi kích thước và thao tác kéo sau khi bỏ panel. @returns {void} */
+  function dispose() {
+    observer.disconnect();
+    listeners.abort();
+  }
+
+  /** Lưu nhánh thu gọn và tọa độ hiện tại của sơ đồ. @returns {void} */
+  function saveView() {
+    const { scale, panX, panY, manualView } = localState;
+    onChange({ collapsed: [...collapsed], scale, panX, panY, manualView });
   }
 
   /**
@@ -161,7 +165,6 @@ export function createInlineRoadmapDrawer(entry, options) {
    */
   function renderTree(shouldFit = false) {
     const { visibleNodes, links } = collectVisible(localState.rootNode);
-    if (localState.selectedNode && !visibleNodes.includes(localState.selectedNode)) closeNodeDetail();
     const fragment = document.createDocumentFragment();
     for (const node of visibleNodes) {
       node.domElement = createNodeElement(node);
@@ -170,42 +173,42 @@ export function createInlineRoadmapDrawer(entry, options) {
     nodesLayer.replaceChildren(fragment);
     linksGroup.replaceChildren();
 
-    requestAnimationFrame(() => {
-      for (const node of visibleNodes) {
-        node.width = node.domElement.offsetWidth || 180;
-        node.height = node.domElement.offsetHeight || 40;
-      }
+    // Panel đã được gắn vào DOM khi mount(), nên đo được cả các nhãn nhiều dòng.
+    for (const node of visibleNodes) {
+      node.width = node.domElement.offsetWidth || 180;
+      node.height = node.domElement.offsetHeight || 40;
+    }
 
-      const columns = groupByDepth(visibleNodes);
-      const rightEdges = positionColumns(localState.rootNode, columns);
-      positionRows(localState.rootNode, columns);
+    const columns = groupByDepth(visibleNodes);
+    const rightEdges = positionColumns(localState.rootNode, columns);
+    positionRows(localState.rootNode, columns);
 
-      let minX = Infinity;
-      let minY = Infinity;
-      let maxX = 0;
-      let maxY = 0;
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = 0;
+    let maxY = 0;
 
-      for (const node of visibleNodes) {
-        const top = node.y - node.height / 2;
-        node.domElement.style.left = node.x + "px";
-        node.domElement.style.top = top + "px";
-        minX = Math.min(minX, node.x);
-        minY = Math.min(minY, top);
-        maxX = Math.max(maxX, node.x + node.width);
-        maxY = Math.max(maxY, top + node.height);
-      }
+    for (const node of visibleNodes) {
+      const top = node.y - node.height / 2;
+      node.domElement.style.left = node.x + "px";
+      node.domElement.style.top = top + "px";
+      minX = Math.min(minX, node.x);
+      minY = Math.min(minY, top);
+      maxX = Math.max(maxX, node.x + node.width);
+      maxY = Math.max(maxY, top + node.height);
+    }
 
-      const canvasW = Math.max(maxX, rightEdges[rightEdges.length - 1] || 400) + 60;
-      const canvasH = maxY + 60;
-      svg.setAttribute("width", String(canvasW));
-      svg.setAttribute("height", String(canvasH));
-      svg.setAttribute("viewBox", `0 0 ${canvasW} ${canvasH}`);
-      localState.bounds = { minX, minY, maxX, maxY };
+    const canvasW = Math.max(maxX, rightEdges[rightEdges.length - 1] || 400) + 60;
+    const canvasH = maxY + 60;
+    svg.setAttribute("width", String(canvasW));
+    svg.setAttribute("height", String(canvasH));
+    svg.setAttribute("viewBox", `0 0 ${canvasW} ${canvasH}`);
+    localState.bounds = { minX, minY, maxX, maxY };
 
-      drawBezierLinks(linksGroup, links, markerId);
-      if (shouldFit) fitToViewport();
-      else applyTransform();
-    });
+    drawBezierLinks(linksGroup, links, markerId);
+    updateViewportHeight();
+    if (shouldFit) fitToViewport();
+    else applyTransform();
   }
 
   /**
@@ -216,20 +219,7 @@ export function createInlineRoadmapDrawer(entry, options) {
   function createNodeElement(node) {
     const levelClass = getNodeLevelClass(node);
     const wrap = element("div", `inline-roadmap__node ${levelClass}`);
-    if (localState.selectedNode?.id === node.id) {
-      wrap.classList.add("inline-roadmap__node--selected");
-    }
-
-    const cardBtn = element("button", "inline-roadmap__card", node.name);
-    cardBtn.type = "button";
-    cardBtn.setAttribute("aria-controls", detailPanel.id);
-    cardBtn.setAttribute("aria-expanded", String(localState.selectedNode?.id === node.id));
-    cardBtn.addEventListener("click", (event) => {
-      event.stopPropagation();
-      if (localState.moved) return;
-      selectNode(node);
-    });
-    wrap.append(cardBtn);
+    wrap.append(element("span", "inline-roadmap__card", node.name));
 
     if (!node.isRoot && node.children.length > 0) {
       const toggle = element("button", "inline-roadmap__toggle", node.collapsed ? "+" : "−");
@@ -242,8 +232,11 @@ export function createInlineRoadmapDrawer(entry, options) {
       toggle.addEventListener("click", (event) => {
         event.stopPropagation();
         node.collapsed = !node.collapsed;
-        renderTree(false);
-        node.domElement.querySelector(".inline-roadmap__toggle").focus();
+        if (node.collapsed) collapsed.add(node.id);
+        else collapsed.delete(node.id);
+        renderTree(!localState.manualView);
+        node.domElement.querySelector(".inline-roadmap__toggle").focus({ preventScroll: true });
+        saveView();
       });
       wrap.append(toggle);
     }
@@ -251,105 +244,24 @@ export function createInlineRoadmapDrawer(entry, options) {
     return wrap;
   }
 
-  /**
-   * Chọn một node và hiển thị tóm tắt đầu ra kỳ vọng + môn học gợi ý ngay bên dưới sơ đồ.
-   * @param {object} node Node vừa được bấm.
-   * @returns {void}
-   */
-  function selectNode(node) {
-    if (localState.selectedNode?.id === node.id) {
-      closeNodeDetail();
-      return;
-    }
-    localState.selectedNode = node;
-    updateSelectedClass();
-
-    const frag = document.createDocumentFragment();
-    const head = element("div", "inline-roadmap__detail-head");
-    head.append(
-      element("span", "badge inline-roadmap__detail-level", getNodeLevelLabel(node)),
-      element("strong", "inline-roadmap__detail-name", node.name),
-    );
-    const closeDetail = element("button", "inline-roadmap__detail-close", "×");
-    closeDetail.type = "button";
-    closeDetail.setAttribute("aria-label", "Đóng chi tiết mục kiến thức");
-    closeDetail.addEventListener("click", closeNodeDetailAndFocus);
-    head.append(closeDetail);
-    frag.append(head);
-
-    if (node.outcome) {
-      const outcome = element("p", "inline-roadmap__detail-outcome");
-      outcome.append(element("strong", "", "Đầu ra: "), node.outcome);
-      frag.append(outcome);
-    } else if (node.isRoot) {
-      frag.append(
-        element(
-          "p",
-          "inline-roadmap__detail-outcome",
-          "Đây là chủ đề nghiên cứu mục tiêu. Các nhánh bên phải là kiến thức nền cần chuẩn bị theo thứ tự mũi tên.",
-        ),
-      );
-    }
-
-    if (node.subjects.length > 0) {
-      const subjectsWrap = element("div", "inline-roadmap__detail-subjects");
-      subjectsWrap.append(element("span", "inline-roadmap__detail-sublabel", "Môn gợi ý:"));
-      for (const subject of node.subjects) {
-        subjectsWrap.append(createSubjectBadge(subject, courseCodes));
-      }
-      frag.append(subjectsWrap);
-    }
-
-    detailPanel.replaceChildren(frag);
-    detailPanel.hidden = false;
+  /** Tính chiều cao cần thiết sau khi vừa chiều ngang trên thiết bị nhỏ. @returns {void} */
+  function updateViewportHeight() {
+    const { minX, minY, maxX, maxY } = localState.bounds;
+    const width = viewport.clientWidth;
+    const padding = INLINE_CONFIG.FIT_PADDING * 2;
+    const widthScale = Math.min(1, Math.max(1, width - padding) / (maxX - minX));
+    localState.width = width;
+    viewport.style.setProperty("--inline-roadmap-height", Math.ceil((maxY - minY) * widthScale + padding) + "px");
   }
 
-
-  /** Ẩn chi tiết và xóa trạng thái chọn. @returns {void} */
-  function closeNodeDetail() {
-    localState.selectedNode = null;
-    detailPanel.hidden = true;
-    updateSelectedClass();
+  /** Tính lại khung sơ đồ khi chiều rộng khả dụng thay đổi. @returns {void} */
+  function handleViewportResize() {
+    if (!localState.bounds || localState.width === viewport.clientWidth || !viewport.clientWidth) return;
+    updateViewportHeight();
+    if (!localState.manualView) fitToViewport();
   }
 
-  /** Đóng chi tiết và trả focus về ô vừa chọn. @returns {void} */
-  function closeNodeDetailAndFocus() {
-    const trigger = localState.selectedNode?.domElement?.querySelector(".inline-roadmap__card");
-    closeNodeDetail();
-    trigger?.focus();
-  }
-
-  /**
-   * Dùng Escape để đóng chi tiết khi focus đang ở trong panel.
-   * @param {KeyboardEvent} event Sự kiện bàn phím.
-   * @returns {void}
-   */
-  function handleDetailKey(event) {
-    if (event.key !== "Escape") return;
-    event.preventDefault();
-    event.stopPropagation();
-    closeNodeDetailAndFocus();
-  }
-
-  /**
-   * Đồng bộ lớp CSS đánh dấu node đang được chọn.
-   * @returns {void}
-   */
-  function updateSelectedClass() {
-    for (const el of nodesLayer.querySelectorAll(".inline-roadmap__node--selected")) {
-      el.classList.remove("inline-roadmap__node--selected");
-      el.querySelector(".inline-roadmap__card").setAttribute("aria-expanded", "false");
-    }
-    if (localState.selectedNode?.domElement) {
-      localState.selectedNode.domElement.classList.add("inline-roadmap__node--selected");
-      localState.selectedNode.domElement.querySelector(".inline-roadmap__card").setAttribute("aria-expanded", "true");
-    }
-  }
-
-  /**
-   * Căn vừa toàn bộ sơ đồ đang mở vào kích thước hiện tại của viewport inline.
-   * @returns {void}
-   */
+  /** Căn vừa toàn bộ sơ đồ đang mở vào khung. @returns {void} */
   function fitToViewport() {
     if (!localState.bounds) return;
     const vw = viewport.clientWidth;
@@ -359,12 +271,13 @@ export function createInlineRoadmapDrawer(entry, options) {
     const { minX, minY, maxX, maxY } = localState.bounds;
     const contentW = Math.max(1, maxX - minX);
     const contentH = Math.max(1, maxY - minY);
-    const pad = 28;
+    const pad = INLINE_CONFIG.FIT_PADDING;
     const scaleX = (vw - pad * 2) / contentW;
     const scaleY = (vh - pad * 2) / contentH;
     localState.scale = Math.max(INLINE_CONFIG.MIN_ZOOM, Math.min(1, scaleX, scaleY));
     localState.panX = (vw - contentW * localState.scale) / 2 - minX * localState.scale;
     localState.panY = (vh - contentH * localState.scale) / 2 - minY * localState.scale;
+    localState.manualView = false;
     applyTransform();
   }
 
@@ -385,7 +298,9 @@ export function createInlineRoadmapDrawer(entry, options) {
     localState.panX = cx - (cx - localState.panX) * ratio;
     localState.panY = cy - (cy - localState.panY) * ratio;
     localState.scale = next;
+    localState.manualView = true;
     applyTransform();
+    saveView();
   }
 
   /**
@@ -408,6 +323,7 @@ export function createInlineRoadmapDrawer(entry, options) {
     let pinchWorldX = 0;
     let pinchWorldY = 0;
 
+    /** Đọc khoảng cách và trung điểm giữa hai con trỏ. @returns {{dist: number, midX: number, midY: number}} Tọa độ và khoảng cách. */
     function getPinchGeometry() {
       const [p1, p2] = [...activePointers.values()];
       const rect = viewport.getBoundingClientRect();
@@ -417,6 +333,13 @@ export function createInlineRoadmapDrawer(entry, options) {
       return { dist, midX, midY };
     }
 
+    /**
+     * Bắt đầu thao tác kéo sơ đồ với một con trỏ.
+     * @param {number} pointerId Mã con trỏ.
+     * @param {{x: number, y: number}} pos Tọa độ hiện tại.
+     * @param {boolean} [alreadyMoved=false] Đã kéo từ thao tác chụm hay chưa.
+     * @returns {void}
+     */
     function startSinglePan(pointerId, pos, alreadyMoved = false) {
       localState.isDragging = true;
       localState.pointerId = pointerId;
@@ -470,6 +393,7 @@ export function createInlineRoadmapDrawer(entry, options) {
         localState.scale = nextScale;
         localState.panX = midX - pinchWorldX * nextScale;
         localState.panY = midY - pinchWorldY * nextScale;
+        localState.manualView = true;
         applyTransform();
         return;
       }
@@ -491,10 +415,16 @@ export function createInlineRoadmapDrawer(entry, options) {
       if (localState.moved) {
         localState.panX = localState.originPanX + dx;
         localState.panY = localState.originPanY + dy;
+        localState.manualView = true;
         applyTransform();
       }
-    });
+    }, { signal: listeners.signal });
 
+    /**
+     * Kết thúc thao tác kéo/chụm và lưu khung nhìn đã chỉnh.
+     * @param {PointerEvent} event Sự kiện nhấc hoặc hủy con trỏ.
+     * @returns {void}
+     */
     const endDrag = (event) => {
       if (event?.pointerId !== undefined) {
         activePointers.delete(event.pointerId);
@@ -511,9 +441,8 @@ export function createInlineRoadmapDrawer(entry, options) {
         localState.isDragging = false;
         localState.pointerId = null;
         viewport.classList.remove("inline-roadmap__viewport--dragging");
-        window.setTimeout(() => {
-          localState.moved = false;
-        }, 200);
+        if (localState.manualView) saveView();
+        localState.moved = false;
         return;
       }
 
@@ -522,57 +451,58 @@ export function createInlineRoadmapDrawer(entry, options) {
       localState.pointerId = null;
       viewport.classList.remove("inline-roadmap__viewport--dragging");
       if (localState.moved) {
-        window.setTimeout(() => {
-          localState.moved = false;
-        }, 60);
+        saveView();
+        localState.moved = false;
       }
     };
 
-    window.addEventListener("pointerup", endDrag);
-    window.addEventListener("pointercancel", endDrag);
+    window.addEventListener("pointerup", endDrag, { signal: listeners.signal });
+    window.addEventListener("pointercancel", endDrag, { signal: listeners.signal });
   }
 
   return {
     element: drawer,
     mount,
-    refit: fitToViewport,
+    dispose,
   };
 }
 
 /**
- * Chuyển chủ đề nguồn thành cây node mở sẵn toàn bộ các nhánh (collapsed: false).
+ * Chuyển chủ đề nguồn thành cây và khôi phục trạng thái các nhánh đã thu gọn.
  * @param {object} topic Chủ đề nguồn từ research-data.json.
- * @param {number} instanceId Mã phiên bản drawer để tránh trùng ID node.
+ * @param {Set<number>} collapsed Chỉ số nhánh đã thu gọn theo thứ tự trong cây nguồn.
  * @returns {object} Node gốc của cây lộ trình.
  */
-function buildExpandedTree(topic, instanceId) {
+function buildExpandedTree(topic, collapsed) {
   let counter = 1;
   const root = {
-    id: `inline_${instanceId}_root`,
+    id: 0,
     name: topic.name,
     depth: 0,
     isRoot: true,
     collapsed: false,
-    outcome: "",
-    subjects: [],
     children: [],
   };
 
-  function convert(kw, depth, parent) {
+  /**
+   * Chuyển một mục kiến thức và các mục con sang cây vẽ.
+   * @param {object} kw Mục kiến thức nguồn.
+   * @param {number} depth Độ sâu theo cột.
+   * @returns {object} Node của cây vẽ.
+   */
+  function convert(kw, depth) {
+    const id = counter++;
     const node = {
-      id: `inline_${instanceId}_${counter++}`,
+      id,
       name: kw.name || "",
       depth,
       isRoot: false,
-      collapsed: false,
-      outcome: kw.outcome || "",
-      subjects: Array.isArray(kw.subjects) ? kw.subjects : [],
-      parent,
+      collapsed: collapsed.has(id),
       children: [],
     };
     if (Array.isArray(kw.children)) {
       for (const child of kw.children) {
-        node.children.push(convert(child, depth + 1, node));
+        node.children.push(convert(child, depth + 1));
       }
     }
     return node;
@@ -580,7 +510,7 @@ function buildExpandedTree(topic, instanceId) {
 
   const keywords = Array.isArray(topic.keywords) ? topic.keywords : [];
   for (const kw of keywords) {
-    root.children.push(convert(kw, 1, root));
+    root.children.push(convert(kw, 1));
   }
   return root;
 }
@@ -593,6 +523,7 @@ function buildExpandedTree(topic, instanceId) {
 function collectVisible(rootNode) {
   const visibleNodes = [];
   const links = [];
+  /** Duyệt nhánh đang hiện. @param {object} node Node hiện tại. @returns {void} */
   function walk(node) {
     visibleNodes.push(node);
     if (!node.collapsed && node.children.length > 0) {
@@ -656,6 +587,7 @@ function positionRows(rootNode, columns) {
   centerParents(rootNode);
 }
 
+/** Tính chiều cao tối thiểu cho nhánh. @param {object} node Gốc của nhánh. @returns {number} Chiều cao. */
 function computeSpan(node) {
   let childrenSpan = 0;
   if (!node.collapsed) {
@@ -665,6 +597,12 @@ function computeSpan(node) {
   return node.span;
 }
 
+/**
+ * Xếp các nhánh con từ trên xuống và căn node cha theo tâm các nhánh con.
+ * @param {object} node Gốc của nhánh.
+ * @param {number} startY Tọa độ trên cùng của vùng dành cho nhánh.
+ * @returns {void}
+ */
 function assignRows(node, startY) {
   if (node.collapsed || !node.children.length) {
     node.y = startY + node.span / 2;
@@ -678,6 +616,7 @@ function assignRows(node, startY) {
   node.y = (node.children[0].y + node.children[node.children.length - 1].y) / 2;
 }
 
+/** Tách các node bị chồng lấn trong từng cột. @param {object[][]} columns Danh sách cột. @returns {void} */
 function resolveOverlaps(columns) {
   for (const col of columns) {
     const ordered = [...col].sort((a, b) => a.y - b.y);
@@ -691,6 +630,12 @@ function resolveOverlaps(columns) {
   }
 }
 
+/**
+ * Dời cả nhánh theo chiều dọc.
+ * @param {object} node Gốc của nhánh.
+ * @param {number} offset Khoảng cách theo trục dọc.
+ * @returns {void}
+ */
 function shiftSubtree(node, offset) {
   node.y += offset;
   if (!node.collapsed) {
@@ -698,6 +643,7 @@ function shiftSubtree(node, offset) {
   }
 }
 
+/** Căn lại node cha sau khi tránh chồng lấn. @param {object} node Gốc của nhánh. @returns {void} */
 function centerParents(node) {
   if (node.collapsed || !node.children.length) return;
   for (const child of node.children) centerParents(child);
@@ -753,21 +699,10 @@ function drawBezierLinks(group, links, markerId) {
   group.replaceChildren(frag);
 }
 
+/** Lấy lớp CSS theo cấp của node. @param {object} node Node đang dựng. @returns {string} Lớp CSS. */
 function getNodeLevelClass(node) {
   if (node.isRoot) return "inline-roadmap__node--root";
   if (node.depth === 1) return "inline-roadmap__node--pillar";
   if (!node.children.length) return "inline-roadmap__node--leaf";
   return "inline-roadmap__node--intermediate";
-}
-
-/**
- * Lấy nhãn cấp kiến thức.
- * @param {object} node Ô chủ đề hoặc kiến thức.
- * @returns {string} Nhãn tiếng Việt của cấp kiến thức.
- */
-function getNodeLevelLabel(node) {
-  if (node.isRoot) return "Chủ đề mục tiêu";
-  if (node.depth === 1) return "Trụ cột kiến thức";
-  if (!node.children.length) return "Kiến thức nền gốc";
-  return "Kiến thức trung gian";
 }
