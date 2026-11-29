@@ -979,3 +979,38 @@ Kết quả kiểm tra local: JSON có 16 hồ sơ; cú pháp các module JavaSc
 Nhóm trưởng cho phép đưa bản hiện hành lên integration/job-3 và cập nhật main. Kiểm tra remote trước xuất bản: main 265b389, integration/job-2 741e5af; SHA PR #6/#7/#8 vẫn khớp nguồn đã ghi. Không merge chồng lại hoặc tự đóng PR cũ. Bản công bố gồm code đã tích hợp, sửa logo dark, lịch sử và task Job 3; không có job-history hoặc bản tổng quan local trong repo. README/CONTRIBUTING/AGENTS ưu tiên Job 3; hướng dẫn Job 2 giữ lịch sử.
 
 Giới hạn nghiệm thu vẫn giữ nguyên: kiểm tra logic/cú pháp/cấu trúc đạt; chưa xác nhận đầy đủ browser/axe/Lighthouse mới. Cho phép xuất bản không đồng nghĩa mọi tiêu chí nghiệm thu đã pass. Trạng thái đẩy/commit thực tế được xác minh bằng remote sau thao tác; xem nhánh integration/job-3/main trên GitHub. Không deploy riêng trong lượt này.
+
+## Bản ghép Job 4 — PR #10 và #11
+
+Bản duyệt local trên `review/job4-hai-detsu`, ngày 29/11/2026. Nhánh backup `backup/job4-base-before-hai-detsu` trỏ tới `ba1553345e5cde974db2fc1df901a3a89ecdfaf9`. Muốn đối chiếu bản nền, mở worktree `review-job4-hai` hoặc tạo worktree riêng từ nhánh backup.
+
+| Mốc | Commit | Nội dung |
+|---|---|---|
+| Hải, PR #10 | `65cc5e80040359ce1758ca2509be8b17a0d83ac0` | Nhận commit gốc bổ sung Môn học, Về chúng tôi, hero, menu và liên kết môn. |
+| DetsuGod, PR #11 | Nguồn `8fed2c961a65e80f5e3a30872ce30c1eb02b809a`, commit tích hợp `9825ded` | Giữ tác giả và thiết kế thẻ, hồ sơ ba tab, avatar. Xử lý xung đột trong code hồ sơ và JSON bằng dữ liệu nghiên cứu/lab mới từ bản nền. |
+| Tương thích sau tích hợp | `d599520` | Khôi phục bộ lọc nhiều nhóm và chi tiết node inline. Liên kết đến môn theo mã có trong danh mục, giữ URL sai để hiện thông báo sau khi tải lại. Chỉnh menu hẹp và tương phản theo kết quả đo. |
+
+Tab Nghiên cứu dùng module chuẩn hóa chung với pop-up Scholar. Hồ sơ thầy Nguyễn Tấn Cầm đọc 351 trích dẫn từ bộ số liệu mới thay cho 325 ở JSON PR #11. Tab chỉ hiện khi có nội dung, gồm trường hợp hồ sơ chỉ có lab. Hai JSON nghiên cứu và giảng viên khớp Git với `job4-base`. Danh mục bổ sung có 78 môn và bao phủ toàn bộ mã gợi ý hiện hữu.
+
+| Kiểm tra local | Kết quả |
+|---|---|
+| Edge Chromium và Playwright | 70 trường hợp từ 7 trang, 5 chiều rộng 320/375/768/1024/1440 và 2 theme đạt kiểm tra tràn ngang, menu, ảnh và H1. Chụp 56 ảnh nguồn/bản ghép. |
+| Luồng chính | Mở đủ 37 roadmap với 234 mục, 16 hồ sơ, lọc nhóm OR và phân trang 12 mục, mở trực tiếp môn tại root và `/ie104/`, tab bằng bàn phím, email alias và URL sai. Không có lỗi JavaScript chưa bắt. |
+| Dữ liệu thiếu hoặc lỗi | Thử hồ sơ chỉ có lab, hồ sơ thiếu nghiên cứu, tải giảng viên lỗi, danh mục môn rỗng/sai JSON và ảnh hỏng. Mã môn không có trong danh mục giữ dạng văn bản. |
+| Kiểm tra tự động | `node --check`, `git diff --check` và html-validate cho bảy trang đạt. Axe theo WCAG 2/2.1 A và AA không báo vi phạm trong 14 lượt quét. Kiểm tra tải CSS và bố cục trên Edge. CSS validator độc lập, W3C chính thức, Firefox và thiết bị thật chưa được xác nhận. |
+
+Lighthouse mobile chạy một lượt mỗi trang qua Edge headless, giao diện sáng, server local. Kết quả là số đo của lượt này.
+
+| Trang | Performance | Accessibility | Best Practices | SEO |
+|---|---:|---:|---:|---:|
+| Trang chủ | 75 | 100 | 100 | 100 |
+| Khám phá | 68 | 100 | 100 | 100 |
+| Chi tiết roadmap | 89 | 96 | 100 | 100 |
+| Danh bạ | 93 | 100 | 100 | 100 |
+| Hồ sơ | 92 | 100 | 100 | 100 |
+| Môn học | 85 | 100 | 100 | 100 |
+| Về chúng tôi | 100 | 100 | 100 | 100 |
+
+Trang chủ, Khám phá, chi tiết roadmap và Môn học dưới mốc Performance 90. Bản này dùng để duyệt tích hợp giao diện và chức năng.
+
+[Ảnh đối chiếu bảy trang](minh-chung-giao-dien/job4-hai-detsu/) có cặp `source-*` từ PR phụ trách và `candidate-*` từ bản ghép. [JOB-4.md](../JOB-4.md) ghi lịch sử theo thành viên và cách tự kiểm tra. Trạng thái của bản ghép là local, chờ nhóm trưởng duyệt.

@@ -18,3 +18,19 @@ Bản này tích hợp [PR #9 của Hải](https://github.com/liem-2006/ie104/pu
 - Cách sắp xếp đếm năm trường có dữ liệu hợp lệ gồm Scholar, ORCID, h-index, số công bố và số trích dẫn. Sau khi lọc và sắp xếp, trang vẫn hiển thị tối đa 12 chủ đề mỗi trang.
 
 Để xem các thay đổi, mở **Khám phá**, thử tìm tên giảng viên, xem pop-up, mở **Xem lộ trình** rồi chọn một ô kiến thức có môn gợi ý. Sau đó mở hồ sơ giảng viên để đối chiếu số liệu và thử chuyển sang giao diện tối.
+
+## Bản ghép PR #10 và #11 để nhóm trưởng duyệt
+
+Bản thử nằm trên nhánh local `review/job4-hai-detsu`. Phần dưới ghi tiếp lịch sử sau bản nền `job4-base`.
+
+| Phần | Đóng góp của thành viên | Chỉnh sửa khi ghép |
+|---|---|---|
+| Trang chủ, menu, Về chúng tôi | Hải thêm ảnh UIT ở trang chủ, menu bốn mục và trang giới thiệu nhóm. | Chỉnh khoảng cách menu ở dưới 360px và tăng tương phản cho một số nhãn ở sáng/tối. |
+| Khám phá, roadmap, Môn học | Hải chỉnh thẻ và màu cấp kiến thức, thêm danh mục 78 môn, bộ lọc và khung đọc, liên kết từ roadmap sang môn và từ môn về đề tài. | Khôi phục chọn nhiều nhóm và bấm node inline để xem mô tả. Cả ba chế độ xem môn gợi ý dùng chung cách kiểm tra mã và tạo liên kết. |
+| Danh bạ và hồ sơ | DetsuGod thiết kế thẻ danh bạ, phần đầu hồ sơ, ba tab và ảnh thầy Nguyễn Tấn Cầm. | Tab Nghiên cứu lấy dữ liệu đã chuẩn hóa như pop-up Scholar, gồm chỉ số, nguồn/ngày, Scholar, ORCID và lab. Tab hỗ trợ phím mũi tên, Home và End. |
+
+`data/lecturers.json` và `data/research-data.json` lấy từ `job4-base`, giữ đủ 16 hồ sơ, 37 chủ đề và 234 mục kiến thức. `data/courses.json` lấy từ PR Hải. Mọi mã gợi ý trong roadmap hiện có đều tra được trong danh mục. Mã ngoài danh mục hiển thị dưới dạng văn bản. Đường dẫn có mã sai hiển thị thông báo khi mở lần đầu và tải lại.
+
+Mở thư mục worktree `review-job4-hai-detsu` bằng Live Server, hoặc chạy `python -m http.server 8924 --bind 127.0.0.1` từ thư mục đó khi cổng còn trống. Bản thử của đợt này tại [localhost](http://127.0.0.1:8924/). Từ Khám phá, mở lộ trình inline, bấm một node có môn gợi ý và mở môn. Từ danh bạ, mở hồ sơ Nguyễn Tấn Cầm, thử các tab và đối chiếu với pop-up Scholar.
+
+[Xem ảnh đối chiếu](idea/minh-chung-giao-dien/job4-hai-detsu/) và [kết quả nghiệm thu tích hợp](idea/ke-hoach-tich-hop-sua-loi.md#bản-ghép-job-4--pr-10-và-11).
