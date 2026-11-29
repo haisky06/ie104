@@ -1,5 +1,6 @@
 /** @file Tra cứu học phần UIT theo tầng kiến thức trên desktop và mobile. */
 import { loadJson, loadResearch, flattenTopics, topicUrl, searchText, element } from "./data.js";
+import { createPageHistory } from "./page-history.js";
 
 const TIERS = [
   { id: "foundation", source: "Đại cương", label: "Nền tảng tiên quyết" },
@@ -18,6 +19,7 @@ document.addEventListener("DOMContentLoaded", initCoursesPage);
 
 /** Nạp dữ liệu, dựng danh mục và mở đúng học phần theo URL. @returns {Promise<void>} */
 async function initCoursesPage() {
+  const pageHistory = createPageHistory("courses", readCourseHistory);
   try {
     const [raw, research] = await Promise.all([
       loadJson("courses.json"),
@@ -30,9 +32,21 @@ async function initCoursesPage() {
       document.getElementById("course-tier").add(new Option(tier.label, tier.id));
     }
     const requestedCode = restoreUrlState();
+    const saved = pageHistory.state;
+    if (saved) restoreCourseHistory(saved);
     bindEvents();
-    renderWorkspace(requestedCode);
-    if (requestedCode && requestedCode === state.selectedCode) {
+    renderWorkspace(requestedCode, Boolean(saved));
+    if (saved) {
+      const details = document.querySelectorAll("#course-reader details");
+      for (const index of saved.readerSections || []) {
+        if (details[index]) details[index].open = true;
+      }
+      if (saved.descriptionExpanded) document.querySelector(".course-reader__more")?.click();
+      for (const [tier, top] of Object.entries(saved.tierScroll || {})) {
+        const list = document.getElementById("list-" + tier);
+        if (list && Number.isFinite(top)) list.scrollTop = top;
+      }
+    } else if (requestedCode && requestedCode === state.selectedCode) {
       const button = document.getElementById("course-" + requestedCode);
       if (button && button.getBoundingClientRect().top >= window.innerHeight) {
         button.scrollIntoView({ block: "center" });
@@ -42,7 +56,40 @@ async function initCoursesPage() {
     document.getElementById("courses-status").hidden = false;
     document.getElementById("courses-status").textContent =
       "Không thể tải dữ liệu môn học. Hãy tải lại trang để thử lại.";
+  } finally {
+    pageHistory.restore();
   }
+}
+
+/** Lưu phần trạng thái danh mục nằm ngoài URL. @returns {object} Trạng thái khung đọc. */
+function readCourseHistory() {
+  const tierScroll = {};
+  for (const tier of state.openTiers) {
+    tierScroll[tier] = document.getElementById("list-" + tier)?.scrollTop || 0;
+  }
+  const readerSections = [];
+  const sections = document.querySelectorAll("#course-reader details");
+  for (let index = 0; index < sections.length; index++) {
+    if (sections[index].open) readerSections.push(index);
+  }
+  return {
+    openTiers: [...state.openTiers],
+    selectedCode: state.selectedCode,
+    filtersOpen: !document.getElementById("courses-filters").hidden,
+    tierScroll,
+    readerSections,
+    descriptionExpanded: document.querySelector('.course-reader__more[aria-expanded="true"]') !== null,
+  };
+}
+
+/** Khôi phục vùng đọc và các tầng đã mở. @param {object} saved Trạng thái đã lưu. @returns {void} */
+function restoreCourseHistory(saved) {
+  if (Array.isArray(saved.openTiers)) {
+    state.openTiers = new Set(saved.openTiers.filter((id) => TIERS.some((tier) => tier.id === id)));
+  }
+  if (typeof saved.selectedCode === "string") state.selectedCode = saved.selectedCode;
+  document.getElementById("courses-filters").hidden = !saved.filtersOpen;
+  document.getElementById("courses-filter-toggle").setAttribute("aria-expanded", String(saved.filtersOpen));
 }
 
 /**
@@ -298,9 +345,10 @@ function matchesFilter(course) {
 /**
  * Lọc danh mục, tính số môn theo tầng và kiểm tra liên kết trực tiếp lúc tải trang.
  * @param {string|null} [requestedCode=null] Mã từ URL, kể cả chuỗi rỗng nếu tham số code bị bỏ trống.
+ * @param {boolean} [restoring=false] Có giữ trạng thái vùng đọc đang đóng hay không.
  * @returns {void}
  */
-function renderWorkspace(requestedCode = null) {
+function renderWorkspace(requestedCode = null, restoring = false) {
   state.filtered = state.courses.filter(matchesFilter);
   const groups = TIERS.map((tier) => ({
     tier, courses: state.filtered.filter((course) => course.tierId === tier.id),
@@ -309,9 +357,11 @@ function renderWorkspace(requestedCode = null) {
   const missingCode = requestedCode !== null && !state.courses.some((course) => course.code === requestedCode);
   const excludedCode = requestedCode !== null && !missingCode &&
     !state.filtered.some((course) => course.code === requestedCode);
-  const selected = missingCode || excludedCode ? undefined : state.filtered.find((course) => course.code === state.selectedCode)
-    || groups.find((group) => state.openTiers.has(group.tier.id))?.courses[0]
-    || groups[0]?.courses[0];
+  let selected = state.filtered.find((course) => course.code === state.selectedCode);
+  if (missingCode || excludedCode) selected = undefined;
+  else if (!selected && !restoring) {
+    selected = groups.find((group) => state.openTiers.has(group.tier.id))?.courses[0] || groups[0]?.courses[0];
+  }
   state.selectedCode = selected?.code || "";
   // Giữ các tầng người dùng đang mở còn có môn học, đồng thời luôn mở tầng chứa môn đang chọn.
   const validTierIds = new Set(groups.map((group) => group.tier.id));

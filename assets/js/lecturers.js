@@ -17,6 +17,7 @@ import {
   createGroupTags,
   getScrollBehavior,
 } from "./data.js";
+import { createPageHistory } from "./page-history.js";
 
 /** Số lượng giảng viên tối đa trên 1 trang (3 hàng x 3 cột trên desktop). */
 const PAGE_SIZE = 9;
@@ -33,6 +34,7 @@ document.addEventListener("DOMContentLoaded", initLecturers);
  * @returns {Promise<void>} Promise hoàn tất khởi tạo trang.
  */
 async function initLecturers() {
+  const pageHistory = createPageHistory("lecturers", () => ({}));
   try {
     const [research, people] = await Promise.all([loadResearch(), loadLecturers()]);
     // Sắp xếp danh bạ theo tên riêng tiếng Việt A–Z trước khi lọc và phân trang.
@@ -53,6 +55,8 @@ async function initLecturers() {
   } catch {
     document.getElementById("lecturers-status").textContent =
       "Không thể tải danh bạ. Hãy tải lại trang để thử lại.";
+  } finally {
+    pageHistory.restore();
   }
 }
 

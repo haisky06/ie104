@@ -12,6 +12,7 @@ import {
   renderPageMessage,
   resolveGroupTone,
 } from "./data.js";
+import { createPageHistory } from "./page-history.js";
 /**
  * @file topic-detail.js
  * @description Trực quan hóa Lộ trình nghiên cứu dạng Sơ đồ tư duy (Interactive Mind Map)
@@ -125,6 +126,7 @@ document.addEventListener("DOMContentLoaded", initTopicDetailPage);
  * @returns {Promise<void>} Hoàn tất khởi tạo hoặc hiển thị trạng thái lỗi.
  */
 async function initTopicDetailPage() {
+  const pageHistory = createPageHistory("topic-detail", readDetailHistory);
   state.lastViewportWidth = window.innerWidth;
 
   try {
@@ -149,8 +151,15 @@ async function initTopicDetailPage() {
     initToolbarControls();
     initDrawerEvents();
     renderCardsView(found.topic);
-    // Mở Sơ đồ khi tải chủ đề ở mọi kích thước màn hình.
-    showMap();
+    const openSections = pageHistory.state?.openSections;
+    if (Array.isArray(openSections)) {
+      const sections = document.querySelectorAll("details.knowledge-section");
+      for (const index of openSections) {
+        if (sections[index]) sections[index].open = true;
+      }
+    }
+    if (pageHistory.state?.view === "cards") showCards();
+    else showMap();
   } catch {
     // Chỉ hiện thông báo cho người dùng, không để console đỏ (tiêu chí "console sạch").
     renderErrorMessage("Không thể tải dữ liệu chủ đề. Hãy tải lại trang để thử lại.");
@@ -158,7 +167,18 @@ async function initTopicDetailPage() {
     // Công bố nội dung sau một lần cập nhật, tránh xê dịch các placeholder khi JSON tới.
     document.getElementById("main-content")?.removeAttribute("aria-busy");
     document.getElementById("topic-load-status")?.remove();
+    pageHistory.restore();
   }
+}
+
+/** Đọc chế độ roadmap và các mục danh sách đang mở. @returns {{view: string, openSections: number[]}} Trạng thái xem. */
+function readDetailHistory() {
+  const openSections = [];
+  const sections = document.querySelectorAll("details.knowledge-section");
+  for (let index = 0; index < sections.length; index++) {
+    if (sections[index].open) openSections.push(index);
+  }
+  return { view: state.activeView, openSections };
 }
 
 /**

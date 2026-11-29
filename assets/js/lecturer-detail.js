@@ -17,9 +17,9 @@ import {
   createPaginationNav,
   createGroupTags,
   getScrollBehavior,
-  countTopicNodes,
   extractLecturerScholarInfo,
 } from "./data.js";
+import { createPageHistory } from "./page-history.js";
 
 /** Số lượng chủ đề tối đa trên một trang trong hồ sơ giảng viên. */
 const TOPIC_PAGE_SIZE = 10;
@@ -35,6 +35,7 @@ document.addEventListener("DOMContentLoaded", initProfile);
  */
 async function initProfile() {
   const main = document.getElementById("main-content");
+  const pageHistory = createPageHistory("lecturer-detail", readProfileHistory);
   try {
     const [research, lecturers] = await Promise.all([loadResearch(), loadLecturers()]);
     const emailParam = new URLSearchParams(location.search).get("email");
@@ -55,7 +56,7 @@ async function initProfile() {
     const allTopics = flattenTopics(research);
     const related = allTopics.filter((entry) => matchesTopicEmail(entry, email));
 
-    renderProfile(lecturer, related, groups);
+    renderProfile(lecturer, related, groups, pageHistory.state);
   } catch {
     renderPageMessage(
       main,
@@ -67,7 +68,16 @@ async function initProfile() {
     // Luôn giải phóng trạng thái tải và thông báo loading kể cả khi lỗi hoặc không tìm thấy.
     main.removeAttribute("aria-busy");
     document.getElementById("profile-load-status")?.remove();
+    pageHistory.restore();
   }
+}
+
+/** Đọc tab và trang chủ đề hiện tại. @returns {{tab: string|undefined, topicPage: number}} Trạng thái hồ sơ. */
+function readProfileHistory() {
+  return {
+    tab: document.querySelector('.profile-tabs [aria-selected="true"]')?.getAttribute("aria-controls"),
+    topicPage: topicCurrentPage,
+  };
 }
 
 /**
@@ -140,9 +150,10 @@ function section(title, id = "") {
  * @param {object} lecturer - Dữ liệu giảng viên.
  * @param {object[]} related - Danh sách chủ đề giảng viên hướng dẫn.
  * @param {object[]} groups - Danh sách nhóm nghiên cứu theo thứ tự nguồn.
+ * @param {object} [saved] - Tab và trang chủ đề của mục lịch sử hiện tại.
  * @returns {void} Không trả về giá trị.
  */
-function renderProfile(lecturer, related, groups) {
+function renderProfile(lecturer, related, groups, saved) {
   document.title = lecturer.name + " | UIT Discovery";
   const title = document.getElementById("profile-title");
   title.textContent = lecturer.name;
@@ -157,14 +168,15 @@ function renderProfile(lecturer, related, groups) {
 
   const overview = element("div", "profile-tab-panel__content");
   overview.append(hasProfileDetails(lecturer) ? createBiography(lecturer) : createMinimalProfileNote());
-  const quickFacts = createQuickFacts(related);
-  if (quickFacts) overview.append(quickFacts);
   const panels = [createProfileTab(tabs, "Tổng quan", "profile-overview", overview)];
 
   const research = createResearchPanel(lecturer);
   if (research) panels.push(createProfileTab(tabs, "Nghiên cứu", "profile-research", research));
 
-  topicCurrentPage = 1;
+  const pageLimit = Math.max(1, Math.ceil(related.length / TOPIC_PAGE_SIZE));
+  topicCurrentPage = Number.isInteger(saved?.topicPage)
+    ? Math.min(Math.max(saved.topicPage, 1), pageLimit)
+    : 1;
   if (related.length) {
     panels.push(createProfileTab(tabs, "Chủ đề", "profile-topics", createRelatedTopics(related)));
   }
@@ -173,6 +185,8 @@ function renderProfile(lecturer, related, groups) {
   tabs.addEventListener("keydown", handleProfileTabKey);
   card.append(tabs, ...panels);
   document.getElementById("profile-content").replaceChildren(card);
+  const activeTab = [...tabs.children].find((tab) => tab.getAttribute("aria-controls") === saved?.tab);
+  if (activeTab) selectProfileTab(activeTab);
 }
 
 
@@ -319,38 +333,6 @@ function createProfileHeader(lecturer, title, related, groups) {
   const avatarData = photoPath ? { ...lecturer, photo: { path: photoPath, alt: lecturer.name } } : lecturer;
   header.append(avatar(avatarData, "profile-header__avatar"), info);
   return header;
-}
-
-/**
- * Tạo khối quick-facts gồm 3 ô số liệu suy từ dữ liệu thật: số chủ đề hướng dẫn, tổng mục
- * kiến thức nền và số môn học gợi ý duy nhất (khử trùng lặp giữa các chủ đề bằng Set chung).
- * @param {object[]} related - Danh sách chủ đề giảng viên hướng dẫn (kèm nhóm nguồn).
- * @returns {HTMLElement|null} Khối section quick-facts; null khi không có chủ đề.
- */
-function createQuickFacts(related) {
-  if (!related.length) return null;
-
-  // Đếm mục kiến thức và gom môn gợi ý duy nhất qua toàn bộ chủ đề bằng Set chung (khử trùng).
-  const courses = new Set();
-  let nodeCount = 0;
-  for (const entry of related) {
-    const counts = countTopicNodes(entry.topic.keywords, courses);
-    nodeCount += counts.nodeCount;
-  }
-  const facts = [
-    { value: related.length, label: "chủ đề hướng dẫn" },
-    { value: nodeCount, label: "mục kiến thức nền" },
-    { value: courses.size, label: "môn học gợi ý" },
-  ];
-
-  const block = section("Tóm tắt hồ sơ");
-  const grid = element("dl", "metrics-grid profile-quick-facts");
-  grid.setAttribute("aria-label", "Tóm tắt hồ sơ giảng viên");
-  for (const fact of facts) {
-    grid.append(createMetricCard(fact.label, fact.value));
-  }
-  block.append(grid);
-  return block;
 }
 
 /**
