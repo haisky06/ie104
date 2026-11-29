@@ -280,10 +280,11 @@ export function avatar(lecturer, className) {
     // Ảnh chỉ từ HTTP(S); không nhận data/javascript hay file nội bộ máy.
     if (url) {
       const image = element("img");
-      image.src = url.href;
       image.alt = lecturer.photo.alt || lecturer.name;
       image.loading = "lazy";
+      image.referrerPolicy = "no-referrer";
       image.addEventListener("error", restoreInitials, { once: true });
+      image.src = url.href;
       box.replaceChildren(image);
     }
   }

@@ -4,7 +4,7 @@
       "name": "TS. Phan Thế Duy",
       "email": "duypt@uit.edu.vn",
       "photo": {
-        "path": "assets/images/lecturers/duypt-scholar.jpg",
+        "path": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=HFzbk7AAAAAJ&citpid=5",
         "sourceUrl": "https://scholar.google.com/citations?user=HFzbk7AAAAAJ"
       },
       "research": {
@@ -29,7 +29,7 @@
       "name": "PGS.TS. Nguyễn Tấn Cầm",
       "email": "camnt@uit.edu.vn",
       "photo": {
-        "path": "assets/images/lecturers/camnt-scholar.jpg",
+        "path": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=MVLSi5oAAAAJ&citpid=7",
         "sourceUrl": "https://scholar.google.com/citations?user=MVLSi5oAAAAJ"
       },
       "profile": {
@@ -87,7 +87,7 @@
       "name": "PGS. TS. Phạm Văn Hậu",
       "email": "haupv@uit.edu.vn",
       "photo": {
-        "path": "assets/images/lecturers/haupv-scholar.jpg",
+        "path": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=1QN7tM4AAAAJ&citpid=5",
         "sourceUrl": "https://scholar.google.com/citations?user=1QN7tM4AAAAJ"
       },
       "research": {
@@ -112,7 +112,7 @@
       "name": "PGS. TS. Lê Kim Hùng",
       "email": "hunglk@uit.edu.vn",
       "photo": {
-        "path": "assets/images/lecturers/hunglk-scholar.jpg",
+        "path": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=6bDvWw0AAAAJ&citpid=1",
         "sourceUrl": "https://scholar.google.com/citations?user=6bDvWw0AAAAJ"
       },
       "research": {
@@ -179,7 +179,7 @@
       "name": "TS. Đỗ Trọng Hợp",
       "email": "hopdt@uit.edu.vn",
       "photo": {
-        "path": "assets/images/lecturers/hopdt-scholar.jpg",
+        "path": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=x4fM0EIAAAAJ&citpid=1",
         "sourceUrl": "https://scholar.google.com/citations?user=x4fM0EIAAAAJ"
       },
       "research": {
@@ -198,6 +198,10 @@
     {
       "name": "PGS. TS. Nguyễn Đình Thuân",
       "email": "thuannd@uit.edu.vn",
+      "photo": {
+        "path": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=oRuMwaQAAAAJ&citpid=1",
+        "sourceUrl": "https://scholar.google.com/citations?user=oRuMwaQAAAAJ"
+      },
       "research": {
         "scholarUrl": "https://scholar.google.com/citations?user=oRuMwaQAAAAJ",
         "orcid": null,
@@ -219,6 +223,10 @@
     {
       "name": "TS. Trịnh Quang Việt (ĐH KTL)",
       "email": "tqviet@uel.edu.vn",
+      "photo": {
+        "path": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=fZRbLP0AAAAJ&citpid=1",
+        "sourceUrl": "https://scholar.google.com/citations?user=fZRbLP0AAAAJ"
+      },
       "research": {
         "scholarUrl": "https://scholar.google.com/citations?user=fZRbLP0AAAAJ",
         "orcid": null,
@@ -235,6 +243,10 @@
     {
       "name": "TS. Nguyễn Văn Kiệt",
       "email": "kietnv@uit.edu.vn",
+      "photo": {
+        "path": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=v3RSwOkAAAAJ&citpid=76",
+        "sourceUrl": "https://scholar.google.com/citations?user=v3RSwOkAAAAJ"
+      },
       "research": {
         "scholarUrl": "https://scholar.google.com/citations?user=v3RSwOkAAAAJ",
         "orcid": null,
@@ -256,6 +268,10 @@
     {
       "name": "TS. Nguyễn Tấn Hoàng Phước",
       "email": "phuocnth@uit.edu.vn",
+      "photo": {
+        "path": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=rzJ508cAAAAJ&citpid=2",
+        "sourceUrl": "https://scholar.google.com/citations?user=rzJ508cAAAAJ"
+      },
       "research": {
         "scholarUrl": "https://scholar.google.com/citations?user=rzJ508cAAAAJ",
         "orcid": null,
@@ -277,6 +293,10 @@
     {
       "name": "PGS. TS. Nguyễn Lưu Thùy Ngân",
       "email": "ngannlt@uit.edu.vn",
+      "photo": {
+        "path": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=VoTCbXYAAAAJ&citpid=1",
+        "sourceUrl": "https://scholar.google.com/citations?user=VoTCbXYAAAAJ"
+      },
       "research": {
         "scholarUrl": "https://scholar.google.com/citations?user=VoTCbXYAAAAJ",
         "orcid": "0000-0003-3931-849X",
@@ -298,6 +318,10 @@
     {
       "name": "TS. Đặng Văn Thìn",
       "email": "thindv@uit.edu.vn",
+      "photo": {
+        "path": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=5WKo838AAAAJ&citpid=2",
+        "sourceUrl": "https://scholar.google.com/citations?user=5WKo838AAAAJ"
+      },
       "research": {
         "scholarUrl": "https://scholar.google.com/citations?user=5WKo838AAAAJ",
         "orcid": null,
@@ -319,6 +343,10 @@
     {
       "name": "TS. Lê Duy Tân (ĐHQT)",
       "email": "ldtan@hcmiu.edu.vn",
+      "photo": {
+        "path": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=HuS8cg0AAAAJ&citpid=4",
+        "sourceUrl": "https://scholar.google.com/citations?user=HuS8cg0AAAAJ"
+      },
       "research": {
         "scholarUrl": "https://scholar.google.com/citations?user=HuS8cg0AAAAJ",
         "orcid": "0000-0001-6597-0209",
@@ -340,6 +368,10 @@
     {
       "name": "PGS. TS. Huỳnh Khả Tú (ĐHQG-HCM)",
       "email": "hktu@vnuhcm.edu.vn",
+      "photo": {
+        "path": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=e0kxB_EAAAAJ&citpid=5",
+        "sourceUrl": "https://scholar.google.com/citations?user=e0kxB_EAAAAJ"
+      },
       "research": {
         "scholarUrl": "https://scholar.google.com/citations?user=e0kxB_EAAAAJ",
         "orcid": null,
@@ -361,6 +393,10 @@
     {
       "name": "TS. Lê Thanh Tùng (ĐHKHTN)",
       "email": "lttung@fit.hcmus.edu.vn",
+      "photo": {
+        "path": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=MGeNXaMAAAAJ&citpid=1",
+        "sourceUrl": "https://scholar.google.com/citations?user=MGeNXaMAAAAJ"
+      },
       "research": {
         "scholarUrl": "https://scholar.google.com/citations?user=MGeNXaMAAAAJ",
         "orcid": null,
