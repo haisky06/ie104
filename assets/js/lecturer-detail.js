@@ -282,16 +282,6 @@ function handleProfileTabKey(event) {
 }
 
 /**
- * Xác định ảnh hồ sơ cục bộ theo email.
- * @param {object} lecturer - Dữ liệu giảng viên.
- * @returns {string|null} Đường dẫn ảnh hoặc null để hiển thị chữ cái.
- */
-function lecturerPhoto(lecturer) {
-  if (normalizeEmail(lecturer.email) === "camnt@uit.edu.vn") return "assets/images/lecturers/camnt.webp";
-  return null;
-}
-
-/**
  * Tạo các thẻ lĩnh vực nghiên cứu suy dẫn từ các chủ đề mà giảng viên hướng dẫn.
  * @param {object[]} related - Danh sách chủ đề liên quan của giảng viên.
  * @param {object[]} groups - Danh sách nhóm nghiên cứu theo thứ tự nguồn.
@@ -329,9 +319,7 @@ function createProfileHeader(lecturer, title, related, groups) {
     info.append(tags);
   }
 
-  const photoPath = lecturerPhoto(lecturer);
-  const avatarData = photoPath ? { ...lecturer, photo: { path: photoPath, alt: lecturer.name } } : lecturer;
-  header.append(avatar(avatarData, "profile-header__avatar"), info);
+  header.append(avatar(lecturer, "profile-header__avatar"), info);
   return header;
 }
 

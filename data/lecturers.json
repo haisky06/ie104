@@ -3,6 +3,10 @@
     {
       "name": "TS. Phan Thế Duy",
       "email": "duypt@uit.edu.vn",
+      "photo": {
+        "path": "assets/images/lecturers/duypt-scholar.jpg",
+        "sourceUrl": "https://scholar.google.com/citations?user=HFzbk7AAAAAJ"
+      },
       "research": {
         "scholarUrl": "https://scholar.google.com/citations?user=HFzbk7AAAAAJ",
         "orcid": "0000-0002-5945-3712",
@@ -24,6 +28,10 @@
     {
       "name": "PGS.TS. Nguyễn Tấn Cầm",
       "email": "camnt@uit.edu.vn",
+      "photo": {
+        "path": "assets/images/lecturers/camnt-scholar.jpg",
+        "sourceUrl": "https://scholar.google.com/citations?user=MVLSi5oAAAAJ"
+      },
       "profile": {
         "affiliation": "Khoa Khoa học và Kỹ thuật Thông tin, Trường Đại học Công nghệ Thông tin, ĐHQG-HCM",
         "bio": "Phó Giáo sư, Tiến sĩ ngành Công nghệ Thông tin, hiện là Phó Trưởng khoa Khoa Khoa học và Kỹ thuật Thông tin tại Trường Đại học Công nghệ Thông tin, ĐHQG-HCM. Hướng nghiên cứu chuyên sâu bao gồm an toàn thông tin thiết bị di động, phân tích phát hiện mã độc và ứng dụng học máy trong an ninh mạng.",
@@ -78,6 +86,10 @@
     {
       "name": "PGS. TS. Phạm Văn Hậu",
       "email": "haupv@uit.edu.vn",
+      "photo": {
+        "path": "assets/images/lecturers/haupv-scholar.jpg",
+        "sourceUrl": "https://scholar.google.com/citations?user=1QN7tM4AAAAJ"
+      },
       "research": {
         "scholarUrl": "https://scholar.google.com/citations?user=1QN7tM4AAAAJ",
         "orcid": null,
@@ -99,6 +111,10 @@
     {
       "name": "PGS. TS. Lê Kim Hùng",
       "email": "hunglk@uit.edu.vn",
+      "photo": {
+        "path": "assets/images/lecturers/hunglk-scholar.jpg",
+        "sourceUrl": "https://scholar.google.com/citations?user=6bDvWw0AAAAJ"
+      },
       "research": {
         "scholarUrl": "https://scholar.google.com/citations?user=6bDvWw0AAAAJ",
         "orcid": "0000-0002-2781-8043",
@@ -162,6 +178,10 @@
     {
       "name": "TS. Đỗ Trọng Hợp",
       "email": "hopdt@uit.edu.vn",
+      "photo": {
+        "path": "assets/images/lecturers/hopdt-scholar.jpg",
+        "sourceUrl": "https://scholar.google.com/citations?user=x4fM0EIAAAAJ"
+      },
       "research": {
         "scholarUrl": "https://scholar.google.com/citations?user=x4fM0EIAAAAJ",
         "orcid": "0000-0001-5997-4983",
