@@ -1014,3 +1014,21 @@ Lighthouse mobile chạy một lượt mỗi trang qua Edge headless, giao diệ
 Trang chủ, Khám phá, chi tiết roadmap và Môn học dưới mốc Performance 90. Bản này dùng để duyệt tích hợp giao diện và chức năng.
 
 [Ảnh đối chiếu bảy trang](minh-chung-giao-dien/job4-hai-detsu/) có cặp `source-*` từ PR phụ trách và `candidate-*` từ bản ghép. [JOB-4.md](../JOB-4.md) ghi lịch sử theo thành viên và cách tự kiểm tra. Trạng thái của bản ghép là local, chờ nhóm trưởng duyệt.
+
+
+## Job 4 — đồng bộ UX và khôi phục trạng thái khi quay lại
+
+Bản thử local `review/job4-hai-detsu`. Nhánh `backup/job4-before-ux` trỏ tới bản ghép trước chỉnh `f3ce180`. Có thể mở bản trước bằng worktree riêng từ nhánh backup.
+
+| Phần | Trước | Sau | Commit |
+|---|---|---|---|
+| Sơ đồ ở Khám phá | Bản ghép có mô tả khi bấm node, vùng đồ thị mobile cố định 300px. | Khôi phục xem nhanh theo PR Hải. Node tên là văn bản, nhánh mở/thu và zoom vẫn hoạt động. Chi tiết kiến thức và môn gợi ý nằm ở trang chi tiết. Ở 375px, cây sáu mục thử nghiệm có vùng đồ thị 76px, nút mở giữ vùng chạm cao 44px. | `85c9463` |
+| Bộ lọc | Chọn nhiều nhóm ngay từ mặc định. | Mặc định chọn đơn. Nút Chọn nhiều nhóm bật phép OR, tắt còn nhóm hợp lệ vừa chọn gần nhất. URL cũ chứa nhiều mã dùng mã hợp lệ đầu tiên khi mở mới. | `85c9463` |
+| Back và Forward | Quay lại sau khi dựng lại trang có thể mất vị trí cuộn hoặc nội dung đang mở. | Lưu theo từng mục history. Khám phá lưu bộ lọc, trang, cây mở, nhánh thu và góc nhìn. Chi tiết lưu tab và mục danh sách đang mở. Môn học lưu môn, tầng, bộ lọc mở, nội dung đọc và cuộn. Danh bạ giữ lọc/trang theo URL, hồ sơ giữ tab và trang chủ đề. | `54421e1`, `e4bfda7`, `85c9463` |
+| Khung giao diện | Môn học có viền trên nhấn đậm. Về chúng tôi có bảng màu riêng trên từng thẻ. | Dùng nền, viền và bo góc chung. Giữ vị trí khối. Giao diện hồ sơ theo ba tab của DetsuGod và giữ nguồn dữ liệu nghiên cứu đã chuẩn hóa. | `e4bfda7` |
+
+Edge và Playwright kiểm tra 70 tổ hợp trang/chiều rộng/theme tại 320/375/768/1024/1440px và 20 tổ hợp mở sơ đồ ngắn/dài. Không có tràn ngang hoặc lỗi JavaScript chưa bắt. Axe không báo vi phạm trong 16 trạng thái, gồm hai lượt quét khi mở sơ đồ inline. Kiểm tra cú pháp JS và html-validate cho bảy trang đạt. Đối chiếu đủ 37 chủ đề, 234 mục kiến thức, 16 hồ sơ và 78 môn. Ba JSON khớp bản ghép trước chỉnh.
+
+Thử Back và Forward tại `/ie104/` khi tắt BFCache. Bộ lọc và vị trí cuộn của Khám phá, danh bạ, danh sách kiến thức, tab hồ sơ và khung đọc môn được khôi phục. Bài kiểm tra Khám phá xác nhận giữ đồng thời chế độ chọn nhiều, hai nhóm, từ khóa, trang 2, nhánh đã thu, góc nhìn cây và vị trí cuộn sau Back. Thử thêm qua máy chủ kiểm thử loopback cho phép BFCache. Sự kiện pageshow có persisted=true và trạng thái xem được giữ. Chưa kiểm tra trên thiết bị thật, Firefox hoặc Safari.
+
+Ảnh trước/sau của [Khám phá mobile](minh-chung-giao-dien/job4-ux/after-topics.png), [Môn học](minh-chung-giao-dien/job4-ux/after-courses.png), [Về chúng tôi](minh-chung-giao-dien/job4-ux/after-about.png) và [hồ sơ](minh-chung-giao-dien/job4-ux/after-profile.png) lưu cùng thư mục. Lighthouse và W3C chính thức chưa chạy lại cho lượt chỉnh này. Bản đang chờ nhóm trưởng duyệt local.

@@ -34,3 +34,13 @@ Bản thử nằm trên nhánh local `review/job4-hai-detsu`. Phần dưới ghi
 Mở thư mục worktree `review-job4-hai-detsu` bằng Live Server, hoặc chạy `python -m http.server 8924 --bind 127.0.0.1` từ thư mục đó khi cổng còn trống. Bản thử của đợt này tại [localhost](http://127.0.0.1:8924/). Từ Khám phá, mở lộ trình inline, bấm một node có môn gợi ý và mở môn. Từ danh bạ, mở hồ sơ Nguyễn Tấn Cầm, thử các tab và đối chiếu với pop-up Scholar.
 
 [Xem ảnh đối chiếu](idea/minh-chung-giao-dien/job4-hai-detsu/) và [kết quả nghiệm thu tích hợp](idea/ke-hoach-tich-hop-sua-loi.md#bản-ghép-job-4--pr-10-và-11).
+
+
+## Lần chỉnh UX sau bản tích hợp đầu tiên
+
+- **Khám phá** trả sơ đồ xổ xuống về dạng xem nhanh của Hải. Bấm **Chi tiết** để đọc mô tả từng mục kiến thức hoặc xem môn gợi ý. Nút xem nhanh gọn hơn ở desktop và mobile. Chiều cao khung mobile thay đổi theo cây.
+- **Lọc nhóm** mặc định chọn một nhóm. Bật **Chọn nhiều nhóm** để xem kết quả thuộc bất kỳ nhóm đã chọn. Khi tắt, nhóm được chọn gần nhất trong số các nhóm còn bật sẽ được giữ.
+- **Back và Forward** khôi phục phiên xem trước, gồm bộ lọc, trang kết quả, sơ đồ đang mở và vị trí cuộn. Luồng sang đề tài, giảng viên hoặc môn học lưu phần trạng thái của từng trang.
+- **Môn học và Về chúng tôi** dùng chung nền, viền và bo góc với phần còn lại. Về chúng tôi dùng xanh UIT ở avatar và nhãn. **Giảng viên** theo bố cục danh bạ và ba tab của DetsuGod, với dữ liệu nghiên cứu và lab từ bản nền.
+
+Thử cuộn giữa trang Khám phá, mở một lộ trình, thu nhánh hoặc phóng to, vào **Chi tiết**, rồi bấm Back. Xem [ảnh khung mobile trước](idea/minh-chung-giao-dien/job4-ux/before-topics.png) và [sau chỉnh](idea/minh-chung-giao-dien/job4-ux/after-topics.png).
